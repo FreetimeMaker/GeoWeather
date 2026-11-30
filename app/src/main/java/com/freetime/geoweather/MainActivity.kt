@@ -14,6 +14,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 import com.freetime.notifications.FreetimeNotifications
 import com.freetime.geoweather.data.DependencyManager
 import com.freetime.geoweather.data.onCreateDocumentResult
@@ -21,6 +25,7 @@ import com.freetime.geoweather.data.onOpenDocumentResult
 import com.freetime.geoweather.data.registerFilePickers
 
 class MainActivity : ComponentActivity() {
+    private var wearSyncServer: Job? = null
     private val isWatch by lazy { packageManager.hasSystemFeature(PackageManager.FEATURE_WATCH) }
     private val requestPermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) {
@@ -60,7 +65,18 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         // Application.onCreate also runs for background workers, where starting an FGS may be forbidden.
-        if (!isWatch) PersistentWeatherNotification.restoreIfEnabled(this)
+        if (!isWatch) {
+            PersistentWeatherNotification.restoreIfEnabled(this)
+            wearSyncServer = lifecycleScope.launch(Dispatchers.IO) {
+                WeatherTileSync.serveWhileOpen(applicationContext)
+            }
+        }
+    }
+
+    override fun onPause() {
+        wearSyncServer?.cancel()
+        wearSyncServer = null
+        super.onPause()
     }
 
     private fun installShortcuts() {

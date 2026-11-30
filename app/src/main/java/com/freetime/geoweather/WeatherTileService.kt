@@ -1,6 +1,7 @@
 package com.freetime.geoweather
 
 import android.graphics.Color
+import androidx.concurrent.futures.CallbackToFutureAdapter
 import androidx.wear.protolayout.ColorBuilders.argb
 import androidx.wear.protolayout.DimensionBuilders.dp
 import androidx.wear.protolayout.DimensionBuilders.expand
@@ -28,7 +29,8 @@ import kotlinx.coroutines.future.future
 class WeatherTileService : TileService() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    override fun onTileRequest(requestParams: TileRequest): ListenableFuture<Tile> = scope.future {
+    override fun onTileRequest(requestParams: TileRequest): ListenableFuture<Tile> = tileFuture {
+        WeatherTileSync.refresh(this@WeatherTileService)
         val location = WeatherTileSnapshot.read(this@WeatherTileService)
         val now = System.currentTimeMillis()
         val content = Column.Builder()
@@ -75,7 +77,21 @@ class WeatherTileService : TileService() {
     }
 
     override fun onTileResourcesRequest(requestParams: ResourcesRequest): ListenableFuture<Resources> =
-        scope.future { Resources.Builder().setVersion(RESOURCES_VERSION).build() }
+        tileFuture { Resources.Builder().setVersion(RESOURCES_VERSION).build() }
+
+    private fun <T> tileFuture(block: suspend CoroutineScope.() -> T): ListenableFuture<T> =
+        CallbackToFutureAdapter.getFuture { completer ->
+            val future = scope.future(block = block)
+            completer.addCancellationListener({ future.cancel(false) }, { it.run() })
+            future.whenComplete { value, failure ->
+                when {
+                    future.isCancelled -> completer.setCancelled()
+                    failure != null -> completer.setException(failure)
+                    else -> completer.set(value)
+                }
+            }
+            "GeoWeather Wear OS tile request"
+        }
 
     override fun onDestroy() {
         scope.cancel()

@@ -39,7 +39,7 @@
     >Added a Wear OS Tile with temperature, current conditions, and next-hour precipitation probability when available.</string>
     <string
         name="cl_477_wear_sync"
-    >Manually transfer the selected location and its weather over Bluetooth without Google Play Services.</string>
+    >Sync the selected location and weather over Bluetooth without Google Play Services. After manual setup, the watch can sync automatically while GeoWeather is open on the phone.</string>
 
     <!-- Changelog v4.7.6 -->
     <string

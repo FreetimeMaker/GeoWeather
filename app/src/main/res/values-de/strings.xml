@@ -42,7 +42,7 @@
     >Neue Wear-OS-Kachel mit Temperatur, Wetterlage und, sofern verfügbar, Niederschlagswahrscheinlichkeit für die nächste Stunde.</string>
     <string
         name="cl_477_wear_sync"
-    >Den ausgewählten Ort und dessen Wetter manuell per Bluetooth übertragen, ohne Google Play Services.</string>
+    >Ort und Wetter per Bluetooth ohne Google Play Services übertragen. Nach der manuellen Einrichtung kann die Uhr automatisch synchronisieren, solange GeoWeather auf dem Smartphone geöffnet ist.</string>
 
     <!-- Changelog v4.7.6 -->
     <string

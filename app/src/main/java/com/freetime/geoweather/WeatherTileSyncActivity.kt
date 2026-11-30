@@ -10,6 +10,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
@@ -24,7 +25,7 @@ import java.time.ZonedDateTime
 import java.time.temporal.ChronoUnit
 import java.util.UUID
 import kotlin.concurrent.thread
-import kotlin.coroutines.resume
+
 import kotlin.coroutines.resumeWithException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -33,10 +34,16 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -91,36 +98,13 @@ class WeatherTileSyncActivity : ComponentActivity() {
             .show()
         transfer = scope.launch {
             try {
-                withTimeout(TRANSFER_TIMEOUT_MS) {
+                withTimeout(WeatherTileSync.MANUAL_TIMEOUT_MS) {
                     if (watch) {
-                        val socket = peer.createRfcommSocketToServiceRecord(SERVICE_ID)
-                        val snapshot = socket.runTransfer {
-                            socket.connect()
-                            val input = DataInputStream(socket.inputStream)
-                            val size = input.readInt()
-                            if (size !in 1..MAX_PAYLOAD) throw IOException("Unexpected weather payload size")
-                            val payload = ByteArray(size).also { input.readFully(it) }
-                            Json.decodeFromString<WeatherTileSnapshot>(payload.decodeToString())
-                        }
-                        snapshot.save(this@WeatherTileSyncActivity)
-                        TileService.getUpdater(this@WeatherTileSyncActivity).requestUpdate(WeatherTileService::class.java)
+                        WeatherTileSync.receive(this@WeatherTileSyncActivity, peer)
                     } else {
-                        val payload = withContext(Dispatchers.IO) {
-                            Json.encodeToString(phoneSnapshot()).encodeToByteArray()
-                        }
-                        if (payload.size !in 1..MAX_PAYLOAD) throw IOException("Unexpected weather payload size")
-                        val server = adapter.listenUsingRfcommWithServiceRecord("GeoWeather", SERVICE_ID)
-                        server.runTransfer {
-                            server.accept(TRANSFER_TIMEOUT_MS.toInt()).use { socket ->
-                                if (socket.remoteDevice != peer) throw IOException("Unexpected Bluetooth peer")
-                                DataOutputStream(socket.outputStream).apply {
-                                    writeInt(payload.size)
-                                    write(payload)
-                                    flush()
-                                }
-                            }
-                        }
+                        WeatherTileSync.send(adapter, peer)
                     }
+                    WeatherTileSync.rememberPeer(this@WeatherTileSyncActivity, peer)
                 }
                 finishWithMessage(R.string.weather_tile_sync_success)
             } catch (_: TimeoutCancellationException) {
@@ -151,23 +135,129 @@ class WeatherTileSyncActivity : ComponentActivity() {
         finish()
     }
 
+}
+
+internal object WeatherTileSync {
+    private const val PREFS = "weather_tile_pairing"
+    private const val PEER = "peer"
+    private const val MAX_PAYLOAD = 4096
+    const val MANUAL_TIMEOUT_MS = 60_000L
+    private val serviceId = UUID.fromString("c9bf0b0c-5861-49fd-b89a-8a840f312ea2")
+    private val receiveMutex = Mutex()
+    private var lastAutomaticAttempt: Long? = null
+
+    @SuppressLint("MissingPermission") // Only the permission-gated manual flow records a peer.
+    fun rememberPeer(context: Context, peer: BluetoothDevice) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putString(PEER, peer.address).apply()
+    }
+
+    @SuppressLint("MissingPermission") // The runtime permission is checked before reading bonded devices.
+    private fun pairedDevice(context: Context): Pair<BluetoothAdapter, BluetoothDevice>? {
+        if (Build.VERSION.SDK_INT >= 31 &&
+            context.checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED
+        ) return null
+        val address = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(PEER, null) ?: return null
+        return try {
+            val adapter = context.getSystemService(BluetoothManager::class.java)?.adapter ?: return null
+            if (!adapter.isEnabled) return null
+            val peer = adapter.bondedDevices.firstOrNull { it.address == address } ?: return null
+            adapter to peer
+        } catch (_: SecurityException) {
+            null
+        }
+    }
+
+    suspend fun serveWhileOpen(context: Context) {
+        while (currentCoroutineContext().isActive) {
+            val (adapter, peer) = pairedDevice(context) ?: return
+            try {
+                withTimeoutOrNull(MANUAL_TIMEOUT_MS) { send(adapter, peer) }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                delay(1_000L)
+            }
+        }
+    }
+
+    suspend fun refresh(context: Context) {
+        val peer = pairedDevice(context)?.second ?: return
+        if (!receiveMutex.tryLock()) return
+        try {
+            val now = SystemClock.elapsedRealtime()
+            if (lastAutomaticAttempt?.let { now - it < 30_000L } == true) return
+            lastAutomaticAttempt = now
+            withTimeoutOrNull(5_000L) { receiveSnapshot(context, peer) }
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            // The watch keeps its last snapshot when the phone is unavailable.
+        } finally {
+            receiveMutex.unlock()
+        }
+    }
+
+    suspend fun receive(context: Context, peer: BluetoothDevice) = receiveMutex.withLock {
+        receiveSnapshot(context, peer)
+    }
+
+    @SuppressLint("MissingPermission") // Both the manual device picker and automatic lookup gate on permission.
+    private suspend fun receiveSnapshot(context: Context, peer: BluetoothDevice) {
+        val socket = peer.createRfcommSocketToServiceRecord(serviceId)
+        val snapshot = socket.runTransfer {
+            socket.connect()
+            val input = DataInputStream(socket.inputStream)
+            val size = input.readInt()
+            if (size !in 1..MAX_PAYLOAD) throw IOException("Unexpected weather payload size")
+            val payload = ByteArray(size).also { input.readFully(it) }
+            Json.decodeFromString<WeatherTileSnapshot>(payload.decodeToString())
+        }
+        if (snapshot != WeatherTileSnapshot.read(context)) {
+            snapshot.save(context)
+            TileService.getUpdater(context).requestUpdate(WeatherTileService::class.java)
+        }
+    }
+
+    @SuppressLint("MissingPermission") // Both the manual device picker and automatic lookup gate on permission.
+    suspend fun send(adapter: BluetoothAdapter, peer: BluetoothDevice) {
+        val server = adapter.listenUsingRfcommWithServiceRecord("GeoWeather", serviceId)
+        val socket = server.runTransfer(onUndelivered = { it.close() }) {
+            server.accept(MANUAL_TIMEOUT_MS.toInt())
+        }
+        try {
+            if (socket.remoteDevice != peer) throw IOException("Unexpected Bluetooth peer")
+            val payload = withContext(Dispatchers.IO) { Json.encodeToString(phoneSnapshot()).encodeToByteArray() }
+            if (payload.size !in 1..MAX_PAYLOAD) throw IOException("Unexpected weather payload size")
+            socket.runTransfer {
+                DataOutputStream(socket.outputStream).apply {
+                    writeInt(payload.size)
+                    write(payload)
+                    flush()
+                }
+            }
+        } finally {
+            runCatching { socket.close() }
+        }
+    }
+
     // Closing the Bluetooth socket unblocks native connect/read/accept on timeout or cancellation.
-    private suspend fun <T> Closeable.runTransfer(block: () -> T): T = suspendCancellableCoroutine { continuation ->
+    private suspend fun <T> Closeable.runTransfer(
+        onUndelivered: (T) -> Unit = {},
+        block: () -> T,
+    ): T = suspendCancellableCoroutine { continuation ->
         continuation.invokeOnCancellation { runCatching { close() } }
         thread(name = "GeoWeatherBluetooth") {
             try {
-                continuation.resume(use { block() })
+                continuation.resume(use { block() }) { _, result, _ ->
+                    runCatching { onUndelivered(result) }
+                }
             } catch (error: Exception) {
                 continuation.resumeWithException(error)
             }
         }
     }
 
-    private companion object {
-        val SERVICE_ID: UUID = UUID.fromString("c9bf0b0c-5861-49fd-b89a-8a840f312ea2")
-        const val TRANSFER_TIMEOUT_MS = 60_000L
-        const val MAX_PAYLOAD = 4096
-    }
 }
 
 @Serializable

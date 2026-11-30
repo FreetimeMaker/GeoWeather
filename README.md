@@ -128,8 +128,11 @@ APK path. No Google Play Services integration is required.
 Pair the devices in Android Bluetooth settings. In GeoWeather on the phone,
 open **Settings → Sync Wear OS weather** and select the watch. Launch GeoWeather
 on the watch, tap **Sync Wear OS weather**, and select the phone. The watch app
-and the **GeoWeather weather** Tile show the last received weather. Repeat the
-transfer after switching locations or to update the saved weather.
+and the **GeoWeather weather** Tile show the last received weather. After the
+first successful manual transfer, the watch app and Tile try to sync when
+opened or refreshed while GeoWeather is open on the phone. If the phone is
+unreachable, the watch keeps its last snapshot. Manual transfer remains
+available on both devices.
 
 ## F-Droid build compatibility
 

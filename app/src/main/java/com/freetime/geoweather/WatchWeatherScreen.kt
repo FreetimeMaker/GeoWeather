@@ -17,6 +17,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -33,6 +34,10 @@ internal fun WatchWeatherScreen() {
     val context = LocalContext.current
     var snapshot by remember(context) { mutableStateOf(WeatherTileSnapshot.read(context)) }
     val sync = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        snapshot = WeatherTileSnapshot.read(context)
+    }
+    LaunchedEffect(context) {
+        WeatherTileSync.refresh(context)
         snapshot = WeatherTileSnapshot.read(context)
     }
     val location = snapshot
