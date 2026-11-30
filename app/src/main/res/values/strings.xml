@@ -1,4 +1,46 @@
 <resources>
+    <string name="weather_tile_sync">Sync Wear OS weather</string>
+    <string
+        name="weather_tile_sync_required"
+    >Sync weather from your phone in GeoWeather settings.</string>
+    <string
+        name="weather_tile_sync_permission"
+    >Allow Bluetooth access to sync weather.</string>
+    <string
+        name="weather_tile_sync_no_devices"
+    >Turn on Bluetooth and pair your phone and watch first.</string>
+    <string name="weather_tile_sync_send">Send weather to</string>
+    <string name="weather_tile_sync_receive">Receive weather from</string>
+    <string
+        name="weather_tile_sync_waiting"
+    >Waiting for the watch. Start receiving in GeoWeather on your watch.</string>
+    <string
+        name="weather_tile_sync_connecting"
+    >Connecting to the phone…</string>
+    <string name="weather_tile_sync_success">Weather transfer complete.</string>
+    <string
+        name="weather_tile_sync_failed"
+    >Could not sync weather. Start on your phone first, then try again on the watch.</string>
+    <string name="weather_tile_name">GeoWeather weather</string>
+    <string
+        name="weather_tile_pick_location"
+    >Select a location on your phone, then sync again.</string>
+    <string name="weather_tile_unavailable">Weather unavailable</string>
+    <string
+        name="weather_tile_precipitation"
+    >Next hour: %1$d%% precipitation</string>
+    <string name="weather_tile_saved">Saved weather</string>
+    <!-- Changelog v4.7.7 -->
+    <string
+        name="cl_477_wear_app"
+    >Added a compact Wear OS app that shows the last weather received from your phone.</string>
+    <string
+        name="cl_477_wear_tile"
+    >Added a Wear OS Tile with temperature, current conditions, and next-hour precipitation probability when available.</string>
+    <string
+        name="cl_477_wear_sync"
+    >Manually transfer the selected location and its weather over Bluetooth without Google Play Services.</string>
+
     <!-- Changelog v4.7.6 -->
     <string
         name="cl_476_packaging"

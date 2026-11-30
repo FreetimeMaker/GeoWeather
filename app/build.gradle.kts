@@ -19,8 +19,8 @@ android {
         applicationId = "com.freetime.geoweather"
         minSdk = 26
         targetSdk = 37
-        versionCode = 95
-        versionName = "4.7.6"
+        versionCode = 96
+        versionName = "4.7.7"
     }
 
     buildFeatures { compose = true }
@@ -68,6 +68,7 @@ dependencies {
 
     implementation(libs.androidx.glance.appwidget)
     implementation(libs.androidx.glance.material3)
+    implementation(libs.androidx.wear.tiles)
     implementation(libs.androidx.work.runtime)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)

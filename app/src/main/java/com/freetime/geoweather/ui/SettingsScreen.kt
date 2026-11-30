@@ -153,6 +153,13 @@ fun SettingsScreen(
                     )
                 }
             }
+            item(key = "wear_tile_sync") {
+                TextButton(onClick = {
+                    context.startActivity(Intent(context, com.freetime.geoweather.WeatherTileSyncActivity::class.java))
+                }) {
+                    Text(stringResource(Res.string.weather_tile_sync))
+                }
+            }
             item(key = "units") { SettingsGroup(stringResource(Res.string.unit_settings_title)) {
             Text(stringResource(Res.string.temperature_unit), style = MaterialTheme.typography.bodyLarge)
             UnitRadioRow(

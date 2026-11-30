@@ -26,6 +26,11 @@ import com.freetime.geoweather.R as Res
 @Composable
 fun ChangeLogScreen(onBack: () -> Unit) {
     val releases = listOf(
+        "v4.7.7" to listOf(
+            stringResource(Res.string.cl_477_wear_app),
+            stringResource(Res.string.cl_477_wear_tile),
+            stringResource(Res.string.cl_477_wear_sync)
+        ),
         "v4.7.6" to listOf(
             stringResource(Res.string.cl_476_packaging),
             stringResource(Res.string.cl_476_verification)

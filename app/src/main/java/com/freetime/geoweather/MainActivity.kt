@@ -21,6 +21,7 @@ import com.freetime.geoweather.data.onOpenDocumentResult
 import com.freetime.geoweather.data.registerFilePickers
 
 class MainActivity : ComponentActivity() {
+    private val isWatch by lazy { packageManager.hasSystemFeature(PackageManager.FEATURE_WATCH) }
     private val requestPermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) {
             FreetimeNotifications.requestCheck(this)
@@ -31,6 +32,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (isWatch) {
+            setContent { WatchWeatherScreen() }
+            return
+        }
         enableEdgeToEdge()
         checkNotificationPermission()
         checkLocationPermission()
@@ -55,7 +60,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         // Application.onCreate also runs for background workers, where starting an FGS may be forbidden.
-        PersistentWeatherNotification.restoreIfEnabled(this)
+        if (!isWatch) PersistentWeatherNotification.restoreIfEnabled(this)
     }
 
     private fun installShortcuts() {

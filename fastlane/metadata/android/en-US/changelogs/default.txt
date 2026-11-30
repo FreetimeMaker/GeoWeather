@@ -1,2 +1,3 @@
-• Removed the extra APK alignment rewrite before signing; the 16 KB alignment check remains active
-• Added release-signature reproduction verification against the F-Droid build before publication
+• Added a compact Wear OS app and weather Tile
+• Manually sync the selected location and weather from your phone over Bluetooth, without Google Play Services
+• View the last synced weather on your watch even when the phone is disconnected

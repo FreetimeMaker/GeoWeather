@@ -16,7 +16,7 @@
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="24%">
 </div>
 
-# Translations
+## Translations
 
 <div align="center">
 
@@ -116,6 +116,20 @@ You can download the latest version of GeoWeather from the following platforms:
 
 [<img src="media-resources/luma-store-badge.svg" alt="Get it on Luma Store" height="80">](https://luma.free-time.me/com.freetime.geoweather)
 </div>
+
+### Wear OS
+
+Install the same signed GeoWeather APK (with Wear OS support) on both your phone
+and watch. If you do not have an APK installer on the watch, enable wireless
+debugging, connect the watch to `adb`, and run `adb -s WATCH_SERIAL install -r
+GeoWeather.apk`, substituting the serial shown by `adb devices` and the actual
+APK path. No Google Play Services integration is required.
+
+Pair the devices in Android Bluetooth settings. In GeoWeather on the phone,
+open **Settings → Sync Wear OS weather** and select the watch. Launch GeoWeather
+on the watch, tap **Sync Wear OS weather**, and select the phone. The watch app
+and the **GeoWeather weather** Tile show the last received weather. Repeat the
+transfer after switching locations or to update the saved weather.
 
 ## F-Droid build compatibility
 
