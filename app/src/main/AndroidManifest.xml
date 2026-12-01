@@ -9,6 +9,7 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
     <uses-permission
         android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
     />
@@ -95,6 +96,12 @@
                 <data android:scheme="geoweather" android:host="open" />
             </intent-filter>
         </activity>
+
+        <service
+            android:name=".WearSyncService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice"
+        />
 
         <service
             android:name=".WeatherTileService"

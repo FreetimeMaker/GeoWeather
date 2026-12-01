@@ -1,0 +1,5 @@
+pre-commit:
+    jobs:
+        - name: prettier
+          run: npx --no-install prettier --write --ignore-unknown -- '{staged_files}'
+          stage_fixed: true

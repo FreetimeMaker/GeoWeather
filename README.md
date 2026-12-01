@@ -130,9 +130,21 @@ open **Settings → Sync Wear OS weather** and select the watch. Launch GeoWeath
 on the watch, tap **Sync Wear OS weather**, and select the phone. The watch app
 and the **GeoWeather weather** Tile show the last received weather. After the
 first successful manual transfer, the watch app and Tile try to sync when
-opened or refreshed while GeoWeather is open on the phone. If the phone is
-unreachable, the watch keeps its last snapshot. Manual transfer remains
-available on both devices.
+opened or refreshed while GeoWeather is open on the phone. To keep Bluetooth
+sync available when the phone app is in the background, select **Enable
+background Bluetooth sync** from the same menu on the phone after pairing.
+Stop it from the menu or its ongoing notification. It does not restart after a
+reboot or force-stop. Once a location with
+coordinates has been transferred, the watch can refresh its forecast directly
+from Open-Meteo over Wi-Fi or LTE, without the phone. In Data Saver mode or
+when offline, it keeps its last snapshot.
+
+To set up or change the location without Bluetooth, connect both devices to the
+same IPv4 Wi-Fi network. Open **Sync Wear OS weather → Wi-Fi** on the phone,
+then select the same option on the watch and enter the code displayed by the
+phone within 90 seconds. Keep the code private: it contains the temporary key
+used to decrypt the transfer. This is a manual transfer; the watch refreshes
+weather for the transferred location independently afterwards.
 
 ## F-Droid build compatibility
 

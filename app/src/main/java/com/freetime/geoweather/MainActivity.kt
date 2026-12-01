@@ -67,8 +67,10 @@ class MainActivity : ComponentActivity() {
         // Application.onCreate also runs for background workers, where starting an FGS may be forbidden.
         if (!isWatch) {
             PersistentWeatherNotification.restoreIfEnabled(this)
-            wearSyncServer = lifecycleScope.launch(Dispatchers.IO) {
-                WeatherTileSync.serveWhileOpen(applicationContext)
+            if (!WearSyncService.running) {
+                wearSyncServer = lifecycleScope.launch(Dispatchers.IO) {
+                    WeatherTileSync.serveWhileOpen(applicationContext)
+                }
             }
         }
     }

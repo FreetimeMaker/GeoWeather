@@ -34,3 +34,4 @@ local.properties
 */.next
 .AddCompLib
 .fake
+node_modules/

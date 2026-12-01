@@ -7,15 +7,19 @@ import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothDevice
 import android.bluetooth.BluetoothManager
 import android.content.Context
+import android.content.Intent
+import androidx.core.content.ContextCompat
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.widget.Toast
+import android.widget.EditText
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.wear.tiles.TileService
 import com.freetime.geoweather.data.DependencyManager
+import com.freetime.geoweather.data.LocationEntity
 import java.io.Closeable
 import java.io.DataInputStream
 import java.io.DataOutputStream
@@ -37,6 +41,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
@@ -57,12 +62,105 @@ class WeatherTileSyncActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val options = buildList {
+            add(getString(R.string.weather_tile_wifi))
+            add("Bluetooth")
+            if (!watch) add(getString(if (WearSyncService.running) {
+                R.string.weather_tile_background_stop
+            } else {
+                R.string.weather_tile_background
+            }))
+        }
+        AlertDialog.Builder(this)
+            .setTitle(R.string.weather_tile_sync)
+            .setItems(options.toTypedArray()) { _, index ->
+                when (index) {
+                    0 -> startWifi()
+                    1 -> startBluetooth()
+                    2 -> toggleBackgroundSync()
+                }
+            }
+            .setOnCancelListener { finish() }
+            .show()
+    }
+
+    private fun toggleBackgroundSync() {
+        val service = Intent(this, WearSyncService::class.java)
+        if (WearSyncService.running) {
+            stopService(service)
+            finish()
+        } else if (!WeatherTileSync.canServe(this)) {
+            finishWithMessage(R.string.weather_tile_background_setup)
+        } else {
+            try {
+                ContextCompat.startForegroundService(this, service)
+                finish()
+            } catch (_: RuntimeException) {
+                finishWithMessage(R.string.weather_tile_sync_failed)
+            }
+        }
+    }
+
+    private fun startBluetooth() {
         if (Build.VERSION.SDK_INT >= 31 &&
             checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED
         ) {
             permission.launch(Manifest.permission.BLUETOOTH_CONNECT)
         } else {
             chooseDevice()
+        }
+    }
+
+    private fun startWifi() {
+        if (watch) {
+            val input = EditText(this).apply {
+                isSingleLine = true
+                inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+                setSaveEnabled(false)
+            }
+            AlertDialog.Builder(this)
+                .setTitle(R.string.weather_tile_wifi_code)
+                .setView(input)
+                .setPositiveButton(android.R.string.ok) { _, _ ->
+                    val code = input.text.toString()
+                    transfer = scope.launch {
+                        try {
+                            val snapshot = WeatherTileLan.receive(this@WeatherTileSyncActivity, code)
+                            WeatherTileSync.storeSnapshot(this@WeatherTileSyncActivity, snapshot)
+                            finishWithMessage(R.string.weather_tile_sync_success)
+                        } catch (error: CancellationException) {
+                            throw error
+                        } catch (_: Exception) {
+                            finishWithMessage(R.string.weather_tile_wifi_failed)
+                        }
+                    }
+                }
+                .setNegativeButton(android.R.string.cancel) { _, _ -> finish() }
+                .setOnCancelListener { finish() }
+                .show()
+        } else {
+            val dialog = AlertDialog.Builder(this)
+                .setTitle(R.string.weather_tile_wifi_code)
+                .setMessage(getString(R.string.weather_tile_wifi))
+                .setNegativeButton(android.R.string.cancel) { _, _ -> finish() }
+                .setOnCancelListener { finish() }
+                .show()
+            transfer = scope.launch {
+                try {
+                    WeatherTileLan.serve(this@WeatherTileSyncActivity) { code ->
+                        dialog.setMessage(getString(R.string.weather_tile_wifi_share, code))
+                    }
+                    finish()
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (_: NoWeatherLocationException) {
+                    finishWithMessage(R.string.weather_tile_pick_location)
+                } catch (_: Exception) {
+                    finishWithMessage(R.string.weather_tile_wifi_failed)
+                } finally {
+                    dialog.dismiss()
+                }
+            }
         }
     }
 
@@ -91,6 +189,10 @@ class WeatherTileSyncActivity : ComponentActivity() {
 
     @SuppressLint("MissingPermission") // The chosen device comes from the permission-gated bonded list.
     private fun startTransfer(adapter: BluetoothAdapter, peer: BluetoothDevice) {
+        // The manual sender temporarily needs exclusive use of the RFCOMM listener.
+        val restartBackground = !watch && WearSyncService.running
+        val service = Intent(this, WearSyncService::class.java)
+        if (restartBackground) stopService(service)
         val progress = AlertDialog.Builder(this)
             .setMessage(if (watch) R.string.weather_tile_sync_connecting else R.string.weather_tile_sync_waiting)
             .setNegativeButton(android.R.string.cancel) { _, _ -> finish() }
@@ -99,6 +201,7 @@ class WeatherTileSyncActivity : ComponentActivity() {
         transfer = scope.launch {
             try {
                 withTimeout(WeatherTileSync.MANUAL_TIMEOUT_MS) {
+                    if (restartBackground) while (WearSyncService.running) delay(50L)
                     if (watch) {
                         WeatherTileSync.receive(this@WeatherTileSyncActivity, peer)
                     } else {
@@ -107,6 +210,8 @@ class WeatherTileSyncActivity : ComponentActivity() {
                     WeatherTileSync.rememberPeer(this@WeatherTileSyncActivity, peer)
                 }
                 finishWithMessage(R.string.weather_tile_sync_success)
+            } catch (_: NoWeatherLocationException) {
+                finishWithMessage(R.string.weather_tile_pick_location)
             } catch (_: TimeoutCancellationException) {
                 finishWithMessage(R.string.weather_tile_sync_failed)
             } catch (error: CancellationException) {
@@ -114,6 +219,9 @@ class WeatherTileSyncActivity : ComponentActivity() {
             } catch (_: Exception) {
                 finishWithMessage(R.string.weather_tile_sync_failed)
             } finally {
+                if (restartBackground && transfer?.isCancelled != true) {
+                    runCatching { ContextCompat.startForegroundService(this@WeatherTileSyncActivity, service) }
+                }
                 progress.dismiss()
             }
         }
@@ -145,6 +253,32 @@ internal object WeatherTileSync {
     private val serviceId = UUID.fromString("c9bf0b0c-5861-49fd-b89a-8a840f312ea2")
     private val receiveMutex = Mutex()
     private var lastAutomaticAttempt: Long? = null
+    private val forecastMutex = Mutex()
+
+    suspend fun refreshForecast(context: Context) {
+        if (!forecastMutex.tryLock()) return
+        try {
+            val saved = WeatherTileSnapshot.read(context) ?: return
+            val name = saved.name ?: return
+            val latitude = saved.latitude?.takeIf { it in -90.0..90.0 } ?: return
+            val longitude = saved.longitude?.takeIf { it in -180.0..180.0 } ?: return
+            if (saved.temperature != null && System.currentTimeMillis() - saved.updatedAt < 30 * 60_000L) return
+            val settings = DependencyManager.getAppSettings()
+            if (settings.dataSaver.value) return
+            val data = withTimeoutOrNull(2_000L) {
+                DependencyManager.getRepository().fetchWeatherData(latitude, longitude)
+            } ?: return
+            val fresh = snapshotFor(LocationEntity(
+                name = name, latitude = latitude, longitude = longitude,
+                weatherData = data, lastUpdated = System.currentTimeMillis(),
+            ), saved.tempUnit ?: settings.tempUnit.value)
+            receiveMutex.withLock {
+                if (fresh.temperature != null && WeatherTileSnapshot.read(context) == saved) fresh.save(context)
+            }
+        } finally {
+            forecastMutex.unlock()
+        }
+    }
 
     @SuppressLint("MissingPermission") // Only the permission-gated manual flow records a peer.
     fun rememberPeer(context: Context, peer: BluetoothDevice) {
@@ -167,6 +301,8 @@ internal object WeatherTileSync {
             null
         }
     }
+
+    fun canServe(context: Context): Boolean = pairedDevice(context) != null
 
     suspend fun serveWhileOpen(context: Context) {
         while (currentCoroutineContext().isActive) {
@@ -213,6 +349,11 @@ internal object WeatherTileSync {
             val payload = ByteArray(size).also { input.readFully(it) }
             Json.decodeFromString<WeatherTileSnapshot>(payload.decodeToString())
         }
+        storeSnapshot(context, snapshot)
+    }
+
+    fun storeSnapshot(context: Context, snapshot: WeatherTileSnapshot) {
+        if (snapshot.name.isNullOrBlank()) throw NoWeatherLocationException()
         if (snapshot != WeatherTileSnapshot.read(context)) {
             snapshot.save(context)
             TileService.getUpdater(context).requestUpdate(WeatherTileService::class.java)
@@ -268,6 +409,9 @@ internal data class WeatherTileSnapshot(
     val updatedAt: Long = 0L,
     val nextHourPrecipitation: Int? = null,
     val nextHourStartsAt: Long = 0L,
+    val latitude: Double? = null,
+    val longitude: Double? = null,
+    val tempUnit: String? = null,
 ) {
     fun save(context: Context) {
         context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE).edit()
@@ -284,10 +428,18 @@ internal data class WeatherTileSnapshot(
     }
 }
 
-private suspend fun phoneSnapshot(): WeatherTileSnapshot {
+private class NoWeatherLocationException : IOException("No saved weather location on the phone")
+
+internal suspend fun phoneSnapshot(): WeatherTileSnapshot {
     val repository = DependencyManager.getRepository()
-    val location = repository.getSelectedLocation() ?: return WeatherTileSnapshot()
-    val settings = DependencyManager.getAppSettings()
+    val locations = repository.getAllLocations().first().filter { it.name.isNotBlank() }
+    val location = locations.firstOrNull { it.selected } ?: locations.firstOrNull()
+        ?: throw NoWeatherLocationException()
+    return snapshotFor(location, DependencyManager.getAppSettings().tempUnit.value)
+}
+
+private fun snapshotFor(location: LocationEntity, tempUnit: String): WeatherTileSnapshot {
+    val repository = DependencyManager.getRepository()
     val zone = repository.getWeatherTimeZoneId(location)
         ?.let { runCatching { ZoneId.of(it) }.getOrNull() } ?: ZoneId.systemDefault()
     val nextHour = ZonedDateTime.now(zone).truncatedTo(ChronoUnit.HOURS).plusHours(1)
@@ -296,10 +448,13 @@ private suspend fun phoneSnapshot(): WeatherTileSnapshot {
     }
     return WeatherTileSnapshot(
         name = location.name.take(120),
-        temperature = location.currentTemp?.let { repository.getDisplayTemp(location, settings.tempUnit.value) },
+        temperature = location.currentTemp?.let { repository.getDisplayTemp(location, tempUnit) },
         code = location.currentWeatherCode ?: -1,
         updatedAt = location.lastUpdated,
         nextHourPrecipitation = forecast?.precipProbability,
         nextHourStartsAt = nextHour.toInstant().toEpochMilli(),
+        latitude = location.latitude,
+        longitude = location.longitude,
+        tempUnit = tempUnit,
     )
 }

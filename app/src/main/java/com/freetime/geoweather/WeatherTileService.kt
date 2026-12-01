@@ -31,6 +31,7 @@ class WeatherTileService : TileService() {
 
     override fun onTileRequest(requestParams: TileRequest): ListenableFuture<Tile> = tileFuture {
         WeatherTileSync.refresh(this@WeatherTileService)
+        WeatherTileSync.refreshForecast(this@WeatherTileService)
         val location = WeatherTileSnapshot.read(this@WeatherTileService)
         val now = System.currentTimeMillis()
         val content = Column.Builder()

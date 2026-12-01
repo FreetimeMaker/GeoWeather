@@ -38,6 +38,7 @@ internal fun WatchWeatherScreen() {
     }
     LaunchedEffect(context) {
         WeatherTileSync.refresh(context)
+        WeatherTileSync.refreshForecast(context)
         snapshot = WeatherTileSnapshot.read(context)
     }
     val location = snapshot
