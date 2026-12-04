@@ -3,5 +3,6 @@
     tabWidth: 4,
     semi: false,
     singleQuote: true,
-    plugins: [prettier-plugin-yaml, ./prettier-kotlin.mjs],
+    plugins:
+        [prettier-plugin-yaml, ./prettier-kotlin.mjs, prettier-plugin-toml],
 }
