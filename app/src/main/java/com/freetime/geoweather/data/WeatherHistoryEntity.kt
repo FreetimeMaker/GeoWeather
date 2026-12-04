@@ -6,13 +6,12 @@ import kotlinx.datetime.Clock
 
 @Entity(tableName = "weather_history")
 data class WeatherHistoryEntity(
-    @PrimaryKey(autoGenerate = true)
-    val id: Long = 0,
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val location: String,
     val temperature: Double,
     val humidity: Double? = null,
     val pressure: Double? = null,
     val windSpeed: Double? = null,
     val conditions: String? = null,
-    val timestamp: Long = Clock.System.now().toEpochMilliseconds()
+    val timestamp: Long = Clock.System.now().toEpochMilliseconds(),
 )

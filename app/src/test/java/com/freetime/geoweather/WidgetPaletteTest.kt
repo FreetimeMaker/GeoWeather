@@ -11,9 +11,13 @@ class WidgetPaletteTest {
         for (isDay in listOf(true, false)) {
             for (code in 0..99) {
                 val palette = widgetPalette(code, isDay)
-                for (foreground in listOf(palette.primary, palette.secondary, palette.muted)) {
+                for (foreground in
+                    listOf(palette.primary, palette.secondary, palette.muted)) {
                     val ratio = contrastRatio(foreground, palette.background)
-                    assertTrue(ratio >= 4.5f, "Contrast $ratio for weather code $code, isDay=$isDay")
+                    assertTrue(
+                        ratio >= 4.5f,
+                        "Contrast $ratio for weather code $code, isDay=$isDay",
+                    )
                 }
             }
         }

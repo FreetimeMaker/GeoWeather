@@ -3,11 +3,14 @@ package com.freetime.geoweather
 object ApiConstants {
     // Open-Meteo APIs (Fallbacks)
     const val OPEN_METEO_FORECAST = "https://api.open-meteo.com/v1/forecast"
-    const val OPEN_METEO_GEOCODING = "https://geocoding-api.open-meteo.com/v1/search"
-    const val OPEN_METEO_REVERSE_GEOCODING = "https://geocoding-api.open-meteo.com/v1/reverse"
-    const val OPEN_METEO_ARCHIVE = "https://archive-api.open-meteo.com/v1/archive"
-    const val OPEN_METEO_AIR_QUALITY = "https://air-quality-api.open-meteo.com/v1/air-quality"
-
+    const val OPEN_METEO_GEOCODING =
+        "https://geocoding-api.open-meteo.com/v1/search"
+    const val OPEN_METEO_REVERSE_GEOCODING =
+        "https://geocoding-api.open-meteo.com/v1/reverse"
+    const val OPEN_METEO_ARCHIVE =
+        "https://archive-api.open-meteo.com/v1/archive"
+    const val OPEN_METEO_AIR_QUALITY =
+        "https://air-quality-api.open-meteo.com/v1/air-quality"
 
     fun getAirQualityUrl(lat: Double, lon: Double): String {
         return "$OPEN_METEO_AIR_QUALITY?latitude=$lat&longitude=$lon&hourly=pm10,pm2_5,european_aqi,alder_pollen,birch_pollen,grass_pollen&forecast_days=1&timezone=auto"

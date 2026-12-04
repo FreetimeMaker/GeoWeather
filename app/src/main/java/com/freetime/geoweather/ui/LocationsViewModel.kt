@@ -11,12 +11,23 @@ import kotlinx.coroutines.launch
 
 class LocationsViewModel(private val locationDao: LocationDao) : ViewModel() {
 
-    val locations: StateFlow<List<LocationEntity>> = locationDao.getAllLocationsFlow()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+    val locations: StateFlow<List<LocationEntity>> =
+        locationDao
+            .getAllLocationsFlow()
+            .stateIn(
+                viewModelScope,
+                SharingStarted.WhileSubscribed(5000),
+                emptyList(),
+            )
 
     fun addLocation(name: String, latitude: Double, longitude: Double) {
         viewModelScope.launch {
-            val newLocation = LocationEntity(name = name, latitude = latitude, longitude = longitude)
+            val newLocation =
+                LocationEntity(
+                    name = name,
+                    latitude = latitude,
+                    longitude = longitude,
+                )
             locationDao.insertLocation(newLocation)
         }
     }

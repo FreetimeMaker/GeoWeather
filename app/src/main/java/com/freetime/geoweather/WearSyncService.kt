@@ -15,12 +15,17 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 
 class WearSyncService : Service() {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private val scope =
+        CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var server: Job? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
-    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+    override fun onStartCommand(
+        intent: Intent?,
+        flags: Int,
+        startId: Int,
+    ): Int {
         if (intent?.action == STOP) {
             stopSelf()
             return START_NOT_STICKY
@@ -47,17 +52,34 @@ class WearSyncService : Service() {
 
     private fun notification(): Notification {
         val manager = getSystemService(NotificationManager::class.java)
-        manager.createNotificationChannel(NotificationChannel(
-            CHANNEL, getString(R.string.weather_tile_background), NotificationManager.IMPORTANCE_LOW,
-        ))
-        val stop = PendingIntent.getService(this, 0, Intent(this, WearSyncService::class.java).setAction(STOP),
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        manager.createNotificationChannel(
+            NotificationChannel(
+                CHANNEL,
+                getString(R.string.weather_tile_background),
+                NotificationManager.IMPORTANCE_LOW,
+            ),
+        )
+        val stop =
+            PendingIntent.getService(
+                this,
+                0,
+                Intent(this, WearSyncService::class.java).setAction(STOP),
+                PendingIntent.FLAG_IMMUTABLE or
+                    PendingIntent.FLAG_UPDATE_CURRENT,
+            )
         return Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(getString(R.string.weather_tile_background))
             .setContentText(getString(R.string.weather_tile_background_active))
             .setOngoing(true)
-            .addAction(Notification.Action.Builder(null, getString(R.string.weather_tile_background_stop), stop).build())
+            .addAction(
+                Notification.Action.Builder(
+                        null,
+                        getString(R.string.weather_tile_background_stop),
+                        stop,
+                    )
+                    .build(),
+            )
             .build()
     }
 

@@ -16,8 +16,7 @@ interface LocationDao {
     @Query("SELECT * FROM locations ORDER BY name ASC")
     suspend fun getAllLocationsSync(): List<LocationEntity>
 
-    @Query("SELECT COUNT(*) FROM locations")
-    suspend fun getCount(): Int
+    @Query("SELECT COUNT(*) FROM locations") suspend fun getCount(): Int
 
     @Query("SELECT * FROM locations WHERE id = :id LIMIT 1")
     suspend fun findById(id: Long): LocationEntity?
@@ -25,7 +24,9 @@ interface LocationDao {
     @Query("SELECT * FROM locations WHERE id = :id LIMIT 1")
     fun observeLocationById(id: Long): Flow<LocationEntity?>
 
-    @Query("SELECT * FROM locations WHERE latitude = :lat AND longitude = :lon LIMIT 1")
+    @Query(
+        "SELECT * FROM locations WHERE latitude = :lat AND longitude = :lon LIMIT 1",
+    )
     suspend fun findByCoordinates(lat: Double, lon: Double): LocationEntity?
 
     @Query("SELECT * FROM locations WHERE selected = 1 LIMIT 1")
@@ -34,16 +35,13 @@ interface LocationDao {
     @Query("UPDATE locations SET selected = 0")
     suspend fun deselectAllLocations()
 
-
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertLocation(location: LocationEntity): Long
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertLocations(locations: List<LocationEntity>): List<Long>
 
-    @Update
-    suspend fun updateLocation(location: LocationEntity)
+    @Update suspend fun updateLocation(location: LocationEntity)
 
-    @Delete
-    suspend fun deleteLocation(location: LocationEntity)
+    @Delete suspend fun deleteLocation(location: LocationEntity)
 }

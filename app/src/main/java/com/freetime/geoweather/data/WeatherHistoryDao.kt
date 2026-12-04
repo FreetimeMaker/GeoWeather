@@ -7,11 +7,14 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface WeatherHistoryDao {
-    @Query("SELECT * FROM weather_history WHERE location = :locationName ORDER BY timestamp DESC")
-    fun getHistoryForLocation(locationName: String): Flow<List<WeatherHistoryEntity>>
+    @Query(
+        "SELECT * FROM weather_history WHERE location = :locationName ORDER BY timestamp DESC",
+    )
+    fun getHistoryForLocation(
+        locationName: String,
+    ): Flow<List<WeatherHistoryEntity>>
 
-    @Insert
-    suspend fun insertHistory(history: WeatherHistoryEntity)
+    @Insert suspend fun insertHistory(history: WeatherHistoryEntity)
 
     @Query("DELETE FROM weather_history WHERE timestamp < :cutoffTime")
     suspend fun deleteOldHistory(cutoffTime: Long)

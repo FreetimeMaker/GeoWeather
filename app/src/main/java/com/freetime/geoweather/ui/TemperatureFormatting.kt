@@ -15,12 +15,29 @@ private fun temperatureSuffix(tempUnit: String): String =
 fun formatTemp(celsius: Double, tempUnit: String): String =
     "${temperatureValue(celsius, tempUnit).toInt()}${temperatureSuffix(tempUnit)}"
 
-fun formatTempRange(minCelsius: Double, maxCelsius: Double, tempUnit: String): String =
+fun formatTempRange(
+    minCelsius: Double,
+    maxCelsius: Double,
+    tempUnit: String,
+): String =
     "${formatTemp(minCelsius, tempUnit)}–${formatTemp(maxCelsius, tempUnit)}"
 
 fun formatTempDecimal(celsius: Double, tempUnit: String): String =
-    String.format(Locale.getDefault(), "%.1f%s", temperatureValue(celsius, tempUnit), temperatureSuffix(tempUnit))
+    String.format(
+        Locale.getDefault(),
+        "%.1f%s",
+        temperatureValue(celsius, tempUnit),
+        temperatureSuffix(tempUnit),
+    )
 
-fun formatTempDelta(celsius: Double, tempUnit: String, signed: Boolean = false): String =
-    String.format(Locale.getDefault(), if (signed) "%+.1f%s" else "%.1f%s",
-        temperatureDeltaValue(celsius, tempUnit), temperatureSuffix(tempUnit))
+fun formatTempDelta(
+    celsius: Double,
+    tempUnit: String,
+    signed: Boolean = false,
+): String =
+    String.format(
+        Locale.getDefault(),
+        if (signed) "%+.1f%s" else "%.1f%s",
+        temperatureDeltaValue(celsius, tempUnit),
+        temperatureSuffix(tempUnit),
+    )

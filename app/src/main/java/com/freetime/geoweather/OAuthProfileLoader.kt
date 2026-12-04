@@ -17,44 +17,65 @@ object OAuthProfileLoader {
     private val json = Json { ignoreUnknownKeys = true }
     private val client = HttpClient(OkHttp)
 
-    suspend fun load(provider: String, token: String): OAuthProfile? = runCatching {
-        when (provider.lowercase()) {
-            "github" -> {
-                val response = client.get("https://api.github.com/user") {
-                    header(HttpHeaders.Authorization, "Bearer $token")
-                    header(HttpHeaders.Accept, "application/vnd.github+json")
-                }.body<String>()
-                val profile = json.decodeFromString<GitHubProfile>(response)
-                OAuthProfile(
-                    name = profile.name?.takeIf { it.isNotBlank() } ?: profile.login,
-                    avatarUrl = profile.avatarUrl
-                )
+    suspend fun load(provider: String, token: String): OAuthProfile? =
+        runCatching {
+            when (provider.lowercase()) {
+                "github" -> {
+                    val response =
+                        client
+                            .get("https://api.github.com/user") {
+                                header(
+                                    HttpHeaders.Authorization,
+                                    "Bearer $token",
+                                )
+                                header(
+                                    HttpHeaders.Accept,
+                                    "application/vnd.github+json",
+                                )
+                            }
+                            .body<String>()
+                    val profile = json.decodeFromString<GitHubProfile>(response)
+                    OAuthProfile(
+                        name =
+                            profile.name?.takeIf { it.isNotBlank() }
+                                ?: profile.login,
+                        avatarUrl = profile.avatarUrl,
+                    )
+                }
+                "gitlab" -> {
+                    val response =
+                        client
+                            .get("https://gitlab.com/api/v4/user") {
+                                header(
+                                    HttpHeaders.Authorization,
+                                    "Bearer $token",
+                                )
+                            }
+                            .body<String>()
+                    val profile = json.decodeFromString<GitLabProfile>(response)
+                    OAuthProfile(
+                        name =
+                            profile.name.takeIf { it.isNotBlank() }
+                                ?: profile.username,
+                        avatarUrl = profile.avatarUrl,
+                    )
+                }
+                else -> null
             }
-            "gitlab" -> {
-                val response = client.get("https://gitlab.com/api/v4/user") {
-                    header(HttpHeaders.Authorization, "Bearer $token")
-                }.body<String>()
-                val profile = json.decodeFromString<GitLabProfile>(response)
-                OAuthProfile(
-                    name = profile.name.takeIf { it.isNotBlank() } ?: profile.username,
-                    avatarUrl = profile.avatarUrl
-                )
-            }
-            else -> null
         }
-    }.getOrNull()
+        .getOrNull()
 
     @Serializable
     private data class GitHubProfile(
         val login: String,
         val name: String? = null,
-        @SerialName("avatar_url") val avatarUrl: String? = null
+        @SerialName("avatar_url") val avatarUrl: String? = null,
     )
 
     @Serializable
     private data class GitLabProfile(
         val username: String,
         val name: String,
-        @SerialName("avatar_url") val avatarUrl: String? = null
+        @SerialName("avatar_url") val avatarUrl: String? = null,
     )
 }

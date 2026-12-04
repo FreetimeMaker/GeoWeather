@@ -1,21 +1,22 @@
 package com.freetime.geoweather.data
 
 import androidx.room.Entity
-import androidx.room.PrimaryKey
 import androidx.room.Index
+import androidx.room.PrimaryKey
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.doubleOrNull
-import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.doubleOrNull
+import kotlinx.serialization.json.intOrNull
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
 @Entity(
     tableName = "locations",
-    indices = [
-        Index(value = ["latitude", "longitude"], unique = true)
-    ]
+    indices =
+        [
+            Index(value = ["latitude", "longitude"], unique = true),
+        ],
 )
 data class LocationEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
@@ -29,130 +30,198 @@ data class LocationEntity(
     val changeAlertsEnabled: Boolean = false,
     val changeAlertInterval: String = "3",
     val selected: Boolean = false,
-    // Legacy field retained for database and backup compatibility; no longer affects location selection or ordering.
+    // Legacy field retained for database and backup compatibility; no longer
+    // affects location selection or ordering.
     val isDefault: Boolean = false,
     val sortOrder: Int = 0,
-    val offlinePackEnabled: Boolean = false
+    val offlinePackEnabled: Boolean = false,
 ) {
-    val currentTemp: Double? get() {
-        return try {
-            weatherData?.let { data ->
-                val json = Json.parseToJsonElement(data).jsonObject
-                when {
-                    "current_weather" in json -> json["current_weather"]?.jsonObject?.get("temperature")?.jsonPrimitive?.doubleOrNull
-                    "current" in json -> json["current"]?.jsonObject
-                        ?.get("temperature_2m")?.jsonPrimitive?.doubleOrNull
-                    "temperature_2m" in json -> json["temperature_2m"]?.jsonPrimitive?.doubleOrNull
-                    else -> null
-                }
-            }
-        } catch (e: Exception) { null }
-    }
-
-    val currentWeatherCode: Int? get() {
-        return try {
-            weatherData?.let { data ->
-                val json = Json.parseToJsonElement(data).jsonObject
-                when {
-                    "current_weather" in json -> {
-                        val cw = json["current_weather"]?.jsonObject ?: return null
-                        cw["weather_code"]?.jsonPrimitive?.intOrNull ?: cw["weathercode"]?.jsonPrimitive?.intOrNull
+    val currentTemp: Double?
+        get() {
+            return try {
+                weatherData?.let { data ->
+                    val json = Json.parseToJsonElement(data).jsonObject
+                    when {
+                        "current_weather" in json ->
+                            json["current_weather"]
+                                ?.jsonObject
+                                ?.get("temperature")
+                                ?.jsonPrimitive
+                                ?.doubleOrNull
+                        "current" in json ->
+                            json["current"]
+                                ?.jsonObject
+                                ?.get("temperature_2m")
+                                ?.jsonPrimitive
+                                ?.doubleOrNull
+                        "temperature_2m" in json ->
+                            json["temperature_2m"]?.jsonPrimitive?.doubleOrNull
+                        else -> null
                     }
-                    "current" in json -> {
-                        val current = json["current"]?.jsonObject ?: return null
-                        current["weather_code"]?.jsonPrimitive?.intOrNull
-                            ?: current["weathercode"]?.jsonPrimitive?.intOrNull
-                    }
-                    "weather_code" in json -> json["weather_code"]?.jsonPrimitive?.intOrNull
-                    "weathercode" in json -> json["weathercode"]?.jsonPrimitive?.intOrNull
-                    else -> null
                 }
+            } catch (e: Exception) {
+                null
             }
-        } catch (e: Exception) { null }
-    }
+        }
 
-    val isDay: Boolean get() {
-        return try {
-            weatherData?.let { data ->
-                val json = Json.parseToJsonElement(data).jsonObject
-                if ("current" in json) {
-                    json["current"]?.jsonObject?.get("is_day")?.jsonPrimitive?.intOrNull == 1
-                } else if ("current_weather" in json) {
-                    json["current_weather"]?.jsonObject?.get("is_day")?.jsonPrimitive?.intOrNull == 1
-                } else true
-            } ?: true
-        } catch (e: Exception) { true }
-    }
+    val currentWeatherCode: Int?
+        get() {
+            return try {
+                weatherData?.let { data ->
+                    val json = Json.parseToJsonElement(data).jsonObject
+                    when {
+                        "current_weather" in json -> {
+                            val cw =
+                                json["current_weather"]?.jsonObject
+                                    ?: return null
+                            cw["weather_code"]?.jsonPrimitive?.intOrNull
+                                ?: cw["weathercode"]?.jsonPrimitive?.intOrNull
+                        }
+                        "current" in json -> {
+                            val current =
+                                json["current"]?.jsonObject ?: return null
+                            current["weather_code"]?.jsonPrimitive?.intOrNull
+                                ?: current["weathercode"]
+                                    ?.jsonPrimitive
+                                    ?.intOrNull
+                        }
+                        "weather_code" in json ->
+                            json["weather_code"]?.jsonPrimitive?.intOrNull
+                        "weathercode" in json ->
+                            json["weathercode"]?.jsonPrimitive?.intOrNull
+                        else -> null
+                    }
+                }
+            } catch (e: Exception) {
+                null
+            }
+        }
 
+    val isDay: Boolean
+        get() {
+            return try {
+                weatherData?.let { data ->
+                    val json = Json.parseToJsonElement(data).jsonObject
+                    if ("current" in json) {
+                        json["current"]
+                            ?.jsonObject
+                            ?.get("is_day")
+                            ?.jsonPrimitive
+                            ?.intOrNull == 1
+                    } else if ("current_weather" in json) {
+                        json["current_weather"]
+                            ?.jsonObject
+                            ?.get("is_day")
+                            ?.jsonPrimitive
+                            ?.intOrNull == 1
+                    } else true
+                } ?: true
+            } catch (e: Exception) {
+                true
+            }
+        }
 
     private fun currentObject(): kotlinx.serialization.json.JsonObject? {
         return try {
             weatherData?.let { data ->
                 val json = Json.parseToJsonElement(data).jsonObject
-                json["current"]?.jsonObject ?: json["current_weather"]?.jsonObject
+                json["current"]?.jsonObject
+                    ?: json["current_weather"]?.jsonObject
             }
-        } catch (e: Exception) { null }
+        } catch (e: Exception) {
+            null
+        }
     }
 
-    val currentHumidity: Int? get() {
-        val cur = currentObject() ?: return null
-        return cur["relative_humidity_2m"]?.jsonPrimitive?.intOrNull
-    }
+    val currentHumidity: Int?
+        get() {
+            val cur = currentObject() ?: return null
+            return cur["relative_humidity_2m"]?.jsonPrimitive?.intOrNull
+        }
 
     /** Pressure in hPa. */
-    val currentPressure: Double? get() {
-        val cur = currentObject() ?: return null
-        return cur["pressure_msl"]?.jsonPrimitive?.doubleOrNull
-    }
+    val currentPressure: Double?
+        get() {
+            val cur = currentObject() ?: return null
+            return cur["pressure_msl"]?.jsonPrimitive?.doubleOrNull
+        }
 
     /** Wind speed in km/h. */
-    val currentWindSpeed: Double? get() {
-        val cur = currentObject() ?: return null
-        return cur["wind_speed_10m"]?.jsonPrimitive?.doubleOrNull
-    }
+    val currentWindSpeed: Double?
+        get() {
+            val cur = currentObject() ?: return null
+            return cur["wind_speed_10m"]?.jsonPrimitive?.doubleOrNull
+        }
 
-    val currentWindDirection: Int? get() {
-        val cur = currentObject() ?: return null
-        return cur["wind_direction_10m"]?.jsonPrimitive?.intOrNull
-    }
+    val currentWindDirection: Int?
+        get() {
+            val cur = currentObject() ?: return null
+            return cur["wind_direction_10m"]?.jsonPrimitive?.intOrNull
+        }
 
     /** Feels-like temperature in °C. */
-    val currentFeelsLike: Double? get() {
-        return try {
-            weatherData?.let { data ->
-                val json = Json.parseToJsonElement(data).jsonObject
-                json["current"]?.jsonObject?.get("apparent_temperature")?.jsonPrimitive?.doubleOrNull
+    val currentFeelsLike: Double?
+        get() {
+            return try {
+                weatherData?.let { data ->
+                    val json = Json.parseToJsonElement(data).jsonObject
+                    json["current"]
+                        ?.jsonObject
+                        ?.get("apparent_temperature")
+                        ?.jsonPrimitive
+                        ?.doubleOrNull
+                }
+            } catch (e: Exception) {
+                null
             }
-        } catch (e: Exception) { null }
-    }
+        }
 
     /** Wind gusts in km/h. */
-    val currentWindGusts: Double? get() {
-        val cur = currentObject() ?: return null
-        return cur["wind_gusts_10m"]?.jsonPrimitive?.doubleOrNull
-    }
+    val currentWindGusts: Double?
+        get() {
+            val cur = currentObject() ?: return null
+            return cur["wind_gusts_10m"]?.jsonPrimitive?.doubleOrNull
+        }
 
-    val elevation: Double get() {
-        return try {
-            weatherData?.let { data ->
-                Json.parseToJsonElement(data).jsonObject["elevation"]?.jsonPrimitive?.doubleOrNull
-            } ?: 0.0
-        } catch (e: Exception) { 0.0 }
-    }
+    val elevation: Double
+        get() {
+            return try {
+                weatherData?.let { data ->
+                    Json.parseToJsonElement(data)
+                        .jsonObject["elevation"]
+                        ?.jsonPrimitive
+                        ?.doubleOrNull
+                } ?: 0.0
+            } catch (e: Exception) {
+                0.0
+            }
+        }
 
-    val timezoneName: String get() {
-        return try {
-            weatherData?.let { data ->
-                Json.parseToJsonElement(data).jsonObject["timezone"]?.jsonPrimitive?.content
-            } ?: "UTC"
-        } catch (e: Exception) { "UTC" }
-    }
+    val timezoneName: String
+        get() {
+            return try {
+                weatherData?.let { data ->
+                    Json.parseToJsonElement(data)
+                        .jsonObject["timezone"]
+                        ?.jsonPrimitive
+                        ?.content
+                } ?: "UTC"
+            } catch (e: Exception) {
+                "UTC"
+            }
+        }
 
-    val timezoneAbbr: String get() {
-        return try {
-            weatherData?.let { data ->
-                Json.parseToJsonElement(data).jsonObject["timezone_abbreviation"]?.jsonPrimitive?.content
-            } ?: ""
-        } catch (e: Exception) { "" }
-    }
+    val timezoneAbbr: String
+        get() {
+            return try {
+                weatherData?.let { data ->
+                    Json.parseToJsonElement(data)
+                        .jsonObject["timezone_abbreviation"]
+                        ?.jsonPrimitive
+                        ?.content
+                } ?: ""
+            } catch (e: Exception) {
+                ""
+            }
+        }
 }

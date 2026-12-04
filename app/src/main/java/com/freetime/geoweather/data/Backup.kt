@@ -30,7 +30,7 @@ private var openContinuation: Continuation<String?>? = null
 
 fun registerFilePickers(
     createDocument: ActivityResultLauncher<String>,
-    openDocument: ActivityResultLauncher<Array<String>>
+    openDocument: ActivityResultLauncher<Array<String>>,
 ) {
     createLauncher = createDocument
     openLauncher = openDocument
@@ -65,25 +65,32 @@ fun onOpenDocumentResult(uri: Uri?) {
         return
     }
     try {
-        val text = getAndroidAppContext()?.contentResolver
-            ?.openInputStream(uri)?.bufferedReader()?.readText()
+        val text =
+            getAndroidAppContext()
+                ?.contentResolver
+                ?.openInputStream(uri)
+                ?.bufferedReader()
+                ?.readText()
         cont.resume(text)
     } catch (_: Exception) {
         cont.resume(null)
     }
 }
 
-suspend fun saveTextFile(fileName: String, mimeType: String, content: String): Boolean =
-    suspendCoroutine { cont ->
-        val launcher = createLauncher
-        if (launcher == null) {
-            cont.resume(false)
-            return@suspendCoroutine
-        }
-        createContinuation = cont
-        createContent = content
-        launcher.launch(fileName)
+suspend fun saveTextFile(
+    fileName: String,
+    mimeType: String,
+    content: String,
+): Boolean = suspendCoroutine { cont ->
+    val launcher = createLauncher
+    if (launcher == null) {
+        cont.resume(false)
+        return@suspendCoroutine
     }
+    createContinuation = cont
+    createContent = content
+    launcher.launch(fileName)
+}
 
 suspend fun loadTextFile(mimeTypes: Array<String>): String? =
     suspendCoroutine { cont ->
@@ -101,29 +108,35 @@ fun exportLocationsJson(locations: List<LocationEntity>): String {
     return json.encodeToString(
         JsonObject.serializer(),
         buildJsonObject {
-            put("locations", buildJsonArray {
-                locations.forEach { loc ->
-                    addJsonObject {
-                        put("name", loc.name)
-                        put("lat", loc.latitude)
-                        put("lon", loc.longitude)
-                        put("notif_enabled", loc.notificationsEnabled)
-                        put("notif_time", loc.notificationTime)
-                        put("alert_enabled", loc.changeAlertsEnabled)
-                        put("alert_interval", loc.changeAlertInterval)
-                        put("is_default", loc.isDefault)
+            put(
+                "locations",
+                buildJsonArray {
+                    locations.forEach { loc ->
+                        addJsonObject {
+                            put("name", loc.name)
+                            put("lat", loc.latitude)
+                            put("lon", loc.longitude)
+                            put("notif_enabled", loc.notificationsEnabled)
+                            put("notif_time", loc.notificationTime)
+                            put("alert_enabled", loc.changeAlertsEnabled)
+                            put("alert_interval", loc.changeAlertInterval)
+                            put("is_default", loc.isDefault)
+                        }
                     }
-                }
-            })
+                },
+            )
             put("version", 1)
-        }
+        },
     )
 }
 
 fun parseLocationsBackup(content: String): List<LocationEntity> {
     val root = Json.parseToJsonElement(content).jsonObject
-    val array = root["locations"]?.jsonArray
-        ?: throw IllegalArgumentException("Backup contains no locations array")
+    val array =
+        root["locations"]?.jsonArray
+            ?: throw IllegalArgumentException(
+                "Backup contains no locations array",
+            )
     return array.mapNotNull { element ->
         try {
             val obj = element.jsonObject
@@ -131,11 +144,16 @@ fun parseLocationsBackup(content: String): List<LocationEntity> {
                 name = obj["name"]!!.jsonPrimitive.content,
                 latitude = obj["lat"]!!.jsonPrimitive.double,
                 longitude = obj["lon"]!!.jsonPrimitive.double,
-                notificationsEnabled = obj["notif_enabled"]?.jsonPrimitive?.booleanOrNull ?: false,
-                notificationTime = obj["notif_time"]?.jsonPrimitive?.contentOrNull ?: "08:00",
-                changeAlertsEnabled = obj["alert_enabled"]?.jsonPrimitive?.booleanOrNull ?: false,
-                changeAlertInterval = obj["alert_interval"]?.jsonPrimitive?.contentOrNull ?: "3",
-                isDefault = obj["is_default"]?.jsonPrimitive?.booleanOrNull ?: false
+                notificationsEnabled =
+                    obj["notif_enabled"]?.jsonPrimitive?.booleanOrNull ?: false,
+                notificationTime =
+                    obj["notif_time"]?.jsonPrimitive?.contentOrNull ?: "08:00",
+                changeAlertsEnabled =
+                    obj["alert_enabled"]?.jsonPrimitive?.booleanOrNull ?: false,
+                changeAlertInterval =
+                    obj["alert_interval"]?.jsonPrimitive?.contentOrNull ?: "3",
+                isDefault =
+                    obj["is_default"]?.jsonPrimitive?.booleanOrNull ?: false,
             )
         } catch (_: Exception) {
             null

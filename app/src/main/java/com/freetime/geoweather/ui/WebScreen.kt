@@ -10,7 +10,7 @@ import com.freetime.browser.FreetimeBrowserScreen
 fun WebScreen(
     url: String,
     title: String,
-    onBack: () -> Unit
+    onBack: () -> Unit,
 ) {
     FreetimeBrowserScreen(
         initialUrl = url,

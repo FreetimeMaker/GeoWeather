@@ -21,10 +21,14 @@ import kotlinx.coroutines.launch
 fun FreetimeNotificationSettings(onError: (String) -> Unit) {
     val context = LocalContext.current.applicationContext
     val scope = rememberCoroutineScope()
-    var categories by remember(context) { mutableStateOf<Map<NotificationCategory, Boolean>?>(null) }
+    var categories by
+        remember(context) {
+            mutableStateOf<Map<NotificationCategory, Boolean>?>(null)
+        }
     var loadFailed by remember(context) { mutableStateOf(false) }
     var loadAttempt by remember(context) { mutableIntStateOf(0) }
-    var savingCategory by remember(context) { mutableStateOf<NotificationCategory?>(null) }
+    var savingCategory by
+        remember(context) { mutableStateOf<NotificationCategory?>(null) }
     val saveError = stringResource(Res.string.freetime_notifications_save_error)
     val currentOnError by rememberUpdatedState(onError)
 
@@ -32,13 +36,18 @@ fun FreetimeNotificationSettings(onError: (String) -> Unit) {
         loadFailed = false
         try {
             (context as GeoWeatherApp).awaitNotificationsInitialized()
-            categories = listOf(
-                NotificationCategory.UPDATES,
-                NotificationCategory.CHANGELOGS,
-                NotificationCategory.DEVELOPER_MESSAGES
-            ).associateWith { category ->
-                FreetimeNotifications.isCategoryEnabled(context, category)
-            }
+            categories =
+                listOf(
+                        NotificationCategory.UPDATES,
+                        NotificationCategory.CHANGELOGS,
+                        NotificationCategory.DEVELOPER_MESSAGES,
+                    )
+                    .associateWith { category ->
+                        FreetimeNotifications.isCategoryEnabled(
+                            context,
+                            category,
+                        )
+                    }
         } catch (error: CancellationException) {
             throw error
         } catch (_: Exception) {
@@ -49,7 +58,7 @@ fun FreetimeNotificationSettings(onError: (String) -> Unit) {
     Text(
         stringResource(Res.string.freetime_notifications_polling_info),
         style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 
     val loadedCategories = categories
@@ -57,7 +66,7 @@ fun FreetimeNotificationSettings(onError: (String) -> Unit) {
         loadFailed -> {
             Text(
                 stringResource(Res.string.freetime_notifications_load_error),
-                color = MaterialTheme.colorScheme.error
+                color = MaterialTheme.colorScheme.error,
             )
             TextButton(onClick = { loadAttempt++ }) {
                 Text(stringResource(Res.string.freetime_notifications_retry))
@@ -66,58 +75,71 @@ fun FreetimeNotificationSettings(onError: (String) -> Unit) {
         loadedCategories == null -> {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 CircularProgressIndicator(Modifier.size(24.dp))
                 Text(stringResource(Res.string.freetime_notifications_loading))
             }
         }
         else -> {
-            val labels = listOf(
-                NotificationCategory.UPDATES to Res.string.freetime_notifications_updates,
-                NotificationCategory.CHANGELOGS to Res.string.freetime_notifications_changelogs,
-                NotificationCategory.DEVELOPER_MESSAGES to Res.string.freetime_notifications_developer_messages
-            )
+            val labels =
+                listOf(
+                    NotificationCategory.UPDATES to
+                        Res.string.freetime_notifications_updates,
+                    NotificationCategory.CHANGELOGS to
+                        Res.string.freetime_notifications_changelogs,
+                    NotificationCategory.DEVELOPER_MESSAGES to
+                        Res.string.freetime_notifications_developer_messages,
+                )
             labels.forEach { (category, label) ->
                 val checked = loadedCategories.getValue(category)
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .toggleable(
-                            value = checked,
-                            enabled = savingCategory == null,
-                            role = Role.Switch,
-                            onValueChange = { enabled ->
-                                // Claim the save before launching so rapid taps cannot overlap writes.
-                                if (savingCategory == null) {
-                                    savingCategory = category
-                                    scope.launch {
-                                        try {
-                                            FreetimeNotifications.setCategoryEnabled(context, category, enabled)
-                                            categories = loadedCategories + (category to enabled)
-                                        } catch (error: CancellationException) {
-                                            throw error
-                                        } catch (_: Exception) {
-                                            currentOnError(saveError)
-                                        } finally {
-                                            savingCategory = null
+                    modifier =
+                        Modifier.fillMaxWidth()
+                            .toggleable(
+                                value = checked,
+                                enabled = savingCategory == null,
+                                role = Role.Switch,
+                                onValueChange = { enabled ->
+                                    // Claim the save before launching so rapid
+                                    // taps cannot overlap writes.
+                                    if (savingCategory == null) {
+                                        savingCategory = category
+                                        scope.launch {
+                                            try {
+                                                FreetimeNotifications
+                                                    .setCategoryEnabled(
+                                                        context,
+                                                        category,
+                                                        enabled,
+                                                    )
+                                                categories =
+                                                    loadedCategories +
+                                                        (category to enabled)
+                                            } catch (
+                                                error: CancellationException,) {
+                                                throw error
+                                            } catch (_: Exception) {
+                                                currentOnError(saveError)
+                                            } finally {
+                                                savingCategory = null
+                                            }
                                         }
                                     }
-                                }
-                            }
-                        )
-                        .padding(vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                                },
+                            )
+                            .padding(vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         stringResource(label),
                         modifier = Modifier.weight(1f),
-                        style = MaterialTheme.typography.bodyLarge
+                        style = MaterialTheme.typography.bodyLarge,
                     )
                     Switch(
                         checked = checked,
                         enabled = savingCategory == null,
-                        onCheckedChange = null
+                        onCheckedChange = null,
                     )
                 }
             }
@@ -125,7 +147,7 @@ fun FreetimeNotificationSettings(onError: (String) -> Unit) {
                 Text(
                     stringResource(Res.string.freetime_notifications_saving),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }

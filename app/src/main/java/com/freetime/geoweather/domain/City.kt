@@ -5,5 +5,5 @@ data class City(
     val latitude: Double,
     val longitude: Double,
     val country: String? = null,
-    val admin1: String? = null
+    val admin1: String? = null,
 )

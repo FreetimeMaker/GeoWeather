@@ -1,209 +1,209 @@
 name: Build, Sign and Release Android App
 
 on:
-  push:
-    branches:
-      - "**"
-  workflow_dispatch:
+    push:
+        branches:
+            - '**'
+    workflow_dispatch:
 
 permissions:
-  contents: write
-  id-token: write
+    contents: write
+    id-token: write
 
 jobs:
-  build_sign_and_release_android_app:
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
+    build_sign_and_release_android_app:
+        runs-on: ubuntu-latest
+        timeout-minutes: 90
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-          submodules: "recursive"
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
+                  submodules: recursive
 
-      - name: Detect version and tag status
-        id: versioncheck
-        shell: bash
-        run: |
-          set -euo pipefail
-          VERSION=$(grep 'versionName' app/build.gradle.kts | sed -E 's/.*versionName[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/')
-          if [ -z "$VERSION" ] || [ "$VERSION" = "\\1" ]; then
-            echo "Could not determine versionName from app/build.gradle.kts" >&2
-            exit 1
-          fi
-          echo "Detected GeoWeather version: $VERSION"
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+            - name: Detect version and tag status
+              id: versioncheck
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  VERSION=$(grep 'versionName' app/build.gradle.kts | sed -E 's/.*versionName[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/')
+                  if [ -z "$VERSION" ] || [ "$VERSION" = "\\1" ]; then
+                    echo "Could not determine versionName from app/build.gradle.kts" >&2
+                    exit 1
+                  fi
+                  echo "Detected GeoWeather version: $VERSION"
+                  echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
-          git fetch --tags
-          if git rev-parse "v$VERSION" >/dev/null 2>&1; then
-            echo "create_tag=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "create_tag=true" >> "$GITHUB_OUTPUT"
-          fi
+                  git fetch --tags
+                  if git rev-parse "v$VERSION" >/dev/null 2>&1; then
+                    echo "create_tag=false" >> "$GITHUB_OUTPUT"
+                  else
+                    echo "create_tag=true" >> "$GITHUB_OUTPUT"
+                  fi
 
-      - name: Checkout Keystore Repository
-        uses: actions/checkout@v7
-        with:
-          repository: ${{ secrets.KEYSTORE_REPOSITORY }}
-          token: ${{ secrets.KEYSTORE_ACCESS_TOKEN }}
-          path: keystore
+            - name: Checkout Keystore Repository
+              uses: actions/checkout@v7
+              with:
+                  repository: ${{ secrets.KEYSTORE_REPOSITORY }}
+                  token: ${{ secrets.KEYSTORE_ACCESS_TOKEN }}
+                  path: keystore
 
-      - name: Install Java
-        uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: 25
-          cache: "gradle"
+            - name: Install Java
+              uses: actions/setup-java@v6
+              with:
+                  distribution: temurin
+                  java-version: 25
+                  cache: gradle
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6
+            - name: Setup Gradle
+              uses: gradle/actions/setup-gradle@v6
 
-      - name: Build Android App
-        run: ./gradlew :app:assembleRelease
+            - name: Build Android App
+              run: ./gradlew :app:assembleRelease
 
-      - name: Install Android Build Tools 35.0.0
-        shell: bash
-        run: |
-          set -euo pipefail
-          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
-          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
-          if [ ! -x "$SDKMANAGER" ]; then
-            SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -path '*/bin/sdkmanager' 2>/dev/null | sort -V | tail -n1)"
-          fi
-          "$SDKMANAGER" --sdk_root="$SDK_ROOT" "build-tools;35.0.0"
+            - name: Install Android Build Tools 35.0.0
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+                  SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+                  if [ ! -x "$SDKMANAGER" ]; then
+                    SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -path '*/bin/sdkmanager' 2>/dev/null | sort -V | tail -n1)"
+                  fi
+                  "$SDKMANAGER" --sdk_root="$SDK_ROOT" "build-tools;35.0.0"
 
-      - name: Find Android Build Tools
-        id: android_tools
-        shell: bash
-        run: |
-          set -euo pipefail
-          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
-          APKSIGNER="$SDK_ROOT/build-tools/35.0.0/apksigner"
-          ZIPALIGN="$SDK_ROOT/build-tools/35.0.0/zipalign"
+            - name: Find Android Build Tools
+              id: android_tools
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+                  APKSIGNER="$SDK_ROOT/build-tools/35.0.0/apksigner"
+                  ZIPALIGN="$SDK_ROOT/build-tools/35.0.0/zipalign"
 
-          test -x "$APKSIGNER"
-          test -x "$ZIPALIGN"
+                  test -x "$APKSIGNER"
+                  test -x "$ZIPALIGN"
 
-          "$APKSIGNER" version
-          echo "apksigner=$APKSIGNER" >> "$GITHUB_OUTPUT"
-          echo "zipalign=$ZIPALIGN" >> "$GITHUB_OUTPUT"
+                  "$APKSIGNER" version
+                  echo "apksigner=$APKSIGNER" >> "$GITHUB_OUTPUT"
+                  echo "zipalign=$ZIPALIGN" >> "$GITHUB_OUTPUT"
 
-      - name: Check Gradle APK alignment
-        id: align_apk
-        shell: bash
-        run: |
-          set -euo pipefail
-          UNSIGNED_APK="app/build/outputs/apk/release/app-release-unsigned.apk"
-          # Do not rewrite ZIP headers: F-Droid compares the APK produced by Gradle.
-          "${{ steps.android_tools.outputs.zipalign }}" \
-            -c \
-            -P 16 \
-            4 \
-            "$UNSIGNED_APK"
+            - name: Check Gradle APK alignment
+              id: align_apk
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  UNSIGNED_APK="app/build/outputs/apk/release/app-release-unsigned.apk"
+                  # Do not rewrite ZIP headers: F-Droid compares the APK produced by Gradle.
+                  "${{ steps.android_tools.outputs.zipalign }}" \
+                    -c \
+                    -P 16 \
+                    4 \
+                    "$UNSIGNED_APK"
 
-          echo "aligned_apk=$UNSIGNED_APK" >> "$GITHUB_OUTPUT"
+                  echo "aligned_apk=$UNSIGNED_APK" >> "$GITHUB_OUTPUT"
 
-      - name: Sign Android
-        id: sign_apk
-        shell: bash
-        env:
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-        run: |
-          set -euo pipefail
-          ALIGNED_APK="${{ steps.align_apk.outputs.aligned_apk }}"
-          SIGNED_APK="GeoWeather-v${{ steps.versioncheck.outputs.version }}.apk"
-          KEYSTORE_PATH="./keystore/GeoWeather-KeyStore.jks"
+            - name: Sign Android
+              id: sign_apk
+              shell: bash
+              env:
+                  KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+              run: |
+                  set -euo pipefail
+                  ALIGNED_APK="${{ steps.align_apk.outputs.aligned_apk }}"
+                  SIGNED_APK="GeoWeather-v${{ steps.versioncheck.outputs.version }}.apk"
+                  KEYSTORE_PATH="./keystore/GeoWeather-KeyStore.jks"
 
-          # Preserve Gradle ZIP padding; default apksigner realignment changes local headers.
-          echo "==> Signiere APK: $SIGNED_APK"
-          "${{ steps.android_tools.outputs.apksigner }}" sign \
-            --alignment-preserved true \
-            --ks "$KEYSTORE_PATH" \
-            --ks-key-alias alle \
-            --ks-pass env:KEYSTORE_PASSWORD \
-            --key-pass env:KEYSTORE_PASSWORD \
-            --out "$SIGNED_APK" \
-            "$ALIGNED_APK"
+                  # Preserve Gradle ZIP padding; default apksigner realignment changes local headers.
+                  echo "==> Signiere APK: $SIGNED_APK"
+                  "${{ steps.android_tools.outputs.apksigner }}" sign \
+                    --alignment-preserved true \
+                    --ks "$KEYSTORE_PATH" \
+                    --ks-key-alias alle \
+                    --ks-pass env:KEYSTORE_PASSWORD \
+                    --key-pass env:KEYSTORE_PASSWORD \
+                    --out "$SIGNED_APK" \
+                    "$ALIGNED_APK"
 
-          echo "signed_apk=$SIGNED_APK" >> "$GITHUB_OUTPUT"
+                  echo "signed_apk=$SIGNED_APK" >> "$GITHUB_OUTPUT"
 
-      - name: Verify APK
-        shell: bash
-        run: |
-          set -euo pipefail
-          APK="${{ steps.sign_apk.outputs.signed_apk }}"
+            - name: Verify APK
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  APK="${{ steps.sign_apk.outputs.signed_apk }}"
 
-          echo "==> Überprüfe Signatur"
-          "${{ steps.android_tools.outputs.apksigner }}" verify --verbose "$APK"
+                  echo "==> Überprüfe Signatur"
+                  "${{ steps.android_tools.outputs.apksigner }}" verify --verbose "$APK"
 
-          echo "==> Überprüfe Alignment"
-          "${{ steps.android_tools.outputs.zipalign }}" -c -P 16 -v 4 "$APK"
+                  echo "==> Überprüfe Alignment"
+                  "${{ steps.android_tools.outputs.zipalign }}" -c -P 16 -v 4 "$APK"
 
-      - name: Upload APK as build artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: GeoWeather-v${{ steps.versioncheck.outputs.version }}.apk
-          path: GeoWeather-v${{ steps.versioncheck.outputs.version }}.apk
-          if-no-files-found: error
-          retention-days: 90
+            - name: Upload APK as build artifact
+              uses: actions/upload-artifact@v7
+              with:
+                  name: GeoWeather-v${{ steps.versioncheck.outputs.version }}.apk
+                  path: GeoWeather-v${{ steps.versioncheck.outputs.version }}.apk
+                  if-no-files-found: error
+                  retention-days: 90
 
-      - name: Test in official F-Droid buildserver image
-        id: fdroid_check
-        shell: bash
-        env:
-          BUILD_IMAGE: registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie
-        run: |
-          set -euo pipefail
-          mkdir -p fdroid-results
-          # Only expose a clean source clone, never the signing keystore or checkout credentials.
-          git clone --no-local "$GITHUB_WORKSPACE" "$RUNNER_TEMP/fdroid-source"
-          git -C "$RUNNER_TEMP/fdroid-source" checkout --detach "$GITHUB_SHA"
-          docker pull "$BUILD_IMAGE"
-          docker image inspect "$BUILD_IMAGE" --format '{{json .RepoDigests}}' > fdroid-results/image-digest.json
-          docker run --rm \
-            --mount "type=bind,source=$RUNNER_TEMP/fdroid-source,target=/checkout,readonly" \
-            --mount "type=bind,source=$GITHUB_WORKSPACE/${{ steps.sign_apk.outputs.signed_apk }},target=/reference.apk,readonly" \
-            --mount "type=bind,source=$GITHUB_WORKSPACE/fdroid-results,target=/output" \
-            --entrypoint /bin/bash \
-            "$BUILD_IMAGE" /checkout/.github/scripts/fdroid-build.sh
+            - name: Test in official F-Droid buildserver image
+              id: fdroid_check
+              shell: bash
+              env:
+                  BUILD_IMAGE: registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie
+              run: |
+                  set -euo pipefail
+                  mkdir -p fdroid-results
+                  # Only expose a clean source clone, never the signing keystore or checkout credentials.
+                  git clone --no-local "$GITHUB_WORKSPACE" "$RUNNER_TEMP/fdroid-source"
+                  git -C "$RUNNER_TEMP/fdroid-source" checkout --detach "$GITHUB_SHA"
+                  docker pull "$BUILD_IMAGE"
+                  docker image inspect "$BUILD_IMAGE" --format '{{json .RepoDigests}}' > fdroid-results/image-digest.json
+                  docker run --rm \
+                    --mount "type=bind,source=$RUNNER_TEMP/fdroid-source,target=/checkout,readonly" \
+                    --mount "type=bind,source=$GITHUB_WORKSPACE/${{ steps.sign_apk.outputs.signed_apk }},target=/reference.apk,readonly" \
+                    --mount "type=bind,source=$GITHUB_WORKSPACE/fdroid-results,target=/output" \
+                    --entrypoint /bin/bash \
+                    "$BUILD_IMAGE" /checkout/.github/scripts/fdroid-build.sh
 
-      - name: Upload F-Droid logs and unsigned APK
-        if: ${{ !cancelled() && steps.fdroid_check.outcome != 'skipped' }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: fdroid-build-results
-          path: fdroid-results/
-          if-no-files-found: warn
-          retention-days: 7
+            - name: Upload F-Droid logs and unsigned APK
+              if: ${{ !cancelled() && steps.fdroid_check.outcome != 'skipped' }}
+              uses: actions/upload-artifact@v7
+              with:
+                  name: fdroid-build-results
+                  path: fdroid-results/
+                  if-no-files-found: warn
+                  retention-days: 7
 
-      - name: Create and push tag
-        if: steps.versioncheck.outputs.create_tag == 'true'
-        env:
-          VERSION: ${{ steps.versioncheck.outputs.version }}
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git tag -a "v$VERSION" -m "GeoWeather v$VERSION"
-          git push origin "v$VERSION"
+            - name: Create and push tag
+              if: steps.versioncheck.outputs.create_tag == 'true'
+              env:
+                  VERSION: ${{ steps.versioncheck.outputs.version }}
+              run: |
+                  set -euo pipefail
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git tag -a "v$VERSION" -m "GeoWeather v$VERSION"
+                  git push origin "v$VERSION"
 
-      - name: Create release notes
-        run: |
-          {
-            echo "## What's new"
-            echo ""
-            cat fastlane/metadata/android/en-US/changelogs/default.txt
-          } > release-notes.md
+            - name: Create release notes
+              run: |
+                  {
+                    echo "## What's new"
+                    echo ""
+                    cat fastlane/metadata/android/en-US/changelogs/default.txt
+                  } > release-notes.md
 
-      - name: Upload APK to Release
-        if: steps.versioncheck.outputs.create_tag == 'true'
-        uses: softprops/action-gh-release@v3
-        with:
-          tag_name: v${{ steps.versioncheck.outputs.version }}
-          name: GeoWeather v${{ steps.versioncheck.outputs.version }}
-          body_path: release-notes.md
-          files: |
-            GeoWeather-v${{ steps.versioncheck.outputs.version }}.apk
-          draft: false
-          generate_release_notes: true
+            - name: Upload APK to Release
+              if: steps.versioncheck.outputs.create_tag == 'true'
+              uses: softprops/action-gh-release@v3
+              with:
+                  tag_name: v${{ steps.versioncheck.outputs.version }}
+                  name: GeoWeather v${{ steps.versioncheck.outputs.version }}
+                  body_path: release-notes.md
+                  files: |
+                      GeoWeather-v${{ steps.versioncheck.outputs.version }}.apk
+                  draft: false
+                  generate_release_notes: true

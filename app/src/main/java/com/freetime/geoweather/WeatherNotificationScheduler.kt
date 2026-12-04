@@ -22,32 +22,43 @@ object WeatherNotificationScheduler {
             return
         }
 
-        val time = runCatching { LocalTime.parse(location.notificationTime) }
+        val time = runCatching {
+            LocalTime.parse(location.notificationTime)
+        }
             .getOrDefault(LocalTime.of(8, 0))
         val now = LocalDateTime.now()
         var next = now.toLocalDate().atTime(time)
         if (!next.isAfter(now)) next = next.plusDays(1)
-        val delayMinutes = Duration.between(now, next).toMinutes().coerceAtLeast(1)
+        val delayMinutes =
+            Duration.between(now, next).toMinutes().coerceAtLeast(1)
 
-        val request = PeriodicWorkRequestBuilder<WeatherNotificationWorker>(1, TimeUnit.DAYS)
-            .setInitialDelay(delayMinutes, TimeUnit.MINUTES)
-            .setConstraints(
-                Constraints.Builder()
-                    .setRequiredNetworkType(NetworkType.CONNECTED)
-                    .build()
-            )
-            .setInputData(
-                Data.Builder()
-                    .putLong(WeatherNotificationWorker.KEY_LOCATION_ID, location.id)
-                    .build()
-            )
-            .build()
+        val request =
+            PeriodicWorkRequestBuilder<WeatherNotificationWorker>(
+                    1,
+                    TimeUnit.DAYS,
+                )
+                .setInitialDelay(delayMinutes, TimeUnit.MINUTES)
+                .setConstraints(
+                    Constraints.Builder()
+                        .setRequiredNetworkType(NetworkType.CONNECTED)
+                        .build(),
+                )
+                .setInputData(
+                    Data.Builder()
+                        .putLong(
+                            WeatherNotificationWorker.KEY_LOCATION_ID,
+                            location.id,
+                        )
+                        .build(),
+                )
+                .build()
 
-        WorkManager.getInstance(context).enqueueUniquePeriodicWork(
-            workName(location.id),
-            ExistingPeriodicWorkPolicy.UPDATE,
-            request
-        )
+        WorkManager.getInstance(context)
+            .enqueueUniquePeriodicWork(
+                workName(location.id),
+                ExistingPeriodicWorkPolicy.UPDATE,
+                request,
+            )
     }
 
     fun cancel(context: Context, locationId: Long) {

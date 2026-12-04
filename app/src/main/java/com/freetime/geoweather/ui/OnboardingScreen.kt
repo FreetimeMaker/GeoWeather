@@ -16,41 +16,57 @@ import com.freetime.geoweather.R as Res
 @Composable
 fun OnboardingScreen(onDone: () -> Unit) {
     var page by remember { mutableIntStateOf(0) }
-    val titles = listOf(Res.string.onboarding_weather, Res.string.onboarding_alerts, Res.string.onboarding_account)
-    val texts = listOf(Res.string.onboarding_weather_desc, Res.string.onboarding_alerts_desc, Res.string.onboarding_account_desc)
+    val titles =
+        listOf(
+            Res.string.onboarding_weather,
+            Res.string.onboarding_alerts,
+            Res.string.onboarding_account,
+        )
+    val texts =
+        listOf(
+            Res.string.onboarding_weather_desc,
+            Res.string.onboarding_alerts_desc,
+            Res.string.onboarding_account_desc,
+        )
 
-    Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+    Box(
+        Modifier.fillMaxSize().padding(24.dp),
+        contentAlignment = Alignment.Center,
+    ) {
         Card(
-            modifier = Modifier
-                .fillMaxWidth()
-                
+            modifier = Modifier.fillMaxWidth(),
         ) {
             Column(
                 Modifier.fillMaxWidth().padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 Text(
                     text = stringResource(titles[page]),
                     style = MaterialTheme.typography.headlineMedium,
-                    maxLines = 2
+                    maxLines = 2,
                 )
                 Text(
                     text = stringResource(texts[page]),
-                    style = MaterialTheme.typography.bodyLarge
+                    style = MaterialTheme.typography.bodyLarge,
                 )
                 LinearProgressIndicator(
                     progress = { (page + 1) / 3f },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
                 Row(
                     Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Button(onClick = onDone) {
                         Text(stringResource(Res.string.skip))
                     }
                     Button(onClick = { if (page < 2) page++ else onDone() }) {
-                        Text(stringResource(if (page < 2) Res.string.next else Res.string.done))
+                        Text(
+                            stringResource(
+                                if (page < 2) Res.string.next
+                                else Res.string.done,
+                            ),
+                        )
                     }
                 }
             }

@@ -41,33 +41,41 @@ class AppSettings(private val settings: Settings) {
         const val KEY_LAST_LOCATION_ID = "last_location_id"
     }
 
-    private val _startScreen = MutableStateFlow(
-        settings.getString(KEY_START_SCREEN, "overview")
-            .takeIf { it in setOf("last", "overview", "current") } ?: "overview"
-    )
+    private val _startScreen =
+        MutableStateFlow(
+            settings.getString(KEY_START_SCREEN, "overview").takeIf {
+                it in setOf("last", "overview", "current")
+            } ?: "overview",
+        )
     val startScreen: StateFlow<String> = _startScreen.asStateFlow()
+
     fun setStartScreen(value: String) {
         require(value in setOf("last", "overview", "current"))
         settings[KEY_START_SCREEN] = value
         _startScreen.value = value
     }
 
-    private val _detailLevel = MutableStateFlow(settings.getString(KEY_DETAIL_LEVEL, "compact"))
+    private val _detailLevel =
+        MutableStateFlow(settings.getString(KEY_DETAIL_LEVEL, "compact"))
     val detailLevel: StateFlow<String> = _detailLevel.asStateFlow()
+
     fun setDetailLevel(value: String) {
         require(value in setOf("compact", "detailed"))
         settings[KEY_DETAIL_LEVEL] = value
         _detailLevel.value = value
     }
 
-    private val _lastLocationId = MutableStateFlow(settings.getLong(KEY_LAST_LOCATION_ID, -1L))
+    private val _lastLocationId =
+        MutableStateFlow(settings.getLong(KEY_LAST_LOCATION_ID, -1L))
     val lastLocationId: StateFlow<Long> = _lastLocationId.asStateFlow()
+
     fun setLastLocationId(value: Long) {
         settings[KEY_LAST_LOCATION_ID] = value
         _lastLocationId.value = value
     }
 
-    private val _persistentNotif = MutableStateFlow(settings.getBoolean(KEY_PERSISTENT_NOTIF, false))
+    private val _persistentNotif =
+        MutableStateFlow(settings.getBoolean(KEY_PERSISTENT_NOTIF, false))
     val persistentNotif: StateFlow<Boolean> = _persistentNotif.asStateFlow()
 
     fun setPersistentNotif(enabled: Boolean) {
@@ -75,7 +83,8 @@ class AppSettings(private val settings: Settings) {
         _persistentNotif.value = enabled
     }
 
-    private val _tempUnit = MutableStateFlow(settings.getString(KEY_TEMP_UNIT, "celsius"))
+    private val _tempUnit =
+        MutableStateFlow(settings.getString(KEY_TEMP_UNIT, "celsius"))
     val tempUnit: StateFlow<String> = _tempUnit.asStateFlow()
 
     fun setTempUnit(unit: String) {
@@ -83,7 +92,8 @@ class AppSettings(private val settings: Settings) {
         _tempUnit.value = unit
     }
 
-    private val _useSystemTheme = MutableStateFlow(settings.getBoolean(KEY_USE_SYSTEM_THEME, true))
+    private val _useSystemTheme =
+        MutableStateFlow(settings.getBoolean(KEY_USE_SYSTEM_THEME, true))
     val useSystemTheme: StateFlow<Boolean> = _useSystemTheme.asStateFlow()
 
     fun setUseSystemTheme(use: Boolean) {
@@ -91,7 +101,8 @@ class AppSettings(private val settings: Settings) {
         _useSystemTheme.value = use
     }
 
-    private val _darkModeEnabled = MutableStateFlow(settings.getBoolean(KEY_DARK_MODE, false))
+    private val _darkModeEnabled =
+        MutableStateFlow(settings.getBoolean(KEY_DARK_MODE, false))
     val darkModeEnabled: StateFlow<Boolean> = _darkModeEnabled.asStateFlow()
 
     fun setDarkModeEnabled(enabled: Boolean) {
@@ -99,7 +110,8 @@ class AppSettings(private val settings: Settings) {
         _darkModeEnabled.value = enabled
     }
 
-    private val _dynamicColor = MutableStateFlow(settings.getBoolean(KEY_DYNAMIC_COLOR, true))
+    private val _dynamicColor =
+        MutableStateFlow(settings.getBoolean(KEY_DYNAMIC_COLOR, true))
     val dynamicColor: StateFlow<Boolean> = _dynamicColor.asStateFlow()
 
     fun setDynamicColor(enabled: Boolean) {
@@ -107,7 +119,8 @@ class AppSettings(private val settings: Settings) {
         _dynamicColor.value = enabled
     }
 
-    private val _oledBlack = MutableStateFlow(settings.getBoolean(KEY_OLED_BLACK, false))
+    private val _oledBlack =
+        MutableStateFlow(settings.getBoolean(KEY_OLED_BLACK, false))
     val oledBlack: StateFlow<Boolean> = _oledBlack.asStateFlow()
 
     fun setOledBlack(enabled: Boolean) {
@@ -115,7 +128,8 @@ class AppSettings(private val settings: Settings) {
         _oledBlack.value = enabled
     }
 
-    private val _windUnit = MutableStateFlow(settings.getString(KEY_WIND_UNIT, "kmh"))
+    private val _windUnit =
+        MutableStateFlow(settings.getString(KEY_WIND_UNIT, "kmh"))
     val windUnit: StateFlow<String> = _windUnit.asStateFlow()
 
     fun setWindUnit(unit: String) {
@@ -123,7 +137,8 @@ class AppSettings(private val settings: Settings) {
         _windUnit.value = unit
     }
 
-    private val _pressureUnit = MutableStateFlow(settings.getString(KEY_PRESSURE_UNIT, "hpa"))
+    private val _pressureUnit =
+        MutableStateFlow(settings.getString(KEY_PRESSURE_UNIT, "hpa"))
     val pressureUnit: StateFlow<String> = _pressureUnit.asStateFlow()
 
     fun setPressureUnit(unit: String) {
@@ -131,7 +146,8 @@ class AppSettings(private val settings: Settings) {
         _pressureUnit.value = unit
     }
 
-    private val _tempThreshold = MutableStateFlow(settings.getInt(KEY_TEMP_THRESHOLD, 5))
+    private val _tempThreshold =
+        MutableStateFlow(settings.getInt(KEY_TEMP_THRESHOLD, 5))
     val tempThreshold: StateFlow<Int> = _tempThreshold.asStateFlow()
 
     fun setTempThreshold(value: Int) {
@@ -139,7 +155,8 @@ class AppSettings(private val settings: Settings) {
         _tempThreshold.value = value
     }
 
-    private val _windThreshold = MutableStateFlow(settings.getInt(KEY_WIND_THRESHOLD, 15))
+    private val _windThreshold =
+        MutableStateFlow(settings.getInt(KEY_WIND_THRESHOLD, 15))
     val windThreshold: StateFlow<Int> = _windThreshold.asStateFlow()
 
     fun setWindThreshold(value: Int) {
@@ -147,87 +164,148 @@ class AppSettings(private val settings: Settings) {
         _windThreshold.value = value
     }
 
-    private val _disablePrivateView = MutableStateFlow(settings.getBoolean(KEY_DISABLE_PRIVATE_VIEW, false))
-    val disablePrivateView: StateFlow<Boolean> = _disablePrivateView.asStateFlow()
+    private val _disablePrivateView =
+        MutableStateFlow(settings.getBoolean(KEY_DISABLE_PRIVATE_VIEW, false))
+    val disablePrivateView: StateFlow<Boolean> =
+        _disablePrivateView.asStateFlow()
 
     fun setDisablePrivateView(disabled: Boolean) {
         settings[KEY_DISABLE_PRIVATE_VIEW] = disabled
         _disablePrivateView.value = disabled
     }
 
-    private val _openExternalBrowser = MutableStateFlow(settings.getBoolean(KEY_OPEN_EXTERNAL_BROWSER, false))
-    val openExternalBrowser: StateFlow<Boolean> = _openExternalBrowser.asStateFlow()
+    private val _openExternalBrowser =
+        MutableStateFlow(settings.getBoolean(KEY_OPEN_EXTERNAL_BROWSER, false))
+    val openExternalBrowser: StateFlow<Boolean> =
+        _openExternalBrowser.asStateFlow()
 
     fun setOpenExternalBrowser(open: Boolean) {
         settings[KEY_OPEN_EXTERNAL_BROWSER] = open
         _openExternalBrowser.value = open
     }
-    private val _notificationProfile = MutableStateFlow(settings.getString(KEY_NOTIFICATION_PROFILE, "normal"))
-    val notificationProfile: StateFlow<String> = _notificationProfile.asStateFlow()
+
+    private val _notificationProfile =
+        MutableStateFlow(settings.getString(KEY_NOTIFICATION_PROFILE, "normal"))
+    val notificationProfile: StateFlow<String> =
+        _notificationProfile.asStateFlow()
+
     fun setNotificationProfile(value: String) {
         settings[KEY_NOTIFICATION_PROFILE] = value
         _notificationProfile.value = value
     }
 
-    private val _quietHours = MutableStateFlow(settings.getBoolean(KEY_QUIET_HOURS, true))
+    private val _quietHours =
+        MutableStateFlow(settings.getBoolean(KEY_QUIET_HOURS, true))
     val quietHours: StateFlow<Boolean> = _quietHours.asStateFlow()
+
     fun setQuietHours(value: Boolean) {
         settings[KEY_QUIET_HOURS] = value
         _quietHours.value = value
     }
 
-    private val _smartRainAlert = MutableStateFlow(settings.getBoolean(KEY_SMART_RAIN_ALERT, true))
+    private val _smartRainAlert =
+        MutableStateFlow(settings.getBoolean(KEY_SMART_RAIN_ALERT, true))
     val smartRainAlert: StateFlow<Boolean> = _smartRainAlert.asStateFlow()
-    fun setSmartRainAlert(value: Boolean) { settings[KEY_SMART_RAIN_ALERT] = value; _smartRainAlert.value = value }
 
-    private val _smartWindAlert = MutableStateFlow(settings.getBoolean(KEY_SMART_WIND_ALERT, true))
+    fun setSmartRainAlert(value: Boolean) {
+        settings[KEY_SMART_RAIN_ALERT] = value
+        _smartRainAlert.value = value
+    }
+
+    private val _smartWindAlert =
+        MutableStateFlow(settings.getBoolean(KEY_SMART_WIND_ALERT, true))
     val smartWindAlert: StateFlow<Boolean> = _smartWindAlert.asStateFlow()
-    fun setSmartWindAlert(value: Boolean) { settings[KEY_SMART_WIND_ALERT] = value; _smartWindAlert.value = value }
 
-    private val _smartFrostAlert = MutableStateFlow(settings.getBoolean(KEY_SMART_FROST_ALERT, false))
+    fun setSmartWindAlert(value: Boolean) {
+        settings[KEY_SMART_WIND_ALERT] = value
+        _smartWindAlert.value = value
+    }
+
+    private val _smartFrostAlert =
+        MutableStateFlow(settings.getBoolean(KEY_SMART_FROST_ALERT, false))
     val smartFrostAlert: StateFlow<Boolean> = _smartFrostAlert.asStateFlow()
-    fun setSmartFrostAlert(value: Boolean) { settings[KEY_SMART_FROST_ALERT] = value; _smartFrostAlert.value = value }
 
-    private val _smartUvAlert = MutableStateFlow(settings.getBoolean(KEY_SMART_UV_ALERT, false))
+    fun setSmartFrostAlert(value: Boolean) {
+        settings[KEY_SMART_FROST_ALERT] = value
+        _smartFrostAlert.value = value
+    }
+
+    private val _smartUvAlert =
+        MutableStateFlow(settings.getBoolean(KEY_SMART_UV_ALERT, false))
     val smartUvAlert: StateFlow<Boolean> = _smartUvAlert.asStateFlow()
-    fun setSmartUvAlert(value: Boolean) { settings[KEY_SMART_UV_ALERT] = value; _smartUvAlert.value = value }
 
-    private val _dataSaver = MutableStateFlow(settings.getBoolean(KEY_DATA_SAVER, false))
+    fun setSmartUvAlert(value: Boolean) {
+        settings[KEY_SMART_UV_ALERT] = value
+        _smartUvAlert.value = value
+    }
+
+    private val _dataSaver =
+        MutableStateFlow(settings.getBoolean(KEY_DATA_SAVER, false))
     val dataSaver: StateFlow<Boolean> = _dataSaver.asStateFlow()
-    fun setDataSaver(value: Boolean) { settings[KEY_DATA_SAVER] = value; _dataSaver.value = value }
 
-    private val _offlinePacks = MutableStateFlow(settings.getBoolean(KEY_OFFLINE_PACKS, true))
+    fun setDataSaver(value: Boolean) {
+        settings[KEY_DATA_SAVER] = value
+        _dataSaver.value = value
+    }
+
+    private val _offlinePacks =
+        MutableStateFlow(settings.getBoolean(KEY_OFFLINE_PACKS, true))
     val offlinePacks: StateFlow<Boolean> = _offlinePacks.asStateFlow()
-    fun setOfflinePacks(value: Boolean) { settings[KEY_OFFLINE_PACKS] = value; _offlinePacks.value = value }
 
-    private val _offlinePacksWifiOnly = MutableStateFlow(settings.getBoolean(KEY_OFFLINE_PACKS_WIFI_ONLY, true))
-    val offlinePacksWifiOnly: StateFlow<Boolean> = _offlinePacksWifiOnly.asStateFlow()
+    fun setOfflinePacks(value: Boolean) {
+        settings[KEY_OFFLINE_PACKS] = value
+        _offlinePacks.value = value
+    }
+
+    private val _offlinePacksWifiOnly =
+        MutableStateFlow(settings.getBoolean(KEY_OFFLINE_PACKS_WIFI_ONLY, true))
+    val offlinePacksWifiOnly: StateFlow<Boolean> =
+        _offlinePacksWifiOnly.asStateFlow()
+
     fun setOfflinePacksWifiOnly(value: Boolean) {
         settings[KEY_OFFLINE_PACKS_WIFI_ONLY] = value
         _offlinePacksWifiOnly.value = value
     }
 
-
-    private val _reduceMotion = MutableStateFlow(settings.getBoolean(KEY_REDUCE_MOTION, false))
+    private val _reduceMotion =
+        MutableStateFlow(settings.getBoolean(KEY_REDUCE_MOTION, false))
     val reduceMotion: StateFlow<Boolean> = _reduceMotion.asStateFlow()
-    fun setReduceMotion(value: Boolean) { settings[KEY_REDUCE_MOTION] = value; _reduceMotion.value = value }
 
-    private val _reduceTransparency = MutableStateFlow(settings.getBoolean(KEY_REDUCE_TRANSPARENCY, false))
-    val reduceTransparency: StateFlow<Boolean> = _reduceTransparency.asStateFlow()
-    fun setReduceTransparency(value: Boolean) { settings[KEY_REDUCE_TRANSPARENCY] = value; _reduceTransparency.value = value }
+    fun setReduceMotion(value: Boolean) {
+        settings[KEY_REDUCE_MOTION] = value
+        _reduceMotion.value = value
+    }
 
-    private val _highContrast = MutableStateFlow(settings.getBoolean(KEY_HIGH_CONTRAST, false))
+    private val _reduceTransparency =
+        MutableStateFlow(settings.getBoolean(KEY_REDUCE_TRANSPARENCY, false))
+    val reduceTransparency: StateFlow<Boolean> =
+        _reduceTransparency.asStateFlow()
+
+    fun setReduceTransparency(value: Boolean) {
+        settings[KEY_REDUCE_TRANSPARENCY] = value
+        _reduceTransparency.value = value
+    }
+
+    private val _highContrast =
+        MutableStateFlow(settings.getBoolean(KEY_HIGH_CONTRAST, false))
     val highContrast: StateFlow<Boolean> = _highContrast.asStateFlow()
-    fun setHighContrast(value: Boolean) { settings[KEY_HIGH_CONTRAST] = value; _highContrast.value = value }
 
-    private val _timeFormat = MutableStateFlow(settings.getString(KEY_TIME_FORMAT, "military"))
+    fun setHighContrast(value: Boolean) {
+        settings[KEY_HIGH_CONTRAST] = value
+        _highContrast.value = value
+    }
+
+    private val _timeFormat =
+        MutableStateFlow(settings.getString(KEY_TIME_FORMAT, "military"))
     val timeFormat: StateFlow<String> = _timeFormat.asStateFlow()
+
     fun setTimeFormat(value: String) {
         settings[KEY_TIME_FORMAT] = value
         _timeFormat.value = value
     }
 
-    private val _weatherAnimations = MutableStateFlow(settings.getString(KEY_WEATHER_ANIMATIONS, "full"))
+    private val _weatherAnimations =
+        MutableStateFlow(settings.getString(KEY_WEATHER_ANIMATIONS, "full"))
     val weatherAnimations: StateFlow<String> = _weatherAnimations.asStateFlow()
 
     fun setWeatherAnimations(mode: String) {

@@ -35,7 +35,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** updatedAt is the weather data timestamp in Unix milliseconds, not the share time. */
+/**
+ * updatedAt is the weather data timestamp in Unix milliseconds, not the share
+ * time.
+ */
 @Composable
 fun WeatherShareDialog(
     locationName: String,
@@ -43,7 +46,7 @@ fun WeatherShareDialog(
     description: String,
     updatedAt: Long,
     forecastDetails: List<String>,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -58,99 +61,158 @@ fun WeatherShareDialog(
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
-                    label = { Text(stringResource(R.string.weather_share_custom_title)) },
-                    placeholder = { Text(stringResource(R.string.weather_share_title_example)) },
+                    label = {
+                        Text(
+                            stringResource(R.string.weather_share_custom_title),
+                        )
+                    },
+                    placeholder = {
+                        Text(
+                            stringResource(
+                                R.string.weather_share_title_example,
+                            ),
+                        )
+                    },
                     enabled = !busy,
                     singleLine = true,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
                 Row(
-                    modifier = Modifier.fillMaxWidth().toggleable(
-                        value = hideLocation,
-                        enabled = !busy,
-                        role = Role.Checkbox,
-                        onValueChange = { hideLocation = it }
-                    ),
-                    verticalAlignment = Alignment.CenterVertically
+                    modifier =
+                        Modifier.fillMaxWidth()
+                            .toggleable(
+                                value = hideLocation,
+                                enabled = !busy,
+                                role = Role.Checkbox,
+                                onValueChange = { hideLocation = it },
+                            ),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Checkbox(checked = hideLocation, onCheckedChange = null, enabled = !busy)
+                    Checkbox(
+                        checked = hideLocation,
+                        onCheckedChange = null,
+                        enabled = !busy,
+                    )
                     Text(stringResource(R.string.weather_share_hide_location))
                 }
                 Text(stringResource(R.string.weather_share_privacy_hint))
                 if (busy) CircularProgressIndicator()
-                if (failed) Text(
-                    stringResource(R.string.weather_share_error),
-                    color = MaterialTheme.colorScheme.error
-                )
+                if (failed)
+                    Text(
+                        stringResource(R.string.weather_share_error),
+                        color = MaterialTheme.colorScheme.error,
+                    )
             }
         },
         confirmButton = {
-            TextButton(enabled = !busy, onClick = {
-                busy = true
-                failed = false
-                // Snapshot and sanitize once: neither output can accidentally use the raw location.
-                val redact: (String) -> String = { value ->
-                    if (hideLocation && locationName.isNotBlank()) {
-                        value.replace(locationName, "", ignoreCase = true).trim()
-                    } else value
-                }
-                val cardTitle = redact(title.trim()).ifBlank {
-                    if (hideLocation || locationName.isBlank()) {
-                        context.getString(R.string.weather_share_default_title)
-                    } else locationName
-                }
-                val safeTemperature = redact(temperature)
-                val safeDescription = redact(description)
-                val safeDetails = forecastDetails.map(redact).filter { it.isNotBlank() }
-                val visibleLocation = if (!hideLocation && locationName.isNotBlank() && cardTitle != locationName) {
-                    listOf(locationName)
-                } else emptyList()
-                scope.launch {
-                    try {
-                        val date = if (updatedAt > 0) {
-                            val instant = Date(updatedAt)
-                            context.getString(
-                                R.string.weather_share_updated_at,
-                                DateFormat.getDateFormat(context).format(instant),
-                                DateFormat.getTimeFormat(context).format(instant)
-                            )
-                        } else context.getString(R.string.weather_share_updated_unknown)
-                        val source = context.getString(R.string.weather_share_source)
-                        val details = visibleLocation + safeDetails
-                        val text = (listOf(cardTitle, safeTemperature, safeDescription, date) + details + source)
-                            .filter { it.isNotBlank() }.joinToString("\n")
-                        // Keep ownership across cancellation at the dispatcher boundary.
-                        var bitmap: android.graphics.Bitmap? = null
-                        try {
-                            withContext(Dispatchers.Default) {
-                                bitmap = createWeatherShareCard(
-                                    cardTitle, safeTemperature, safeDescription, date, details, source
-                                )
-                            }
-                            sendWeatherShareCard(context, checkNotNull(bitmap), text)
-                        } finally {
-                            bitmap?.recycle()
-                        }
-                        onDismiss()
-                    } catch (error: CancellationException) {
-                        throw error
-                    } catch (error: Exception) {
-                        failed = true
-                    } finally {
-                        busy = false
+            TextButton(
+                enabled = !busy,
+                onClick = {
+                    busy = true
+                    failed = false
+                    // Snapshot and sanitize once: neither output can
+                    // accidentally use the raw location.
+                    val redact: (String) -> String = { value ->
+                        if (hideLocation && locationName.isNotBlank()) {
+                            value
+                                .replace(locationName, "", ignoreCase = true)
+                                .trim()
+                        } else value
                     }
-                }
-            }) { Text(stringResource(R.string.weather_share_send)) }
+                    val cardTitle =
+                        redact(title.trim()).ifBlank {
+                            if (hideLocation || locationName.isBlank()) {
+                                context.getString(
+                                    R.string.weather_share_default_title,
+                                )
+                            } else locationName
+                        }
+                    val safeTemperature = redact(temperature)
+                    val safeDescription = redact(description)
+                    val safeDetails =
+                        forecastDetails.map(redact).filter { it.isNotBlank() }
+                    val visibleLocation =
+                        if (
+                            !hideLocation &&
+                                locationName.isNotBlank() &&
+                                cardTitle != locationName
+                        ) {
+                            listOf(locationName)
+                        } else emptyList()
+                    scope.launch {
+                        try {
+                            val date =
+                                if (updatedAt > 0) {
+                                    val instant = Date(updatedAt)
+                                    context.getString(
+                                        R.string.weather_share_updated_at,
+                                        DateFormat.getDateFormat(context)
+                                            .format(instant),
+                                        DateFormat.getTimeFormat(context)
+                                            .format(instant),
+                                    )
+                                } else
+                                    context.getString(
+                                        R.string.weather_share_updated_unknown,
+                                    )
+                            val source =
+                                context.getString(R.string.weather_share_source)
+                            val details = visibleLocation + safeDetails
+                            val text =
+                                (listOf(
+                                        cardTitle,
+                                        safeTemperature,
+                                        safeDescription,
+                                        date,
+                                    ) + details + source)
+                                    .filter { it.isNotBlank() }
+                                    .joinToString("\n")
+                            // Keep ownership across cancellation at the
+                            // dispatcher boundary.
+                            var bitmap: android.graphics.Bitmap? = null
+                            try {
+                                withContext(Dispatchers.Default) {
+                                    bitmap =
+                                        createWeatherShareCard(
+                                            cardTitle,
+                                            safeTemperature,
+                                            safeDescription,
+                                            date,
+                                            details,
+                                            source,
+                                        )
+                                }
+                                sendWeatherShareCard(
+                                    context,
+                                    checkNotNull(bitmap),
+                                    text,
+                                )
+                            } finally {
+                                bitmap?.recycle()
+                            }
+                            onDismiss()
+                        } catch (error: CancellationException) {
+                            throw error
+                        } catch (error: Exception) {
+                            failed = true
+                        } finally {
+                            busy = false
+                        }
+                    }
+                },
+            ) {
+                Text(stringResource(R.string.weather_share_send))
+            }
         },
         dismissButton = {
             TextButton(enabled = !busy, onClick = onDismiss) {
                 Text(stringResource(R.string.weather_share_cancel))
             }
-        }
+        },
     )
 }
