@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <resources>
     <string name="app_name">GeoWeather</string>
     <string name="DonViaOxaPay">ບໍລິຈາກຜ່ານ OxaPay</string>
@@ -29,11 +29,19 @@
     <string name="whats_new_title">ມີຫຍັງໃໝ່?</string>
     <string name="FixFMSDK">ແກ້ໄຂການບໍລິຈາກຜ່ານ FreetimeSDK</string>
     <string name="AddedMoonData">ເພີ່ມຂໍ້ມູນດວງຈັນແລ້ວ</string>
-    <string name="FixActivities">ແກ້ໄຂບັນຫາແອັບປິດເອງ (Crash) ເວລາເປີດ GitHub Sponsors ຫຼື FreetimeSDK ເພື່ອບໍລິຈາກ</string>
-    <string name="changelog_remove_coin">ລຶບທາງເລືອກການບໍລິຈາກຜ່ານ Coinbase ເນື່ອງຈາກ Coinbase Commerce ຖືກຍົກເລີກ</string>
-    <string name="changelog_remove_api_key">ລຶບ QWeather API Key ອອກຈາກການຕັ້ງຄ່າ</string>
+    <string
+        name="FixActivities"
+    >ແກ້ໄຂບັນຫາແອັບປິດເອງ (Crash) ເວລາເປີດ GitHub Sponsors ຫຼື FreetimeSDK ເພື່ອບໍລິຈາກ</string>
+    <string
+        name="changelog_remove_coin"
+    >ລຶບທາງເລືອກການບໍລິຈາກຜ່ານ Coinbase ເນື່ອງຈາກ Coinbase Commerce ຖືກຍົກເລີກ</string>
+    <string
+        name="changelog_remove_api_key"
+    >ລຶບ QWeather API Key ອອກຈາກການຕັ້ງຄ່າ</string>
     <string name="AddedMoreDons">ເພີ່ມທາງເລືອກການບໍລິຈາກຫຼາຍຂຶ້ນ</string>
-    <string name="HopefullyFixedFMSDK">ຫວັງວ່າທາງເລືອກການບໍລິຈາກຜ່ານ FreetimeSDK ຈະໃຊ້ໄດ້</string>
+    <string
+        name="HopefullyFixedFMSDK"
+    >ຫວັງວ່າທາງເລືອກການບໍລິຈາກຜ່ານ FreetimeSDK ຈະໃຊ້ໄດ້</string>
     <string name="WeatherNotificationTXT">ສະພາບອາກາດທີ່ %1$s: %2$s, %3$s</string>
     <string name="unit_settings_title">ການຕັ້ງຄ່າຫົວໜ່ວຍ</string>
     <string name="temperature_unit">ຫົວໜ່ວຍອຸນຫະພູມ</string>
@@ -55,18 +63,28 @@
     <string name="no_locations_msg">ຍັງບໍ່ມີສະຖານທີ່ເພີ່ມ.\nຄລິກທີ່ໄອຄອນບວກດ້ານລຸ່ມ.</string>
     <string name="error_loading_weather">ເກີດຂໍ້ຜິດພາດໃນການໂຫຼດຂໍ້ມູນອາກາດ</string>
     <string name="cl_coordinate_search">ຟັງຊັນການຄົ້ນຫາດ້ວຍພິກັດ</string>
-    <string name="cl_state_in_search">ເພີ່ມການສະແດງຊື່ລັດໃນການຄົ້ນຫາເພື່ອໃຫ້ຊັດເຈນຂຶ້ນ</string>
+    <string
+        name="cl_state_in_search"
+    >ເພີ່ມການສະແດງຊື່ລັດໃນການຄົ້ນຫາເພື່ອໃຫ້ຊັດເຈນຂຶ້ນ</string>
     <string name="cl_material_you">ຮອງຮັບ Material YOU</string>
-    <string name="cl_unit_switching">ເພີ່ມການປ່ຽນຫົວໜ່ວຍ (ເຊນຊຽດ/ຟາເຣນຮາຍ, ກມ/ຊມ / ໄມ/ຊມ)</string>
+    <string
+        name="cl_unit_switching"
+    >ເພີ່ມການປ່ຽນຫົວໜ່ວຍ (ເຊນຊຽດ/ຟາເຣນຮາຍ, ກມ/ຊມ / ໄມ/ຊມ)</string>
     <string name="cl_localization">ແປພາສາຄົບຖ້ວນ ແລະ ປັບປຸງຂໍ້ຄວາມໃນໜ້າແອັບ</string>
     <string name="cl_historical_data">ຂໍ້ມູນສະພາບອາກາດຍ້ອນຫຼັງ ແລະ ແນວໂນ້ມ</string>
     <string name="cl_custom_notifs">ຕັ້ງຄ່າການແຈ້ງເຕືອນສະພາບອາກາດໄດ້ຕາມໃຈມັກ</string>
-    <string name="cl_multi_service">ເພີ່ມການຮອງຮັບຜູ້ໃຫ້ບໍລິການຂໍ້ມູນອາກາດຫຼາກຫຼາຍ (Open-Meteo ແລະ WeatherAPI)</string>
-    <string name="cl_forecast_enhanced">ປັບປຸງການພະຍາກອນ 7 ມື້ດ້ວຍລາຍລະອຽດທີ່ໂຕ້ຕອບໄດ້</string>
+    <string
+        name="cl_multi_service"
+    >ເພີ່ມການຮອງຮັບຜູ້ໃຫ້ບໍລິການຂໍ້ມູນອາກາດຫຼາກຫຼາຍ (Open-Meteo ແລະ WeatherAPI)</string>
+    <string
+        name="cl_forecast_enhanced"
+    >ປັບປຸງການພະຍາກອນ 7 ມື້ດ້ວຍລາຍລະອຽດທີ່ໂຕ້ຕອບໄດ້</string>
     <string name="cl_widget_refresh">ວິດເຈັດໜ້າຈໍຫຼັກແບບໃໝ່ພ້ອມປຸ່ມໂຫຼດຄືນໃໝ່</string>
     <string name="cl_moon_phase">ເພີ່ມການຮອງຮັບຂໍ້ມູນໄລຍະຂອງດວງຈັນ</string>
     <string name="dynamic_color_title">ສີແບບໄດນາມິກ (Material You)</string>
-    <string name="dynamic_color_subtitle">ສີທີ່ປັບຕາມພາບພື້ນຫຼັງຂອງທ່ານ (Android 12 ຂຶ້ນໄປ)</string>
+    <string
+        name="dynamic_color_subtitle"
+    >ສີທີ່ປັບຕາມພາບພື້ນຫຼັງຂອງທ່ານ (Android 12 ຂຶ້ນໄປ)</string>
     <string name="notification_settings_title">ການຕັ້ງຄ່າການແຈ້ງເຕືອນ</string>
     <string name="temp_threshold_label">ຂອບເຂດການປ່ຽນແປງອຸນຫະພູມ: %1$d°</string>
     <string name="wind_threshold_label">ຂອບເຂດຄວາມໄວລົມທີ່ເພີ່ມຂຶ້ນ: %1$d</string>
@@ -99,13 +117,31 @@
     <string name="current_location">ສະຖານທີ່ປັດຈຸບັນ</string>
     <string name="temperature_change_msg">ອຸນຫະພູມປ່ຽນຈາກ %1$s ເປັນ %2$s</string>
     <string name="humidity_suffix">%</string>
-    <string name="cl_v136_auto_open">ນຳທາງໄປຫາສະຖານທີ່ເລີ່ມຕົ້ນ ຫຼື ສະຖານທີ່ດຽວໂດຍອັດຕະໂນມັດເມື່ອເປີດແອັບ</string>
-    <string name="cl_v136_default_location">ຕັ້ງສະຖານທີ່ທີ່ມັກເປັນຄ່າເລີ່ມຕົ້ນດ້ວຍໄອຄອນຮູບດາວ</string>
-    <string name="cl_v136_current_location">ຮອງຮັບ \"ສະຖານທີ່ປັດຈຸບັນ\" ໂດຍໃຊ້ບໍລິການຂອງລະບົບ</string>
-    <string name="cl_v136_degoogled">ເອົາການຂຶ້ນກັບ Google Play Services ອອກທັງໝົດ</string>
-    <string name="cl_v136_ui_ux">ເພີ່ມປຸ່ມ \"ສະຖານທີ່ຂອງຂ້ອຍ\" ແລະ ປັບປຸງໄອຄອນແຈ້ງເຕືອນ</string>
-    <string name="cl_v136_stability">ແກ້ໄຂບັນຫາແອັບປິດເອງ (LazyColumn context) ແລະ ປັບປຸງຄວາມສະຖຽນ</string>
-    <string name="cl_v137_ci_cd">ປັບປຸງຄວາມສະຖຽນໃນການ Build ແລະ ປະສິດທິພາບ CI/CD ດ້ວຍ Gradle caching</string>
-    <string name="cl_v137_signing">ເພີ່ມຄວາມປອດໄພສຳລັບການລົງລາຍເຊັນ APK ອັດຕະໂນມັດໃນ GitHub Actions</string>
-    <string name="cl_v137_wasm">ແກ້ໄຂບັນຫາການ Build WebAssembly (Wasm) ທີ່ເກີດຈາກ dependency ພາຍນອກ</string>
+    <string
+        name="cl_v136_auto_open"
+    >ນຳທາງໄປຫາສະຖານທີ່ເລີ່ມຕົ້ນ ຫຼື ສະຖານທີ່ດຽວໂດຍອັດຕະໂນມັດເມື່ອເປີດແອັບ</string>
+    <string
+        name="cl_v136_default_location"
+    >ຕັ້ງສະຖານທີ່ທີ່ມັກເປັນຄ່າເລີ່ມຕົ້ນດ້ວຍໄອຄອນຮູບດາວ</string>
+    <string
+        name="cl_v136_current_location"
+    >ຮອງຮັບ \"ສະຖານທີ່ປັດຈຸບັນ\" ໂດຍໃຊ້ບໍລິການຂອງລະບົບ</string>
+    <string
+        name="cl_v136_degoogled"
+    >ເອົາການຂຶ້ນກັບ Google Play Services ອອກທັງໝົດ</string>
+    <string
+        name="cl_v136_ui_ux"
+    >ເພີ່ມປຸ່ມ \"ສະຖານທີ່ຂອງຂ້ອຍ\" ແລະ ປັບປຸງໄອຄອນແຈ້ງເຕືອນ</string>
+    <string
+        name="cl_v136_stability"
+    >ແກ້ໄຂບັນຫາແອັບປິດເອງ (LazyColumn context) ແລະ ປັບປຸງຄວາມສະຖຽນ</string>
+    <string
+        name="cl_v137_ci_cd"
+    >ປັບປຸງຄວາມສະຖຽນໃນການ Build ແລະ ປະສິດທິພາບ CI/CD ດ້ວຍ Gradle caching</string>
+    <string
+        name="cl_v137_signing"
+    >ເພີ່ມຄວາມປອດໄພສຳລັບການລົງລາຍເຊັນ APK ອັດຕະໂນມັດໃນ GitHub Actions</string>
+    <string
+        name="cl_v137_wasm"
+    >ແກ້ໄຂບັນຫາການ Build WebAssembly (Wasm) ທີ່ເກີດຈາກ dependency ພາຍນອກ</string>
 </resources>

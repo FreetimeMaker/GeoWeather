@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <resources>
     <string name="app_name">GeoWeather</string>
     <string name="DonViaOxaPay">OxaPay نال عطیہ کرو</string>
@@ -23,6 +23,8 @@
     <string name="theme_settings_title">تھیم ترتیباں</string>
     <string name="follow_system_theme">سسٹم تھیم اپݨاؤ</string>
     <string name="AddedMoreDons">دان کرݨ دے ٻئے اختیارات شامل تھئے</string>
-    <string name="DelLocConAsk">بھلا تہاکوں پک ہے جو تساں %1$s کوں مٹاوݨ چاہندے ہو؟</string>
+    <string
+        name="DelLocConAsk"
+    >بھلا تہاکوں پک ہے جو تساں %1$s کوں مٹاوݨ چاہندے ہو؟</string>
     <string name="FixFMSDK">FreetimeSDK نال مقرر تھئے عطیے</string>
 </resources>

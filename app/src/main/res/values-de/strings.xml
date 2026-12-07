@@ -1,13 +1,25 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <resources>
-    <string name="weather_tile_background">Bluetooth-Synchronisierung im Hintergrund aktivieren</string>
-    <string name="weather_tile_background_active">Wetterdaten stehen für deine gekoppelte Uhr bereit.</string>
-    <string name="weather_tile_background_stop">Hintergrund-Synchronisierung stoppen</string>
-    <string name="weather_tile_background_setup">Aktiviere Bluetooth und führe zuerst eine manuelle Bluetooth-Übertragung durch.</string>
+    <string
+        name="weather_tile_background"
+    >Bluetooth-Synchronisierung im Hintergrund aktivieren</string>
+    <string
+        name="weather_tile_background_active"
+    >Wetterdaten stehen für deine gekoppelte Uhr bereit.</string>
+    <string
+        name="weather_tile_background_stop"
+    >Hintergrund-Synchronisierung stoppen</string>
+    <string
+        name="weather_tile_background_setup"
+    >Aktiviere Bluetooth und führe zuerst eine manuelle Bluetooth-Übertragung durch.</string>
     <string name="weather_tile_wifi">WLAN</string>
     <string name="weather_tile_wifi_code">WLAN-Übertragungscode</string>
-    <string name="weather_tile_wifi_share">Verbinde beide Geräte mit demselben WLAN. Gib diesen Code innerhalb von 90 Sekunden auf der Uhr ein. Groß- und Kleinschreibung beachten.\n\n%1$s</string>
-    <string name="weather_tile_wifi_failed">Übertragung fehlgeschlagen. Prüfe den Code und verbinde beide Geräte mit demselben WLAN.</string>
+    <string
+        name="weather_tile_wifi_share"
+    >Verbinde beide Geräte mit demselben WLAN. Gib diesen Code innerhalb von 90 Sekunden auf der Uhr ein. Groß- und Kleinschreibung beachten.\n\n%1$s</string>
+    <string
+        name="weather_tile_wifi_failed"
+    >Übertragung fehlgeschlagen. Prüfe den Code und verbinde beide Geräte mit demselben WLAN.</string>
     <string name="weather_tile_sync">Wear-OS-Wetter synchronisieren</string>
     <string
         name="weather_tile_sync_required"

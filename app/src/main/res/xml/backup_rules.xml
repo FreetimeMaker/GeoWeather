@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <full-backup-content>
     <!-- Only durable user-controlled preferences are eligible for Auto Backup. -->
     <include domain="sharedpref" path="geo_weather_prefs.xml" />
