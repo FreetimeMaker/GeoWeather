@@ -172,7 +172,7 @@ jobs:
 
             - name: Restore F-Droid buildserver image cache
               id: fdroid_image_cache
-              uses: actions/cache/restore@v4
+              uses: actions/cache/restore@v6
               with:
                   path: ${{ runner.temp }}/fdroid-buildserver.tar.zst
                   key: fdroid-buildserver-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.fdroid_image.outputs.digest }}
@@ -209,7 +209,7 @@ jobs:
             - name: Save F-Droid buildserver image cache
               if: steps.fdroid_image_pack.outcome == 'success'
               continue-on-error: true
-              uses: actions/cache/save@v4
+              uses: actions/cache/save@v6
               with:
                   path: ${{ runner.temp }}/fdroid-buildserver.tar.zst
                   key: ${{ steps.fdroid_image_cache.outputs.cache-primary-key }}
