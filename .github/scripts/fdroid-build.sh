@@ -31,7 +31,7 @@ cd /work
 
 # Test the checked-out commit (including PR merge commits), not the latest published release.
 # Compare against /reference.apk after building; no published Binaries URL is needed.
-python3 - <<'PY'
+python3 - << 'PY'
 import json
 from pathlib import Path
 import re
@@ -95,7 +95,7 @@ run_as_builder /usr/bin/python3 "$fdroidserver/fdroid" \
 
 # Use the signature copier installed for system Python above.
 # Keep the reconstructed APK in tmp so failed verification is included in the artifacts.
-/usr/bin/python3 - <<'PY'
+/usr/bin/python3 - << 'PY'
 from pathlib import Path
 import apksigcopier
 

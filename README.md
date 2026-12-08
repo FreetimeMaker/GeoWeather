@@ -1,33 +1,40 @@
 <div align="center">
-<h1>🌤️ GeoWeather</h1>
-<p><i>A modern weather app for Android, inspired by MeteoSwiss</i></p>
+    <h1>🌤️ GeoWeather</h1>
+    <p><i>A modern weather app for Android, inspired by MeteoSwiss</i></p>
 </div>
 
-## This Repo is sponored by
+## Sponsor
 
 [![Sponsor](https://readme.cash/i/aqa0943lcp.svg)](https://readme.cash/c/aqa0943lcp)
 
-<div align="center">
-<h1>📸 Pictures of GeoWeather in Action</h1>
+## 📸 GeoWeather in action
 
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="24%">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="24%">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="24%">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="24%">
+<div align="center">
+
+    <img
+        src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png"
+        width="24%"
+    />
+    <img
+        src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png"
+        width="24%"
+    />
+    <img
+        src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png"
+        width="24%"
+    />
+    <img
+        src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
+        width="24%"
+    />
+
 </div>
 
 ## Translations
 
-<div align="center">
-
 [![Translations Status](https://translate.codeberg.org/widget/geoweather/geoweather/287x66-grey.png)](https://translate.codeberg.org/engage/geoweather/)
-</div>
 
-<div align="center">
-<h1>Repository, Build and App Informations</h1>
-</div>
-
-<div align="center">
+## Repository, build, and app information
 
 [![Latest release](https://img.shields.io/github/v/release/FreetimeMaker/GeoWeather?style=for-the-badge)](https://github.com/FreetimeMaker/GeoWeather/releases)
 ![F-Droid latest release](https://img.shields.io/f-droid/v/com.freetime.geoweather?color=%23ea9010&style=for-the-badge)
@@ -38,12 +45,16 @@
 [![GitHub stars](https://img.shields.io/github/stars/FreetimeMaker/GeoWeather?color=%2359a14f&style=for-the-badge)](https://github.com/FreetimeMaker/GeoWeather/stargazers)
 [![Android Build, Sign and Release](https://github.com/FreetimeMaker/GeoWeather/actions/workflows/build_and_co.yml/badge.svg)](https://github.com/FreetimeMaker/GeoWeather/actions/workflows/build_and_co.yml)
 [![API](https://img.shields.io/badge/API-26%2B-brightgreen.svg?style=flat)](https://android-arsenal.com/api?level=26)
-<img alt="Kotlin" src="https://ziadoua.github.io/m3-Markdown-Badges/badges/Kotlin/kotlin1.svg" />
-<img src="https://ziadoua.github.io/m3-Markdown-Badges/badges/Android/android1.svg" />
+<img
+    alt="Kotlin"
+    src="https://ziadoua.github.io/m3-Markdown-Badges/badges/Kotlin/kotlin1.svg" />
+<img
+    src="https://ziadoua.github.io/m3-Markdown-Badges/badges/Android/android1.svg" />
 <a href="https://github.com/FreetimeMaker/GeoWeather/issues">
-<img src="https://m3-markdown-badges.vercel.app/issues/1/2/FreetimeMaker/GeoWeather" alt="Issues"/>
+<img
+    src="https://m3-markdown-badges.vercel.app/issues/1/2/FreetimeMaker/GeoWeather"
+    alt="Issues" />
 </a>
-</div>
 
 GeoWeather is a modern Android weather application that allows you to monitor weather conditions for multiple cities. The app was inspired by the Swiss weather app MeteoSwiss and offers an intuitive interface with detailed weather information.
 
@@ -104,26 +115,28 @@ You can download the latest version of GeoWeather from the following platforms:
 - **GitHub Store**: [Open in GitHub Store](https://github-store.org/app?repo=FreetimeMaker/GeoWeather)
 - **Luma Store**: [Luma Store](https://luma.free-time.me/com.freetime.geoweather)
 
-<div align="center">
+<a href="https://github.com/FreetimeMaker/GeoWeather/releases/latest"><img src="media-resources/badge_github.png" alt="Get it on GitHub" height="82" /></a>
 
-[<img src="media-resources/badge_github.png" alt="Get it on GitHub" height="82">](https://github.com/FreetimeMaker/GeoWeather/releases/latest)
+<a href="https://f-droid.org/packages/com.freetime.geoweather"><img src="media-resources/badge_f_droid.png" alt="Get it on F-Droid" height="80" /></a>
 
-[<img src="media-resources/badge_f_droid.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/com.freetime.geoweather)
+<a href="https://www.openapk.net/de/geoweather/com.freetime.geoweather/"><img src="media-resources/openapk-badge.png" alt="Get it on OpenAPK.net" height="80" /></a>
 
-[<img src="media-resources/openapk-badge.png" alt="Get it on OpenAPK.net" height="80">](https://www.openapk.net/de/geoweather/com.freetime.geoweather/)
+<a href="https://github-store.org/app?repo=FreetimeMaker/GeoWeather"><img src="media-resources/badge_github_store.png" alt="Get it on GitHub Store" height="70" /></a>
 
-[<img src="media-resources/badge_github_store.png" alt="Get it on GitHub Store" height="70">](https://github-store.org/app?repo=FreetimeMaker/GeoWeather)
-
-[<img src="media-resources/luma-store-badge.svg" alt="Get it on Luma Store" height="80">](https://luma.free-time.me/com.freetime.geoweather)
-</div>
+<a href="https://luma.free-time.me/com.freetime.geoweather"><img src="media-resources/luma-store-badge.svg" alt="Get it on Luma Store" height="80" /></a>
 
 ### Wear OS
 
 Install the same signed GeoWeather APK (with Wear OS support) on both your phone
 and watch. If you do not have an APK installer on the watch, enable wireless
-debugging, connect the watch to `adb`, and run `adb -s WATCH_SERIAL install -r
-GeoWeather.apk`, substituting the serial shown by `adb devices` and the actual
-APK path. No Google Play Services integration is required.
+debugging and connect the watch to `adb`. Then run:
+
+```sh
+adb -s WATCH_SERIAL install -r GeoWeather.apk
+```
+
+Replace `WATCH_SERIAL` with the serial shown by `adb devices` and `GeoWeather.apk`
+with the actual APK path. No Google Play Services integration is required.
 
 Pair the devices in Android Bluetooth settings. In GeoWeather on the phone,
 open **Settings → Sync Wear OS weather** and select the watch. Launch GeoWeather
@@ -195,8 +208,6 @@ GeoWeather is 100% free. No ads. No tracking.
 
 ---
 
-<div align="center">
-
 ## 🤝 Contributing
 
 Contributions are welcome! Feel free to open issues or submit pull requests.
@@ -204,20 +215,21 @@ Contributions are welcome! Feel free to open issues or submit pull requests.
 ### Contributors :handshake:
 
 <a href="https://github.com/FreetimeMaker/GeoWeather/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=FreetimeMaker/GeoWeather"  alt="Icons of contributors to GeoWeather"/>
+    <img
+        src="https://contrib.rocks/image?repo=FreetimeMaker/GeoWeather"
+        alt="Icons of contributors to GeoWeather"
+    />
 </a>
 
 ## 🌟 Star History
 
 <a href="https://www.star-history.com/?repos=freetimemaker%2Fgeoweather&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=freetimemaker/geoweather&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=freetimemaker/geoweather&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=freetimemaker/geoweather&type=date&legend=top-left" />
- </picture>
+    <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=freetimemaker/geoweather&type=date&theme=dark&legend=top-left" />
+        <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=freetimemaker/geoweather&type=date&legend=top-left" />
+        <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=freetimemaker/geoweather&type=date&legend=top-left" />
+    </picture>
 </a>
-
-</div>
 
 ---
 
@@ -225,12 +237,8 @@ Contributions are welcome! Feel free to open issues or submit pull requests.
 
 If you like GeoWeather, I'd appreciate a small donation — thank you! Below are some common cryptocurrency options.
 
-<div align="center">
-
 [![Bitcoin](https://img.shields.io/badge/Bitcoin-BTC-FF9900?style=for-the-badge&logo=bitcoin&logoColor=white)](https://blockchair.com/bitcoin/address/1DsCAVrzvGokrzXpe6YR33QuTo5EppiKRE)
 [![Litecoin](https://img.shields.io/badge/Litecoin-LTC-345D9D?style=for-the-badge&logo=litecoin&logoColor=white)](https://blockchair.com/litecoin/address/LU2ERRXKTeKnzpuieQcpsBteViEY7ff5Wg)
-
-</div>
 
 Alternatively, you can also display the addresses directly:
 
@@ -238,5 +246,5 @@ Alternatively, you can also display the addresses directly:
 - Litecoin (LTC): `LU2ERRXKTeKnzpuieQcpsBteViEY7ff5Wg` — or open in block explorer by clicking the badge above
 
 <div align="center">
-<p><i>Developed with ❤️ by FreetimeMaker</i></p>
+    <p><i>Developed with ❤️ by FreetimeMaker</i></p>
 </div>
