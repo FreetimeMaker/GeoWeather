@@ -22,6 +22,14 @@ jobs:
                   fetch-depth: 0
                   submodules: recursive
 
+            - name: Check Gradle wrapper format for F-Droid
+              shell: bash
+              run: |
+                  if ! grep -Eq '^distributionUrl=https://(services|downloads)\.gradle\.org/distributions/gradle-[^[:space:]]+-(bin|all)\.zip' gradle/wrapper/gradle-wrapper.properties; then
+                    echo '::error file=gradle/wrapper/gradle-wrapper.properties::gradlew-fdroid requires distributionUrl= without spaces around the equals sign.'
+                    exit 1
+                  fi
+
             - name: Detect version and tag status
               id: versioncheck
               shell: bash
