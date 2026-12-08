@@ -25,7 +25,7 @@ dependencyResolutionManagement {
             )
             .forEach { module ->
                 withModule("com.github.FreetimeMaker.Freetime-Core:$module") {
-                    if (id.version == "4.1.0") {
+                    if (id.version == "4.2.0") {
                         listOf(
                                 "androidApiElements-published",
                                 "androidRuntimeElements-published",
