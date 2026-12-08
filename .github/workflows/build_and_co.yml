@@ -148,19 +148,78 @@ jobs:
                   if-no-files-found: error
                   retention-days: 90
 
+            - name: Resolve F-Droid buildserver image digest
+              id: fdroid_image
+              shell: bash
+              env:
+                  IMAGE_REPOSITORY: registry.gitlab.com/fdroid/fdroidserver
+              run: |
+                  set -euo pipefail
+                  manifest=$(docker buildx imagetools inspect "$IMAGE_REPOSITORY:buildserver-trixie")
+                  digest=$(awk '/^Digest:/ {print $2; exit}' <<< "$manifest")
+                  [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+                  echo "digest=$digest" >> "$GITHUB_OUTPUT"
+                  echo "reference=$IMAGE_REPOSITORY@$digest" >> "$GITHUB_OUTPUT"
+                  echo "local_tag=geoweather-fdroid:${digest#sha256:}" >> "$GITHUB_OUTPUT"
+
+            - name: Restore F-Droid buildserver image cache
+              id: fdroid_image_cache
+              uses: actions/cache/restore@v4
+              with:
+                  path: ${{ runner.temp }}/fdroid-buildserver.tar.zst
+                  key: fdroid-buildserver-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.fdroid_image.outputs.digest }}
+
+            - name: Load or pull F-Droid buildserver image
+              id: fdroid_image_load
+              shell: bash
+              env:
+                  IMAGE_REFERENCE: ${{ steps.fdroid_image.outputs.reference }}
+                  LOCAL_TAG: ${{ steps.fdroid_image.outputs.local_tag }}
+              run: |
+                  set -euo pipefail
+                  archive="$RUNNER_TEMP/fdroid-buildserver.tar.zst"
+                  if [[ -s "$archive" ]] && docker load --input "$archive" && docker image inspect "$LOCAL_TAG" >/dev/null; then
+                    rm -f "$archive"
+                    exit 0
+                  fi
+                  rm -f "$archive"
+                  docker pull "$IMAGE_REFERENCE"
+                  docker tag "$IMAGE_REFERENCE" "$LOCAL_TAG"
+                  echo 'pulled=true' >> "$GITHUB_OUTPUT"
+
+            - name: Pack F-Droid buildserver image for caching
+              id: fdroid_image_pack
+              if: steps.fdroid_image_load.outputs.pulled == 'true' && steps.fdroid_image_cache.outputs.cache-hit != 'true'
+              continue-on-error: true
+              shell: bash
+              env:
+                  LOCAL_TAG: ${{ steps.fdroid_image.outputs.local_tag }}
+              run: |
+                  set -euo pipefail
+                  docker save "$LOCAL_TAG" | zstd -T2 -o "$RUNNER_TEMP/fdroid-buildserver.tar.zst"
+
+            - name: Save F-Droid buildserver image cache
+              if: steps.fdroid_image_pack.outcome == 'success'
+              continue-on-error: true
+              uses: actions/cache/save@v4
+              with:
+                  path: ${{ runner.temp }}/fdroid-buildserver.tar.zst
+                  key: ${{ steps.fdroid_image_cache.outputs.cache-primary-key }}
+
             - name: Test in official F-Droid buildserver image
               id: fdroid_check
               shell: bash
               env:
-                  BUILD_IMAGE: registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie
+                  BUILD_IMAGE: ${{ steps.fdroid_image.outputs.local_tag }}
+                  IMAGE_REFERENCE: ${{ steps.fdroid_image.outputs.reference }}
               run: |
                   set -euo pipefail
                   mkdir -p fdroid-results
                   # Only expose a clean source clone, never the signing keystore or checkout credentials.
                   git clone --no-local "$GITHUB_WORKSPACE" "$RUNNER_TEMP/fdroid-source"
                   git -C "$RUNNER_TEMP/fdroid-source" checkout --detach "$GITHUB_SHA"
-                  docker pull "$BUILD_IMAGE"
-                  docker image inspect "$BUILD_IMAGE" --format '{{json .RepoDigests}}' > fdroid-results/image-digest.json
+                  jq -nc --arg image "$IMAGE_REFERENCE" '[$image]' > fdroid-results/image-digest.json
+                  rm -f "$RUNNER_TEMP/fdroid-buildserver.tar.zst"
                   docker run --rm \
                     --mount "type=bind,source=$RUNNER_TEMP/fdroid-source,target=/checkout,readonly" \
                     --mount "type=bind,source=$GITHUB_WORKSPACE/${{ steps.sign_apk.outputs.signed_apk }},target=/reference.apk,readonly" \
