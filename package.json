@@ -10,7 +10,7 @@
         "markdown-link-check": "^3.15.0",
         "markdownlint-cli2": "^0.24.2",
         "prettier": "^3.10.2",
-        "prettier-android": "^1.2.0",
+        "prettier-android": "^2.0.0",
         "prettier-py": "^1.1.1"
     }
 }
