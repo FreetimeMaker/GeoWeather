@@ -1,4 +1,3 @@
-• Added a compact Wear OS app and weather Tile
-• Sync the selected location and weather over Bluetooth without Google Play Services
-• After manual setup, the watch can sync automatically while GeoWeather is open on the phone
-• View the last synced weather when the phone is disconnected
+• Added a Refresh button to the weather details screen.
+• Opening a saved location now retries the forecast when its update time is unknown.
+• Removed Wear OS support.

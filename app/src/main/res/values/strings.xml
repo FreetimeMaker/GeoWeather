@@ -1,53 +1,5 @@
 <resources>
-    <string
-        name="weather_tile_background"
-    >Enable background Bluetooth sync</string>
-    <string
-        name="weather_tile_background_active"
-    >Sharing weather with your paired watch.</string>
-    <string name="weather_tile_background_stop">Stop background sync</string>
-    <string
-        name="weather_tile_background_setup"
-    >Turn on Bluetooth and complete a manual Bluetooth transfer first.</string>
-    <string name="weather_tile_wifi">Wi-Fi</string>
-    <string name="weather_tile_wifi_code">Wi-Fi transfer code</string>
-    <string
-        name="weather_tile_wifi_share"
-    >Connect both devices to the same Wi-Fi. Enter this case-sensitive code on your watch within 90 seconds:\n\n%1$s</string>
-    <string
-        name="weather_tile_wifi_failed"
-    >Transfer failed. Check the code and connect both devices to the same Wi-Fi.</string>
-    <string name="weather_tile_sync">Sync Wear OS weather</string>
-    <string
-        name="weather_tile_sync_required"
-    >Sync weather from your phone in GeoWeather settings.</string>
-    <string
-        name="weather_tile_sync_permission"
-    >Allow Bluetooth access to sync weather.</string>
-    <string
-        name="weather_tile_sync_no_devices"
-    >Turn on Bluetooth and pair your phone and watch first.</string>
-    <string name="weather_tile_sync_send">Send weather to</string>
-    <string name="weather_tile_sync_receive">Receive weather from</string>
-    <string
-        name="weather_tile_sync_waiting"
-    >Waiting for the watch. Start receiving in GeoWeather on your watch.</string>
-    <string
-        name="weather_tile_sync_connecting"
-    >Connecting to the phone…</string>
-    <string name="weather_tile_sync_success">Weather transfer complete.</string>
-    <string
-        name="weather_tile_sync_failed"
-    >Could not sync weather. Start on your phone first, then try again on the watch.</string>
-    <string name="weather_tile_name">GeoWeather weather</string>
-    <string
-        name="weather_tile_pick_location"
-    >Select a location on your phone, then sync again.</string>
-    <string name="weather_tile_unavailable">Weather unavailable</string>
-    <string
-        name="weather_tile_precipitation"
-    >Next hour: %1$d%% precipitation</string>
-    <string name="weather_tile_saved">Saved weather</string>
+
     <!-- Changelog v4.7.7 -->
     <string
         name="cl_477_wear_app"

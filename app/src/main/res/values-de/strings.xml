@@ -1,58 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <resources>
-    <string
-        name="weather_tile_background"
-    >Bluetooth-Synchronisierung im Hintergrund aktivieren</string>
-    <string
-        name="weather_tile_background_active"
-    >Wetterdaten stehen für deine gekoppelte Uhr bereit.</string>
-    <string
-        name="weather_tile_background_stop"
-    >Hintergrund-Synchronisierung stoppen</string>
-    <string
-        name="weather_tile_background_setup"
-    >Aktiviere Bluetooth und führe zuerst eine manuelle Bluetooth-Übertragung durch.</string>
-    <string name="weather_tile_wifi">WLAN</string>
-    <string name="weather_tile_wifi_code">WLAN-Übertragungscode</string>
-    <string
-        name="weather_tile_wifi_share"
-    >Verbinde beide Geräte mit demselben WLAN. Gib diesen Code innerhalb von 90 Sekunden auf der Uhr ein. Groß- und Kleinschreibung beachten.\n\n%1$s</string>
-    <string
-        name="weather_tile_wifi_failed"
-    >Übertragung fehlgeschlagen. Prüfe den Code und verbinde beide Geräte mit demselben WLAN.</string>
-    <string name="weather_tile_sync">Wear-OS-Wetter synchronisieren</string>
-    <string
-        name="weather_tile_sync_required"
-    >Synchronisiere das Wetter vom Handy in den GeoWeather-Einstellungen.</string>
-    <string
-        name="weather_tile_sync_permission"
-    >Erlaube Bluetooth-Zugriff, um das Wetter zu synchronisieren.</string>
-    <string
-        name="weather_tile_sync_no_devices"
-    >Aktiviere Bluetooth und kopple zuerst Handy und Uhr.</string>
-    <string name="weather_tile_sync_send">Wetter senden an</string>
-    <string name="weather_tile_sync_receive">Wetter empfangen von</string>
-    <string
-        name="weather_tile_sync_waiting"
-    >Warte auf die Uhr. Starte den Empfang in GeoWeather auf der Uhr.</string>
-    <string
-        name="weather_tile_sync_connecting"
-    >Verbindung zum Handy wird hergestellt…</string>
-    <string
-        name="weather_tile_sync_success"
-    >Wetterübertragung abgeschlossen.</string>
-    <string
-        name="weather_tile_sync_failed"
-    >Synchronisierung fehlgeschlagen. Starte sie zuerst am Handy und versuche es auf der Uhr erneut.</string>
-    <string name="weather_tile_name">GeoWeather Wetter</string>
-    <string
-        name="weather_tile_pick_location"
-    >Wähle einen Ort auf dem Handy und synchronisiere erneut.</string>
-    <string name="weather_tile_unavailable">Wetter nicht verfügbar</string>
-    <string
-        name="weather_tile_precipitation"
-    >Nächste Stunde: %1$d%% Niederschlag</string>
-    <string name="weather_tile_saved">Gespeichertes Wetter</string>
+
     <!-- Changelog v4.7.7 -->
     <string
         name="cl_477_wear_app"

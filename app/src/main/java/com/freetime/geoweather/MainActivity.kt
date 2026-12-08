@@ -14,21 +14,13 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
-import androidx.lifecycle.lifecycleScope
 import com.freetime.geoweather.data.DependencyManager
 import com.freetime.geoweather.data.onCreateDocumentResult
 import com.freetime.geoweather.data.onOpenDocumentResult
 import com.freetime.geoweather.data.registerFilePickers
 import com.freetime.notifications.FreetimeNotifications
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
-    private var wearSyncServer: Job? = null
-    private val isWatch by lazy {
-        packageManager.hasSystemFeature(PackageManager.FEATURE_WATCH)
-    }
     private val requestPermissionLauncher =
         registerForActivityResult(
             ActivityResultContracts.RequestPermission(),
@@ -46,10 +38,6 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (isWatch) {
-            setContent { WatchWeatherScreen() }
-            return
-        }
         enableEdgeToEdge()
         checkNotificationPermission()
         checkLocationPermission()
@@ -83,21 +71,7 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         // Application.onCreate also runs for background workers, where starting
         // an FGS may be forbidden.
-        if (!isWatch) {
-            PersistentWeatherNotification.restoreIfEnabled(this)
-            if (!WearSyncService.running) {
-                wearSyncServer =
-                    lifecycleScope.launch(Dispatchers.IO) {
-                        WeatherTileSync.serveWhileOpen(applicationContext)
-                    }
-            }
-        }
-    }
-
-    override fun onPause() {
-        wearSyncServer?.cancel()
-        wearSyncServer = null
-        super.onPause()
+        PersistentWeatherNotification.restoreIfEnabled(this)
     }
 
     private fun installShortcuts() {

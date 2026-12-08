@@ -102,6 +102,7 @@ fun WeatherDetailScreen(
                 android.content.res.Configuration.ORIENTATION_LANDSCAPE
 
     fun doRefresh() {
+        if (isRefreshing) return
         isRefreshing = true
         refreshFailed = false
         if (isTransient) {
@@ -122,11 +123,21 @@ fun WeatherDetailScreen(
         }
     }
 
-    LaunchedEffect(dbLocation?.weatherData, transientLocation?.weatherData) {
-        val hasData =
-            if (isTransient) transientLocation?.weatherData
-            else dbLocation?.weatherData
-        if (hasData == null && !isRefreshing) {
+    val savedLocationLoaded = dbLocation != null
+    LaunchedEffect(
+        locationId,
+        transientName,
+        transientLat,
+        transientLon,
+        savedLocationLoaded,
+    ) {
+        val saved = dbLocation
+        if (
+            isTransient && transientLocation == null ||
+                !isTransient &&
+                    saved != null &&
+                    (saved.weatherData == null || saved.lastUpdated <= 0L)
+        ) {
             doRefresh()
         }
     }
@@ -540,6 +551,16 @@ fun WeatherDetailScreen(
                         ) {
                             item(key = "data-status") {
                                 WeatherDataStatus(loc.lastUpdated, nowMillis)
+                                Button(
+                                    onClick = { doRefresh() },
+                                    enabled = !isRefreshing,
+                                ) {
+                                    Text(
+                                        stringResource(
+                                            Res.string.refresh_nav_desc,
+                                        ),
+                                    )
+                                }
                                 if (refreshFailed)
                                     Text(
                                         stringResource(

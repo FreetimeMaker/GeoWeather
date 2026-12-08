@@ -17,21 +17,6 @@
     />
 
     <uses-feature
-        android:name="android.hardware.type.watch"
-        android:required="false"
-    />
-
-    <uses-permission
-        android:name="android.permission.BLUETOOTH"
-        android:maxSdkVersion="30"
-    />
-    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
-    <uses-feature
-        android:name="android.hardware.bluetooth"
-        android:required="false"
-    />
-
-    <uses-feature
         android:name="android.hardware.location"
         android:required="false"
     />
@@ -64,17 +49,6 @@
         android:theme="@style/Theme.GeoWeather"
     >
 
-
-        <meta-data
-            android:name="com.google.android.wearable.standalone"
-            android:value="false"
-        />
-
-        <activity
-            android:name=".WeatherTileSyncActivity"
-            android:exported="false"
-        />
-
         <activity
             android:name=".WeatherWidgetConfigureActivity"
             android:exported="true"
@@ -98,26 +72,6 @@
                 <data android:scheme="geoweather" android:host="open" />
             </intent-filter>
         </activity>
-
-        <service
-            android:name=".WearSyncService"
-            android:exported="false"
-            android:foregroundServiceType="connectedDevice"
-        />
-
-        <service
-            android:name=".WeatherTileService"
-            android:exported="true"
-            android:icon="@mipmap/icon"
-            android:label="@string/weather_tile_name"
-            android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER"
-        >
-            <intent-filter>
-                <action
-                    android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER"
-                />
-            </intent-filter>
-        </service>
 
         <service
             android:name=".WeatherForegroundService"
