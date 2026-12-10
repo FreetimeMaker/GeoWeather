@@ -10,7 +10,6 @@
 ## 📸 GeoWeather in action
 
 <div align="center">
-
     <img
         src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png"
         width="24%"
@@ -27,7 +26,6 @@
         src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
         width="24%"
     />
-
 </div>
 
 ## Translations
