@@ -56,30 +56,32 @@ object WeatherIconMapper {
             53,
             55 -> Res.drawable.google_drizzle
             56,
-            57 -> Res.drawable.google_drizzle
-            61,
-            63,
-            65,
+            57,
             66,
-            67,
-            80,
-            81,
-            82 ->
-                if (isDay) Res.drawable.google_rain_with_sunny_light
-                else Res.drawable.google_rain_with_sunny_dark
+            67 -> Res.drawable.icy
+            61,
+            63 ->
+                if (isDay) Res.drawable.rain_with_cloudy_light
+                else Res.drawable.rain_with_cloudy_dark
+            65,
+            82 -> Res.drawable.heavy_rain
             71,
-            73,
+            73 ->
+                if (isDay) Res.drawable.snow_with_cloudy_light
+                else Res.drawable.snow_with_cloudy_dark
             75,
-            77,
-            85,
-            86 ->
-                if (isDay) Res.drawable.google_snow_with_sunny_light
-                else Res.drawable.google_snow_with_sunny_dark
-            95,
+            86 -> Res.drawable.heavy_snow
+            77 -> Res.drawable.flurries
+            80 ->
+                if (isDay) Res.drawable.scattered_showers_day
+                else Res.drawable.scattered_showers_night
+            81 -> Res.drawable.showers_rain
+            85 ->
+                if (isDay) Res.drawable.scattered_snow_showers_day
+                else Res.drawable.scattered_snow_showers_night
+            95 -> Res.drawable.isolated_thunderstorms
             96,
-            99 ->
-                if (isDay) Res.drawable.google_rain_with_sunny_light
-                else Res.drawable.google_rain_with_sunny_dark
+            99 -> Res.drawable.strong_thunderstorms
             else ->
                 if (isDay) Res.drawable.google_cloudy_with_sunny_light
                 else Res.drawable.google_cloudy_with_sunny_dark
