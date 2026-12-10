@@ -20,8 +20,8 @@ android {
         applicationId = "com.freetime.geoweather"
         minSdk = 26
         targetSdk = 37
-        versionCode = 96
-        versionName = "4.7.7"
+        versionCode = 97
+        versionName = "4.7.8"
     }
 
     buildFeatures { compose = true }

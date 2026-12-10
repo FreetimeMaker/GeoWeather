@@ -1,5 +1,13 @@
 <resources>
 
+    <!-- Changelog v4.7.8 -->
+    <string
+        name="cl_478_refresh"
+    >Added a Refresh button to weather details. Opening a saved location now also attempts a refresh if the weather update time is unknown.</string>
+    <string
+        name="cl_478_wear_removed"
+    >Removed Wear OS support. Android home screen widgets are still available.</string>
+
     <!-- Changelog v4.7.7 -->
     <string
         name="cl_477_wear_app"

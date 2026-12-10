@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <resources>
 
+    <!-- Changelog v4.7.8 -->
+    <string
+        name="cl_478_refresh"
+    >Die Wetterdetails haben jetzt einen Aktualisieren-Button. Beim Öffnen eines gespeicherten Orts versucht GeoWeather außerdem, die Wetterdaten zu aktualisieren, wenn ihr Aktualisierungszeitpunkt unbekannt ist.</string>
+    <string
+        name="cl_478_wear_removed"
+    >Wear-OS-Unterstützung entfernt. Die Android-Startbildschirm-Widgets bleiben verfügbar.</string>
+
     <!-- Changelog v4.7.7 -->
     <string
         name="cl_477_wear_app"
