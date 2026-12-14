@@ -38,7 +38,6 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.ui.tooling.preview)
 
     implementation(libs.freetime.core)
     implementation(libs.freetime.design)
@@ -63,12 +62,9 @@ dependencies {
     implementation(libs.multiplatform.settings)
     implementation(libs.androidx.lifecycle.viewmodel)
     implementation(libs.androidx.lifecycle.runtime)
-    implementation(libs.coil.compose)
-    implementation(libs.coil.network.ktor)
     implementation(libs.androidx.activity)
 
     implementation(libs.androidx.glance.appwidget)
-    implementation(libs.androidx.glance.material3)
     implementation(libs.androidx.work.runtime)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)

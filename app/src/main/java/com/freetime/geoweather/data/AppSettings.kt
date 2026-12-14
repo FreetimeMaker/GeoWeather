@@ -12,10 +12,6 @@ class AppSettings(private val settings: Settings) {
         const val KEY_TEMP_UNIT = "temp_unit"
         const val KEY_WIND_UNIT = "wind_unit"
         const val KEY_PRESSURE_UNIT = "pressure_unit"
-        const val KEY_DARK_MODE = "dark_mode_enabled"
-        const val KEY_USE_SYSTEM_THEME = "use_system_theme"
-        const val KEY_DYNAMIC_COLOR = "dynamic_color"
-        const val KEY_OLED_BLACK = "oled_black"
         const val KEY_PERSISTENT_NOTIF = "persistent_notif"
         const val KEY_TEMP_THRESHOLD = "notif_temp_threshold"
         const val KEY_WIND_THRESHOLD = "notif_wind_threshold"
@@ -90,42 +86,6 @@ class AppSettings(private val settings: Settings) {
     fun setTempUnit(unit: String) {
         settings[KEY_TEMP_UNIT] = unit
         _tempUnit.value = unit
-    }
-
-    private val _useSystemTheme =
-        MutableStateFlow(settings.getBoolean(KEY_USE_SYSTEM_THEME, true))
-    val useSystemTheme: StateFlow<Boolean> = _useSystemTheme.asStateFlow()
-
-    fun setUseSystemTheme(use: Boolean) {
-        settings[KEY_USE_SYSTEM_THEME] = use
-        _useSystemTheme.value = use
-    }
-
-    private val _darkModeEnabled =
-        MutableStateFlow(settings.getBoolean(KEY_DARK_MODE, false))
-    val darkModeEnabled: StateFlow<Boolean> = _darkModeEnabled.asStateFlow()
-
-    fun setDarkModeEnabled(enabled: Boolean) {
-        settings[KEY_DARK_MODE] = enabled
-        _darkModeEnabled.value = enabled
-    }
-
-    private val _dynamicColor =
-        MutableStateFlow(settings.getBoolean(KEY_DYNAMIC_COLOR, true))
-    val dynamicColor: StateFlow<Boolean> = _dynamicColor.asStateFlow()
-
-    fun setDynamicColor(enabled: Boolean) {
-        settings[KEY_DYNAMIC_COLOR] = enabled
-        _dynamicColor.value = enabled
-    }
-
-    private val _oledBlack =
-        MutableStateFlow(settings.getBoolean(KEY_OLED_BLACK, false))
-    val oledBlack: StateFlow<Boolean> = _oledBlack.asStateFlow()
-
-    fun setOledBlack(enabled: Boolean) {
-        settings[KEY_OLED_BLACK] = enabled
-        _oledBlack.value = enabled
     }
 
     private val _windUnit =

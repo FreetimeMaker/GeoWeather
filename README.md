@@ -98,7 +98,6 @@ image and text are sent only to the app you choose in Android's share sheet.
 - **Kotlin DSL**: For build configuration and scripts
 - **Room**: Local database for persistent data storage
 - **Retrofit & OkHttp**: Network communication for weather APIs
-- **Coil**: Image loading library for Compose
 - **WorkManager**: Background processing for regular updates
 
 ## 📥 Download & Installation
