@@ -126,67 +126,67 @@ fun DonateScreen(
             ),
             ExternalDonation(
                 Res.string.DonViaBTC,
-                "https://ncwallet.net/pay/60misly",
+                "https://nc-wallet.com/pay/60misly",
             ),
             ExternalDonation(
                 Res.string.DonViaETH,
-                "https://ncwallet.net/pay/86fremd",
+                "https://nc-wallet.com/pay/86fremd",
             ),
             ExternalDonation(
                 Res.string.DonViaUSDT,
-                "https://ncwallet.net/pay/19tacit",
+                "https:/nc-wallet.com/pay/19tacit",
             ),
             ExternalDonation(
                 Res.string.DonViaUSDC,
-                "https://ncwallet.net/pay/15snog",
+                "https://nc-wallet.com/pay/15snog",
             ),
             ExternalDonation(
                 Res.string.DonViaSHIB,
-                "https://ncwallet.net/pay/18spile",
+                "https://nc-wallet.com/pay/18spile",
             ),
             ExternalDonation(
                 Res.string.DonViaDOGE,
-                "https://ncwallet.net/pay/30allie",
+                "https://nc-wallet.com/pay/30allie",
             ),
             ExternalDonation(
                 Res.string.DonateViaTRON,
-                "https://ncwallet.net/pay/15gown",
+                "https://nc-wallet.com/pay/15gown",
             ),
             ExternalDonation(
                 Res.string.DonViaLTC,
-                "https://ncwallet.net/pay/77pudgy",
+                "https://nc-wallet.com/pay/77pudgy",
             ),
             ExternalDonation(
                 Res.string.DonViaBNB,
-                "https://ncwallet.net/pay/02hanch",
+                "https://nc-wallet.com/pay/02hanch",
             ),
             ExternalDonation(
                 Res.string.DonViaPEPE,
-                "https://ncwallet.net/pay/73enow",
+                "https://nc-wallet.com/pay/73enow",
             ),
             ExternalDonation(
                 Res.string.DonViaSOL,
-                "https://ncwallet.net/pay/54fled",
+                "https://nc-wallet.com/pay/54fled",
             ),
             ExternalDonation(
                 Res.string.DonViaDAI,
-                "https://ncwallet.net/pay/27thio",
+                "https://nc-wallet.com/pay/27thio",
             ),
             ExternalDonation(
                 Res.string.DonViaTON,
-                "https://ncwallet.net/pay/22frisk",
+                "https://nc-wallet.com/pay/22frisk",
             ),
             ExternalDonation(
                 Res.string.DonViaPOL,
-                "https://ncwallet.net/pay/23patas",
+                "https://nc-wallet.com/pay/23patas",
             ),
             ExternalDonation(
                 Res.string.DonViaOptimism,
-                "https://ncwallet.net/pay/77salvy",
+                "https://nc-wallet.com/pay/77salvy",
             ),
             ExternalDonation(
                 Res.string.DonViaARB,
-                "https://ncwallet.net/pay/80arui",
+                "https://nc-wallet.com/pay/80arui",
             ),
         )
 
