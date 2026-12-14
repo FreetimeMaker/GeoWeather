@@ -18,9 +18,6 @@
     <string name="CancelTXT">Katkesta</string>
     <string name="SearchBTNTXT">Otsi</string>
     <string name="WeatherNotificationTXT">Weather in %1$s: %2$s°C, %3$s</string>
-    <string name="theme_settings_title">Kujunduse seadistused</string>
-    <string name="follow_system_theme">Kasuta süsteemi kujundust</string>
-    <string name="force_dark_mode">Kasuta alati tumedat kujundust</string>
     <string name="open_change_log">Ava muudatuste logi</string>
     <string name="whats_new_title">Mida on meil uut?</string>
     <string name="DonViaBNB">Toeta kasutades BNB-d</string>
@@ -50,7 +47,6 @@
     <string name="sunset_label">Päikeseloojang</string>
     <string name="hourly_label">Tundide kaupa</string>
     <string name="forecast_3day_label">16-päevane ennustus</string>
-    <string name="back_nav_desc">Tagasi</string>
     <string name="refresh_nav_desc">Värskenda</string>
     <string name="settings_nav_desc">Seadistused</string>
     <string
@@ -79,18 +75,7 @@
     >Temperaturimuudatuse lävend: %1$d°</string>
     <string name="wind_threshold_label">Tuule valjenemise lävend: %1$d</string>
     <string name="support_development">Toeta arendust</string>
-    <string
-        name="dynamic_color_title"
-    >Dünaamilised värvid (Material You)</string>
-    <string
-        name="dynamic_color_subtitle"
-    >Värvid põhinevad sinu taustapildil (Android 12+)</string>
     <string name="notification_settings_title">Teavituste seadistused</string>
-    <string
-        name="select_option_msg"
-    >Selle projekti toetamiseks vali üks järgnevatest.</string>
-    <string name="crypto_label">Krüptovääringud</string>
-    <string name="cash_label">Sularaha</string>
     <string name="search_placeholder">nt. Tallinn või 59.71, 25.00</string>
     <string name="wc_clear">Selge taevas</string>
     <string name="wc_mainly_clear">Üldiselt selge taevas</string>
@@ -98,11 +83,6 @@
     <string name="wc_fog">Udu</string>
     <string name="widget_loading">Laadin…</string>
     <string name="no_location_selected">Asukohta pole teada</string>
-    <string
-        name="error_connection"
-    >Viga: kontrolli võrguühenduse toimimist</string>
-    <string name="set_as_default">Määra vaikeväärtuseks</string>
-    <string name="remove_default">Eemalda vaikimisi väärtusest</string>
     <string name="current_location">Praegune asukoht</string>
     <string
         name="temperature_change_msg"

@@ -20,8 +20,6 @@
     <string name="DonViaETH">Ethereum نال دان کرو</string>
     <string name="DonViaGHSponsors">"GitHub  سپانسراں نال دان کرو"</string>
     <string name="WeatherNotificationTXT">موسم %1$s وچ :%2$s°C, %3$s</string>
-    <string name="theme_settings_title">تھیم ترتیباں</string>
-    <string name="follow_system_theme">سسٹم تھیم اپݨاؤ</string>
     <string name="AddedMoreDons">دان کرݨ دے ٻئے اختیارات شامل تھئے</string>
     <string
         name="DelLocConAsk"

@@ -16,9 +16,6 @@
     <string name="CancelTXT">Cancel</string>
     <string name="SearchBTNTXT">Search</string>
     <string name="WeatherNotificationTXT">Weather in %1$s: %2$s°C, %3$s</string>
-    <string name="theme_settings_title">Tema Ayarları</string>
-    <string name="follow_system_theme">Sistem Temasını Kullan</string>
-    <string name="force_dark_mode">Karanlık Modu Zorla</string>
     <string name="open_change_log">Değişiklik Günlüğünü Aç</string>
     <string name="whats_new_title">Neler yeni?</string>
 </resources>

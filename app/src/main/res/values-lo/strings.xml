@@ -22,9 +22,6 @@
     <string name="DelTXT">ລຶບ</string>
     <string name="CancelTXT">ຍົກເລີກ</string>
     <string name="SearchBTNTXT">ຄົ້ນຫາ</string>
-    <string name="theme_settings_title">ການຕັ້ງຄ່າຮູບແບບສີສັນ</string>
-    <string name="follow_system_theme">ໃຊ້ຕາມຮູບແບບລະບົບ</string>
-    <string name="force_dark_mode">ບັງຄັບໂໝດມືດ</string>
     <string name="open_change_log">ເປີດບັນທຶກການປ່ຽນແປງ</string>
     <string name="whats_new_title">ມີຫຍັງໃໝ່?</string>
     <string name="FixFMSDK">ແກ້ໄຂການບໍລິຈາກຜ່ານ FreetimeSDK</string>
@@ -56,7 +53,6 @@
     <string name="sunrise_label">ຕາເວັນຂຶ້ນ</string>
     <string name="sunset_label">ຕາເວັນຕົກ</string>
     <string name="hourly_label">ລາຍຊົ່ວໂມງ</string>
-    <string name="back_nav_desc">ກັບຄືນ</string>
     <string name="refresh_nav_desc">ໂຫຼດຄືນໃໝ່</string>
     <string name="donate_nav_desc">ບໍລິຈາກ</string>
     <string name="settings_nav_desc">ການຕັ້ງຄ່າ</string>
@@ -81,18 +77,11 @@
     >ປັບປຸງການພະຍາກອນ 7 ມື້ດ້ວຍລາຍລະອຽດທີ່ໂຕ້ຕອບໄດ້</string>
     <string name="cl_widget_refresh">ວິດເຈັດໜ້າຈໍຫຼັກແບບໃໝ່ພ້ອມປຸ່ມໂຫຼດຄືນໃໝ່</string>
     <string name="cl_moon_phase">ເພີ່ມການຮອງຮັບຂໍ້ມູນໄລຍະຂອງດວງຈັນ</string>
-    <string name="dynamic_color_title">ສີແບບໄດນາມິກ (Material You)</string>
-    <string
-        name="dynamic_color_subtitle"
-    >ສີທີ່ປັບຕາມພາບພື້ນຫຼັງຂອງທ່ານ (Android 12 ຂຶ້ນໄປ)</string>
     <string name="notification_settings_title">ການຕັ້ງຄ່າການແຈ້ງເຕືອນ</string>
     <string name="temp_threshold_label">ຂອບເຂດການປ່ຽນແປງອຸນຫະພູມ: %1$d°</string>
     <string name="wind_threshold_label">ຂອບເຂດຄວາມໄວລົມທີ່ເພີ່ມຂຶ້ນ: %1$d</string>
     <string name="donate_title">ບໍລິຈາກ</string>
     <string name="support_development">ສະໜັບສະໜູນການພັດທະນາ</string>
-    <string name="select_option_msg">ເລືອກທາງເລືອກຕໍ່ໄປນີ້ເພື່ອສະໜັບສະໜູນໂຄງການ.</string>
-    <string name="crypto_label">ສະກຸນເງິນດິຈິຕອນ (Crypto)</string>
-    <string name="cash_label">ເງິນສົດ ແລະ ອື່ນໆ</string>
     <string name="search_placeholder">ຕົວຢ່າງ: New York ຫຼື 40.71, -74.00</string>
     <string name="wc_clear">ທ້ອງຟ້າແຈ່ມໃສ</string>
     <string name="wc_mainly_clear">ທ້ອງຟ້າສ່ວນຫຼາຍແຈ່ມໃສ</string>
@@ -111,9 +100,6 @@
     <string name="wc_unknown">ບໍ່ຮູ້ຈັກ</string>
     <string name="widget_loading">ກຳລັງໂຫຼດ...</string>
     <string name="no_location_selected">ບໍ່ມີສະຖານທີ່</string>
-    <string name="error_connection">ຂໍ້ຜິດພາດ: ກວດສອບການເຊື່ອມຕໍ່</string>
-    <string name="set_as_default">ຕັ້ງເປັນຄ່າເລີ່ມຕົ້ນ</string>
-    <string name="remove_default">ຍົກເລີກຄ່າເລີ່ມຕົ້ນ</string>
     <string name="current_location">ສະຖານທີ່ປັດຈຸບັນ</string>
     <string name="temperature_change_msg">ອຸນຫະພູມປ່ຽນຈາກ %1$s ເປັນ %2$s</string>
     <string name="humidity_suffix">%</string>

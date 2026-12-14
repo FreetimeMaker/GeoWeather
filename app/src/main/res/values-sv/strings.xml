@@ -75,29 +75,15 @@
         name="main_donation_hint"
     >Gillar du GeoWeather? Stöd utvecklingen</string>
     <string name="search_title">Sök stad</string>
-    <string name="search_hint">Stadsnamn eller koordinater</string>
     <string
         name="search_placeholder"
     >t.ex. New York eller 40,71, -74,00</string>
     <string
         name="search_no_results"
     >Inga resultat hittades. Kontrollera anslutningen och försök med ett annat namn eller andra koordinater.</string>
-    <string name="back_nav_desc">Tillbaka</string>
     <string name="settings_title">Inställningar</string>
     <string name="donate_title">Donera och stöd</string>
-    <string name="about_title">Om</string>
     <string name="support_development">Stöd utvecklingen</string>
-    <string
-        name="select_option_msg"
-    >Välj ett av följande alternativ för att stödja projektet.</string>
-    <string name="about_developer_title">Om utvecklaren</string>
-    <string
-        name="about_developer_text"
-    >Hej! Jag är Freetime Maker, skaparen av GeoWeather. Jag startade projektet eftersom jag ville ha en väderapp som är ren, snabb och respekterar användarnas integritet framför allt annat.</string>
-    <string name="donation_mission_title">Varför stödja GeoWeather?</string>
-    <string
-        name="donation_mission_text"
-    >GeoWeather är helt gratis, har öppen källkod och innehåller varken annonser eller spårare. Dina donationer hjälper till att täcka API-kostnader och stödjer den fortsatta utvecklingen av denna och andra integritetsfokuserade appar.</string>
     <string name="wind_label">Vind</string>
     <string name="humidity_label">Luftfuktighet</string>
     <string name="pressure_label">Lufttryck</string>
@@ -138,9 +124,6 @@
     <string name="DonViaPOL">Donera via POL</string>
     <string name="DonViaOptimism">Donera via Optimism</string>
     <string name="DonViaARB">Donera via ARB</string>
-    <string name="theme_settings_title">Temainställningar</string>
-    <string name="follow_system_theme">Följ systemtemat</string>
-    <string name="force_dark_mode">Tvinga mörkt läge</string>
     <string name="open_change_log">Öppna ändringsloggen</string>
     <string name="whats_new_title">Vad är nytt?</string>
     <string name="FixFMSDK">Rättade donationer via FreetimeSDK</string>
@@ -206,10 +189,6 @@
         name="cl_widget_refresh"
     >Ny widget på hemskärmen med uppdateringsknapp</string>
     <string name="cl_moon_phase">Lade till stöd för månfasdata</string>
-    <string name="dynamic_color_title">Dynamiska färger, Material You</string>
-    <string
-        name="dynamic_color_subtitle"
-    >Färger baserade på din bakgrundsbild, Android 12+</string>
     <string name="notification_settings_title">Aviseringsinställningar</string>
     <string
         name="temp_threshold_label"
@@ -225,13 +204,8 @@
     <string name="dir_sw">SV</string>
     <string name="dir_w">V</string>
     <string name="dir_nw">NV</string>
-    <string name="crypto_label">Kryptovalutor</string>
-    <string name="cash_label">Kontanter</string>
     <string name="widget_loading">Läser in …</string>
     <string name="no_location_selected">Ingen plats</string>
-    <string name="error_connection">Fel: Kontrollera anslutningen</string>
-    <string name="set_as_default">Ange som standard</string>
-    <string name="remove_default">Ta bort standard</string>
     <string
         name="temperature_change_msg"
     >Temperaturen ändrades från %1$s till %2$s</string>
@@ -306,10 +280,6 @@
     <string name="alert_snow">Varning för kraftigt snöfall</string>
     <string name="alert_thunderstorm">Åskvarning</string>
     <string name="open_weather_radar">Öppna väderradar</string>
-    <string name="oled_black_title">OLED-svart läge</string>
-    <string
-        name="oled_black_subtitle"
-    >Helsvart bakgrund för AMOLED-skärmar</string>
     <string name="cloud_base_label">Molnbas</string>
     <string name="pressure_trend_label">Trycktrend</string>
     <string name="pressure_stable">Stabil</string>
@@ -873,11 +843,6 @@
         name="cl_400_stability"
     >Rättade problem med manifestet, formateringen av Kotlin-källkod, notiser, widgetar och releasebyggen.</string>
     <string name="share_weather">Dela väder</string>
-    <string name="sun_moon_title">Sol och måne</string>
-    <string name="moon_label">Måne</string>
-    <string name="trip_forecast_title">Reseprognos</string>
-    <string name="next_days_at">Kommande dagar i %1$s</string>
-    <string name="rain_probability_short">%1$d%% regn</string>
     <string name="air_quality_pollen_title">Luftkvalitet och pollen</string>
     <string name="aqi_label">AQI</string>
     <string name="pm25_label">PM2.5</string>
@@ -886,7 +851,6 @@
     <string name="birch_pollen_label">Björk</string>
     <string name="grass_pollen_label">Gräs</string>
     <string name="next_rain_title">Nästa regn</string>
-    <string name="rain_possible_now">Regn kan förekomma nu · %1$d%%</string>
     <string name="next_rain_around">Nästa regn omkring %1$s · %2$d%%</string>
     <string
         name="no_rain_24h"
@@ -896,11 +860,6 @@
     <string name="wind_value">%1$d km/h vind</string>
     <string name="humidity_value">%1$d%% luftfuktighet</string>
     <string name="uv_label">UV</string>
-    <string name="uv_low">Låg</string>
-    <string name="uv_moderate">Måttlig</string>
-    <string name="uv_high">Hög</string>
-    <string name="uv_very_high">Mycket hög</string>
-    <string name="uv_extreme">Extrem</string>
     <string name="moon_new">Nymåne</string>
     <string name="moon_waxing_crescent">Tilltagande månskära</string>
     <string name="moon_first_quarter">Första kvarteret</string>
@@ -912,9 +871,6 @@
     <string name="cl_401_fix_error">Rättade ett startfel</string>
     <string name="cl_403_new_liquid">Lade till nya Liquid Glass</string>
     <string
-        name="rain_alert_notification"
-    >Regn väntas omkring %1$s i %2$s (%3$d%%)</string>
-    <string
         name="extreme_weather_notification"
     >Kraftigt väder väntas i %1$s: %2$s</string>
     <string name="notification_time_title">Tid för daglig notis</string>
@@ -922,19 +878,10 @@
     <string
         name="location_alert_thresholds"
     >Varningströsklar för den här platsen</string>
-    <string
-        name="location_temp_threshold"
-    >Temperaturförändring: %1$d °C</string>
     <string name="location_wind_threshold">Vindförändring: %1$d km/h</string>
     <string name="location_rain_threshold">Sannolikhet för regn: %1$d%%</string>
     <string name="location_gust_threshold">Vindbyar: %1$d km/h</string>
     <string name="location_uv_threshold">UV-index: %1$d</string>
-    <string name="location_frost_threshold">Frosttemperatur: %1$d °C</string>
-    <string name="favorite_location">Favoritplats</string>
-    <string
-        name="offline_cached_weather"
-    >Offline · visar senast sparade väder</string>
-    <string name="last_updated_minutes">Uppdaterades för %1$d min sedan</string>
     <string name="confirm">OK</string>
     <string name="time_label">Tid</string>
     <string name="temperature_label">Temperatur</string>
@@ -949,73 +896,6 @@
     <string name="max_gusts_label">Högsta vindbyar</string>
     <string name="strong_wind_gusts">Kraftiga vindbyar</string>
     <string name="heavy_precipitation">Kraftig nederbörd</string>
-    <string name="login_title">Logga in på GeoWeather</string>
-    <string
-        name="login_subtitle"
-    >Ett Appwrite-konto krävs för att använda GeoWeather.</string>
-    <string name="email_label">E-post</string>
-    <string name="password_label">Lösenord</string>
-    <string name="name_label">Namn</string>
-    <string name="sign_in">Logga in</string>
-    <string name="create_account">Skapa konto</string>
-    <string name="have_account">Har du redan ett konto? Logga in</string>
-    <string name="need_account">Har du inget konto än? Skapa ett</string>
-    <string
-        name="auth_failed"
-    >Autentiseringen misslyckades. Kontrollera dina uppgifter.</string>
-    <string name="logout">Logga ut</string>
-    <string name="sign_in_github">GitHub</string>
-    <string name="sign_in_gitlab">GitLab</string>
-    <string name="account_title">Konto</string>
-    <string name="subscription_title">Prenumeration</string>
-    <string name="subscription_current">Aktuell prenumeration: %1$s</string>
-    <string name="subscription_none">Ingen aktiv prenumeration</string>
-    <string name="redeem_code_title">Lös in kod</string>
-    <string name="redeem_code_hint">Prenumerationskod</string>
-    <string name="redeem_code">Lös in</string>
-    <string
-        name="redeem_code_invalid"
-    >Koden är ogiltig eller har redan använts.</string>
-    <string
-        name="redeem_code_success"
-    >Prenumerationen är aktiverad: %1$s</string>
-    <string name="sync_title">Synkronisering</string>
-    <string
-        name="sync_description"
-    >Synkronisera inställningar och sparade platser med ditt Appwrite-konto.</string>
-    <string name="sync_now">Synkronisera nu</string>
-    <string name="sync_restore">Återställ från molnet</string>
-    <string name="sync_success">Synkroniseringen är klar.</string>
-    <string name="sync_failed">Synkroniseringen misslyckades.</string>
-    <string name="plan_features">Funktioner i nivån</string>
-    <string name="plan_locations">Upp till %1$d sparade platser</string>
-    <string name="plan_forecast_days">%1$d-dygnsprognos</string>
-    <string name="plan_notifications_on">Vädernotiser ingår</string>
-    <string name="plan_notifications_off">Vädernotiser ingår inte</string>
-    <string name="sync_automatic">Ändringar synkroniseras automatiskt.</string>
-    <string name="plan_badge">Nivån %1$s</string>
-    <string
-        name="location_limit_reached"
-    >Din nivå %1$s tillåter upp till %2$d sparade platser.</string>
-    <string
-        name="notifications_plan_required"
-    >Vädernotiser ingår inte i din aktuella nivå.</string>
-    <string name="upgrade_subscription">Uppgradera prenumeration</string>
-    <string
-        name="account_optional_description"
-    >Ett konto är valfritt. Logga in för att använda molnsynkronisering, prenumerationer och kodinlösen.</string>
-    <string name="sign_in_or_create_account">Logga in eller skapa konto</string>
-    <string
-        name="sync_requires_account"
-    >Logga in för att synkronisera inställningar och sparade platser.</string>
-    <string name="sign_in_social">Logga in med GitHub eller GitLab</string>
-    <string name="last_synced">Senast synkroniserad: %1$s</string>
-    <string name="compare_plans">Jämför nivåer</string>
-    <string name="current_plan">Aktuell nivå</string>
-    <string name="sign_out">Logga ut</string>
-    <string
-        name="signed_out"
-    >Du är utloggad. GeoWeather använder nivån Free.</string>
     <string name="recent_searches">Senaste sökningar</string>
     <string name="weather_animations_title">Väderanimationer</string>
     <string name="animation_intensity">Animationsintensitet</string>
@@ -1188,14 +1068,6 @@
     <string
         name="cl_450_fixes"
     >Rättade problem i gränssnittet och bygget som introducerades under designmigreringen.</string>
-    <string name="smart_weather_title">Smart väder</string>
-    <string name="nowcast_title">De närmaste 2 timmarna</string>
-    <string
-        name="nowcast_dry"
-    >Ingen betydande nederbörd väntas under de närmaste 2 timmarna.</string>
-    <string
-        name="nowcast_wet"
-    >Nederbörd från %1$s till %2$s · som mest %3$d%% · %4$s mm</string>
     <string name="weather_timeline_title">Vädertidslinje</string>
     <string name="sun_path_title">Solens bana</string>
     <string name="golden_hour_morning">Gyllene timmen på morgonen</string>
@@ -1221,15 +1093,11 @@
     <string
         name="feels_like_difference_cooler"
     >Det känns %1$s kallare än den uppmätta lufttemperaturen.</string>
-    <string name="share_humidity">Luftfuktighet %1$d%%</string>
     <string name="share_today_forecast">I dag %1$s / %2$s · %3$d%% regn</string>
     <string
         name="share_tomorrow_forecast"
     >I morgon %1$s / %2$s · %3$d%% regn</string>
     <string name="pressure_steady">Stabilt</string>
-    <string
-        name="offline_cached_summary"
-    >Cachat väder · %1$d min gammalt · %2$d prognosdagar cachade</string>
     <string
         name="distribution_notice_show"
     >Visa distributionsmeddelande</string>
@@ -1253,26 +1121,17 @@
     >Historik visas efter att väderuppdateringar har registrerats.</string>
     <string name="history_samples">%1$d registrerade prover</string>
     <string name="history_range">Intervall %1$s–%2$s</string>
-    <string name="freshness_live">Aktuell</string>
-    <string name="freshness_recent">Nylig</string>
-    <string name="freshness_stale">Inaktuell</string>
-    <string name="freshness_cached">Cachad</string>
     <string name="location_overview_title">Platsöversikt</string>
     <string name="updated_age_short">för %1$d min sedan</string>
     <string name="quick_actions_title">Snabbåtgärder</string>
-    <string name="command_current_location">Aktuell plats</string>
     <string name="command_refresh_weather">Uppdatera sparat väder</string>
     <string name="command_saved_locations">Sparade platser</string>
-    <string name="share_card_title">GeoWeather-ögonblicksbild</string>
     <string name="compare_summary_title">Platsjämförelse</string>
     <string name="compare_temperature_spread">Temperaturspann</string>
     <string name="compare_windiest">Blåsigast</string>
     <string name="compare_most_humid">Fuktigast</string>
     <string name="details_sheet_title">Väderdetaljer</string>
     <string name="alert_history_title">Senaste väderindikatorer</string>
-    <string
-        name="alert_history_empty"
-    >Inga senaste väderindikatorer har registrerats.</string>
     <string name="alert_active">Aktiv</string>
     <string name="alert_ended">Avslutad</string>
     <string
@@ -1417,23 +1276,15 @@
         name="forecast_accuracy_note"
     >Lokal uppskattning baserad på skillnaden mellan en aktuell prognostemperatur och sparade observationer.</string>
     <string name="weather_calendar_title">Väderkalender</string>
-    <string
-        name="outdoor_photography_title"
-    >Friluftsliv och fotografering</string>
     <string name="activity_walking">Promenad</string>
     <string name="activity_running">Löpning</string>
     <string name="activity_cycling">Cykling</string>
     <string name="activity_photography">Fotografering</string>
-    <string name="activity_score">%1$s · %2$d/100</string>
     <string name="activity_rain_reason">Regn %1$d%%</string>
-    <string name="activity_wind_reason">Vind %1$d km/h</string>
     <string name="activity_uv_reason">UV %1$s</string>
     <string name="activity_feels_like_reason">Upplevd temperatur %1$s°</string>
     <string name="activity_sunrise_reason">Soluppgång %1$s</string>
     <string name="activity_sunset_reason">Solnedgång %1$s</string>
-    <string name="no_recommended_window">Ingen rekommenderad tid</string>
-    <string name="no_good_window">Ingen lämplig tid</string>
-    <string name="outdoor_planner_title">Planerare för friluftsliv</string>
     <string name="forecast_confidence_title">Prognossäkerhet</string>
     <string name="forecast_confidence_high">Hög säkerhet</string>
     <string name="forecast_confidence_medium">Medelhög säkerhet</string>
@@ -1449,32 +1300,16 @@
     >Sannolikhet för regn: %1$d%% → %2$d%%</string>
     <string name="tomorrow_wind_change">Maxvind: %1$s → %2$s</string>
     <string name="daylight_duration">Dagsljus: %1$d h %2$d min</string>
-    <string
-        name="forecast_confidence_spread"
-    >Modellspridning · temperatur %1$s °C · regn %2$d%% · vind %3$s km/h</string>
     <string name="forecast_model_rain">Regn %1$d%%</string>
-    <string name="forecast_model_wind">Vind %1$s km/h</string>
     <string name="forecast_model_wind_value">Vind %1$s</string>
-    <string
-        name="forecast_confidence_spread_units"
-    >Modellspridning · temperatur %1$s °C · regn %2$d%% · vind %3$s</string>
     <string name="activity_wind_reason_value">Vind %1$s</string>
     <string name="smart_wind_detail_value">%1$s</string>
     <string
         name="alert_next_6h"
     >Kommande 6 timmarna · regn %1$d%% / %2$s mm · vindbyar %3$s</string>
-    <string name="intelligence_today">I dag</string>
-    <string name="intelligence_tonight">I natt</string>
-    <string name="intelligence_briefing">%1$s i %2$s: %3$d–%4$d°</string>
-    <string
-        name="intelligence_rain_possible"
-    >regn kan förekomma omkring %1$s (%2$d%%)</string>
-    <string name="intelligence_strong_wind">kraftig vind kan förekomma</string>
-    <string name="intelligence_high_uv">högt UV-index</string>
     <string name="smart_rain_likely">Regn troligt omkring %1$s</string>
     <string name="smart_rain_detail">%1$d%% · %2$s mm</string>
     <string name="smart_strong_gusts">Kraftiga vindbyar omkring %1$s</string>
-    <string name="smart_wind_detail">%1$d km/h</string>
     <string name="smart_high_uv_today">Högt UV-index i dag</string>
     <string name="smart_uv_max">Högsta UV-index %1$s</string>
     <string name="smart_next_hour">Nästa timme %1$d°</string>
@@ -1505,8 +1340,6 @@
     >Datasparläge · tryck på Radar för att läsa in väderbilder</string>
     <string name="radar_layer_on">Radar ✓</string>
     <string name="radar_layer_off">Radar</string>
-    <string name="map_layer_osm">OpenStreetMap ✓</string>
-    <string name="map_layer_location">Plats ✓</string>
     <string name="pause_radar">Pausa radar</string>
     <string name="play_radar">Spela upp radar</string>
     <string name="latest_radar">Senaste radarbild</string>
@@ -1517,7 +1350,6 @@
     <string name="warmest_label">Varmast</string>
     <string name="coolest_label">Kallast</string>
     <string name="calmest_label">Lugnast</string>
-    <string name="next_7_days_range">%1$d–%2$d °C · kommande 7 dagar</string>
     <string name="forecast_unavailable">Prognos är inte tillgänglig</string>
     <string name="rain_risk_up_to">Risk för regn upp till %1$d%%</string>
     <string name="trip_compare_row">%1$s · %2$s · regn %3$d%%</string>
@@ -1528,10 +1360,6 @@
     <string
         name="widget_offline_saved"
     >Offline · senast sparade prognos</string>
-    <string name="widget_rain_gusts">Regn %1$d%% · vindbyar %2$d km/h</string>
-    <string
-        name="widget_rain_gusts_time"
-    >Regn %1$d%% · vindbyar %2$d km/h · %3$s</string>
     <string name="offline_refresh_all">Uppdatera offlinedata</string>
     <string name="offline_refreshing">Uppdaterar offlineprognoser…</string>
     <string
@@ -1545,11 +1373,6 @@
     <string name="offline_updated_minutes">för %1$d min sedan</string>
     <string name="offline_updated_hours">för %1$d h sedan</string>
     <string name="offline_updated_days">för %1$d dagar sedan</string>
-    <string name="offline_cached">Tillgänglig offline</string>
-    <string name="offline_not_cached">Inte cachad</string>
-    <string
-        name="offline_city_pack"
-    >Gör den här staden tillgänglig offline</string>
     <string
         name="offline_city_pack_desc"
     >Uppdatera den här staden i bakgrunden när offlinepaket är aktiverade.</string>
@@ -1630,14 +1453,9 @@
     <string name="trip_dates_range">%1$s–%2$s</string>
     <string name="trip_start">Start</string>
     <string name="trip_end">Slut</string>
-    <string name="trip_temperature_range">%1$d–%2$d °C · vald resa</string>
     <string name="radar_loading">Läser in radar…</string>
     <string name="radar_load_failed">Radar är inte tillgänglig</string>
-    <string
-        name="forecast_change_values"
-    >Högsta %1$s °C · lägsta %2$s °C · regn %3$s%% · vind %4$s km/h</string>\n    <string
-        name="offline_status_fresh"
-    >Aktuell</string>
+\n    <string name="offline_status_fresh">Aktuell</string>
     <string name="offline_status_aging">Börjar bli inaktuell</string>
     <string name="offline_status_stale">Inaktuell</string>
     <string name="offline_status_missing">Inte cachad</string>

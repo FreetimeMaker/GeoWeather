@@ -21,9 +21,6 @@
     <string
         name="DonViaGHSponsors"
     >Donación a través de GitHub Sponsors</string>
-    <string name="theme_settings_title">Cambiar aspecto</string>
-    <string name="follow_system_theme">Del sistema</string>
-    <string name="force_dark_mode">Tema oscuro</string>
     <string name="open_change_log">Ver el registro de cambios</string>
     <string
         name="changelog_remove_coin"
@@ -67,7 +64,6 @@
     <string
         name="forecast_3day_label"
     >Previsión para los próximos 16 días</string>
-    <string name="back_nav_desc">Atrás</string>
     <string name="refresh_nav_desc">Renovar</string>
     <string name="donate_nav_desc">Donar</string>
     <string name="settings_nav_desc">Ajustes</string>
@@ -106,10 +102,6 @@
     <string
         name="cl_moon_phase"
     >Se ha añadido compatibilidad con los datos de las fases lunares</string>
-    <string name="dynamic_color_title">Colores dinámicos (Material You)</string>
-    <string
-        name="dynamic_color_subtitle"
-    >Colores basados en tu fondo de pantalla (Android 12 y versiones posteriores)</string>
     <string
         name="notification_settings_title"
     >Ajustes de notificaciones</string>
@@ -121,11 +113,6 @@
     >Umbral de aumento del viento: %1$d</string>
     <string name="donate_title">Donar</string>
     <string name="support_development">Apoyar el desarrollo</string>
-    <string
-        name="select_option_msg"
-    >Elige una de las siguientes opciones para apoyar el proyecto.</string>
-    <string name="crypto_label">Criptomonedas</string>
-    <string name="cash_label">Efectivo</string>
     <string
         name="search_placeholder"
     >p. ej., Nueva York o 40,71, -74,00</string>
@@ -146,11 +133,6 @@
     <string name="wc_unknown">Desconocido</string>
     <string name="widget_loading">Cargando…</string>
     <string name="no_location_selected">Sin ubicación</string>
-    <string name="error_connection">Error: Comprueba la conexión</string>
-    <string name="set_as_default">Establecer como predeterminado</string>
-    <string
-        name="remove_default"
-    >Eliminar la configuración predeterminada</string>
     <string name="current_location">Ubicación actual</string>
     <string
         name="temperature_change_msg"
@@ -222,10 +204,6 @@
     <string name="weather_alerts_title">Alerta meteorológica</string>
     <string name="alert_snow">Aviso de fuertes nevadas</string>
     <string name="alert_thunderstorm">Aviso de tormenta eléctrica</string>
-    <string name="oled_black_title">Modo oscuro OLED</string>
-    <string
-        name="oled_black_subtitle"
-    >Fondo de pantalla negro puro para pantallas AMOLED</string>
     <string name="visibility_label">Visibilidad</string>
     <string name="cloud_base_label">Base de datos en la nube</string>
     <string
@@ -237,17 +215,9 @@
     <string name="altitude_label">Altitud</string>
     <string name="timezone_label">Zona horaria</string>
     <string name="open_weather_radar">Abrir radar meteorológico</string>
-    <string name="donation_mission_title">¿Por qué apoyar a GeoWeather?</string>
-    <string
-        name="donation_mission_text"
-    >GeoWeather es 100% gratuito, de código abierto y libre de anuncios o rastreadores. Tus donaciones nos ayudan a cubrir los gastos y a mantener el desarrollo de esta y otras aplicaciones enfocadas en la privacidad. Cada aporte, por pequeño que sea, ayuda a que este proyecto siga adelante. ¡Muchas gracias! ❤️</string>
     <string
         name="main_donation_hint"
     >¿Te gusta GeoWeather? Apoya su desarrollo</string>
-    <string name="about_developer_title">Acerca del desarrollador</string>
-    <string
-        name="about_developer_text"
-    >¡Buenas! Soy Freetime Maker, creador de GeoWeather. Diseñé esta aplicación porque buscaba una herramienta del clima que fuese ágil, limpia y, sobre todo, respetuosa con la privacidad. Desarrollo este proyecto en mis ratos libres, impulsado por mi pasión hacia el software libre. ¡Gracias a tu apoyo puedo seguir optimizándola y creando nuevas opciones para toda la comunidad!</string>
     <string
         name="feedback_btn"
     >Envíe sus comentarios y sugerencias por correo electrónico</string>
@@ -274,12 +244,10 @@
     <string name="dir_w">O</string>
     <string name="dir_nw">NO</string>
     <string name="search_title">Buscar ciudad</string>
-    <string name="search_hint">Nombre de la ciudad o coordenadas</string>
     <string
         name="search_no_results"
     >No se encontraron resultados. Compruebe su conexión e intente con otro nombre o coordenadas.</string>
     <string name="settings_title">Ajustes</string>
-    <string name="about_title">Acerca de</string>
     <string name="precipitation_label">Precipitación</string>
     <string
         name="precipitation_probability_label"

@@ -95,7 +95,6 @@
     <string name="sunset_label">Закат</string>
     <string name="hourly_label">Почасовой</string>
     <string name="forecast_3day_label">Прогноз на 16 дней</string>
-    <string name="back_nav_desc">Назад</string>
     <string name="refresh_nav_desc">Обновить</string>
     <string name="donate_nav_desc">Пожертвовать</string>
     <string name="settings_nav_desc">Настройки</string>
@@ -126,7 +125,6 @@
     <string
         name="feedback_btn"
     >Отправить отзыв и предложения по электронной почте</string>
-    <string name="theme_settings_title">Настройки темы</string>
     <string
         name="persistent_notif_title"
     >Постоянное уведомление о погоде</string>
@@ -170,7 +168,6 @@
         name="main_donation_hint"
     >Нравится GeoWeather? Поддержите разработку</string>
     <string name="search_title">Поиск города</string>
-    <string name="search_hint">Название города или координаты</string>
     <string
         name="search_placeholder"
     >например, Нью-Йорк или 40.71, -74.00</string>
@@ -179,21 +176,7 @@
     >Результаты не найдены. Проверьте подключение и попробуйте другое название или координаты.</string>
     <string name="settings_title">Настройки</string>
     <string name="donate_title">Пожертвовать и поддержать</string>
-    <string name="about_title">О приложении</string>
     <string name="support_development">Поддержать разработку</string>
-    <string
-        name="select_option_msg"
-    >Выберите один из следующих вариантов поддержки проекта.</string>
-    <string name="about_developer_title">О разработчике</string>
-    <string
-        name="about_developer_text"
-    >Привет! Я Freetime Maker, создатель GeoWeather. Я начал этот проект, потому что хотел приложение погоды, которое было бы чистым, быстрым и прежде всего уважало конфиденциальность пользователя.</string>
-    <string
-        name="donation_mission_title"
-    >Почему стоит поддержать GeoWeather?</string>
-    <string
-        name="donation_mission_text"
-    >GeoWeather на 100% бесплатен, имеет открытый исходный код и не содержит рекламы или трекеров. Ваши пожертвования помогают покрывать расходы на API и поддерживают дальнейшую разработку этого и других приложений, ориентированных на конфиденциальность.</string>
     <string name="precipitation_label">Осадки</string>
     <string name="precipitation_probability_label">Вероятность осадков</string>
     <string name="wind_max_label">Макс. ветер</string>
@@ -211,20 +194,6 @@
     <string name="DonViaOptimism">Пожертвовать через Optimism</string>
     <string name="DonViaARB">Пожертвовать через ARB</string>
     <string name="don_nowpayments_via">Пожертвовать через NOWPayments</string>
-    <string name="crypto_label">Криптовалюты</string>
-    <string name="cash_label">Наличные</string>
-    <string name="follow_system_theme">Следовать системной теме</string>
-    <string name="force_dark_mode">Принудительный темный режим</string>
-    <string
-        name="dynamic_color_title"
-    >Динамические цвета (Material You)</string>
-    <string
-        name="dynamic_color_subtitle"
-    >Цвета на основе ваших обоев (Android 12+)</string>
-    <string name="oled_black_title">Режим OLED Black</string>
-    <string
-        name="oled_black_subtitle"
-    >Чистый черный фон для AMOLED-экранов</string>
     <string name="notification_settings_title">Настройки уведомлений</string>
     <string
         name="temp_threshold_label"
@@ -316,11 +285,8 @@
     <string
         name="alert_snow_showers"
     >Предупреждение о сильном снегопаде</string>
-    <string name="set_as_default">Установить по умолчанию</string>
-    <string name="remove_default">Удалить по умолчанию</string>
     <string name="widget_loading">Загрузка...</string>
     <string name="no_location_selected">Нет локации</string>
-    <string name="error_connection">Ошибка: Проверьте подключение</string>
     <string
         name="temperature_change_msg"
     >Температура изменилась с %1$s на %2$s</string>
@@ -892,11 +858,6 @@
         name="cl_400_stability"
     >Исправлены manifest, форматирование исходного кода Kotlin, уведомления, виджет и проблемы release-сборки.</string>
     <string name="share_weather">Поделиться погодой</string>
-    <string name="sun_moon_title">Солнце и Луна</string>
-    <string name="moon_label">Луна</string>
-    <string name="trip_forecast_title">Прогноз поездки</string>
-    <string name="next_days_at">Следующие дни в %1$s</string>
-    <string name="rain_probability_short">%1$d%% дождь</string>
     <string name="air_quality_pollen_title">Качество воздуха и пыльца</string>
     <string name="aqi_label">AQI</string>
     <string name="pm25_label">PM2.5</string>
@@ -905,7 +866,6 @@
     <string name="birch_pollen_label">Береза</string>
     <string name="grass_pollen_label">Трава</string>
     <string name="next_rain_title">Следующий дождь</string>
-    <string name="rain_possible_now">Дождь возможен сейчас · %1$d%%</string>
     <string name="next_rain_around">Следующий дождь около %1$s · %2$d%%</string>
     <string name="no_rain_24h">Дождь не ожидается в следующие 24 часа</string>
     <string name="timeline_24h">24-часовая временная шкала</string>
@@ -913,11 +873,6 @@
     <string name="wind_value">%1$d км/ч ветер</string>
     <string name="humidity_value">%1$d%% влажность</string>
     <string name="uv_label">УФ</string>
-    <string name="uv_low">Низкий</string>
-    <string name="uv_moderate">Умеренный</string>
-    <string name="uv_high">Высокий</string>
-    <string name="uv_very_high">Очень высокий</string>
-    <string name="uv_extreme">Экстремальный</string>
     <string name="moon_new">Новолуние</string>
     <string name="moon_waxing_crescent">Растущий серп</string>
     <string name="moon_first_quarter">Первая четверть</string>
@@ -929,9 +884,6 @@
     <string name="cl_401_fix_error">Исправлена ошибка запуска</string>
     <string name="cl_403_new_liquid">Добавлен новый Liquid Glass</string>
     <string
-        name="rain_alert_notification"
-    >Дождь ожидается около %1$s в %2$s (%3$d%%)</string>
-    <string
         name="extreme_weather_notification"
     >Ожидается суровая погода в %1$s: %2$s</string>
     <string
@@ -941,19 +893,10 @@
     <string
         name="location_alert_thresholds"
     >Пороги оповещений для этой локации</string>
-    <string
-        name="location_temp_threshold"
-    >Изменение температуры: %1$d°C</string>
     <string name="location_wind_threshold">Изменение ветра: %1$d км/ч</string>
     <string name="location_rain_threshold">Вероятность дождя: %1$d%%</string>
     <string name="location_gust_threshold">Порывы ветра: %1$d км/ч</string>
     <string name="location_uv_threshold">УФ-индекс: %1$d</string>
-    <string name="location_frost_threshold">Температура мороза: %1$d°C</string>
-    <string name="favorite_location">Избранная локация</string>
-    <string
-        name="offline_cached_weather"
-    >Оффлайн · показана последняя сохраненная погода</string>
-    <string name="last_updated_minutes">Обновлено %1$d мин назад</string>
     <string name="confirm">ОК</string>
     <string name="time_label">Время</string>
     <string name="temperature_label">Температура</string>
@@ -968,75 +911,6 @@
     <string name="max_gusts_label">Макс. порывы</string>
     <string name="strong_wind_gusts">Сильные порывы ветра</string>
     <string name="heavy_precipitation">Сильные осадки</string>
-    <string name="login_title">Войти в GeoWeather</string>
-    <string
-        name="login_subtitle"
-    >Для использования GeoWeather требуется аккаунт Appwrite.</string>
-    <string name="email_label">Электронная почта</string>
-    <string name="password_label">Пароль</string>
-    <string name="name_label">Имя</string>
-    <string name="sign_in">Войти</string>
-    <string name="create_account">Создать аккаунт</string>
-    <string name="have_account">Уже есть аккаунт? Войти</string>
-    <string name="need_account">Еще нет аккаунта? Создать</string>
-    <string
-        name="auth_failed"
-    >Ошибка аутентификации. Проверьте свои данные.</string>
-    <string name="logout">Выйти</string>
-    <string name="sign_in_github">GitHub</string>
-    <string name="sign_in_gitlab">GitLab</string>
-    <string name="account_title">Аккаунт</string>
-    <string name="subscription_title">Подписка</string>
-    <string name="subscription_current">Текущая подписка: %1$s</string>
-    <string name="subscription_none">Нет активной подписки</string>
-    <string name="redeem_code_title">Погасить код</string>
-    <string name="redeem_code_hint">Код подписки</string>
-    <string name="redeem_code">Погасить</string>
-    <string
-        name="redeem_code_invalid"
-    >Этот код недействителен или уже использован.</string>
-    <string name="redeem_code_success">Подписка активирована: %1$s</string>
-    <string name="sync_title">Синхронизация</string>
-    <string
-        name="sync_description"
-    >Синхронизируйте настройки и сохраненные локации с вашим аккаунтом Appwrite.</string>
-    <string name="sync_now">Синхронизировать сейчас</string>
-    <string name="sync_restore">Восстановить из облака</string>
-    <string name="sync_success">Синхронизация завершена.</string>
-    <string name="sync_failed">Синхронизация не удалась.</string>
-    <string name="plan_features">Функции плана</string>
-    <string name="plan_locations">До %1$d сохраненных локаций</string>
-    <string name="plan_forecast_days">Прогноз на %1$d дней</string>
-    <string name="plan_notifications_on">Уведомления о погоде включены</string>
-    <string
-        name="plan_notifications_off"
-    >Уведомления о погоде не включены</string>
-    <string
-        name="sync_automatic"
-    >Изменения синхронизируются автоматически.</string>
-    <string name="plan_badge">План %1$s</string>
-    <string
-        name="location_limit_reached"
-    >Ваш план %1$s позволяет до %2$d сохраненных локаций.</string>
-    <string
-        name="notifications_plan_required"
-    >Уведомления о погоде не включены в ваш текущий план.</string>
-    <string name="upgrade_subscription">Обновить подписку</string>
-    <string
-        name="account_optional_description"
-    >Аккаунт необязателен. Войдите, чтобы использовать облачную синхронизацию, подписки и погашение кодов.</string>
-    <string name="sign_in_or_create_account">Войти или создать аккаунт</string>
-    <string
-        name="sync_requires_account"
-    >Войдите, чтобы синхронизировать настройки и сохраненные локации.</string>
-    <string name="sign_in_social">Войти через GitHub или GitLab</string>
-    <string name="last_synced">Последняя синхронизация: %1$s</string>
-    <string name="compare_plans">Сравнить планы</string>
-    <string name="current_plan">Текущий план</string>
-    <string name="sign_out">Выйти</string>
-    <string
-        name="signed_out"
-    >Вы вышли. GeoWeather использует бесплатный план.</string>
     <string name="recent_searches">Недавние поиски</string>
     <string name="weather_animations_title">Анимации погоды</string>
     <string name="animation_intensity">Интенсивность анимации</string>
@@ -1211,14 +1085,6 @@
     <string
         name="cl_450_fixes"
     >Исправлены проблемы UI и сборки, возникшие во время миграции дизайна.</string>
-    <string name="smart_weather_title">Умная погода</string>
-    <string name="nowcast_title">Следующие 2 часа</string>
-    <string
-        name="nowcast_dry"
-    >Значительные осадки не ожидаются в следующие 2 часа.</string>
-    <string
-        name="nowcast_wet"
-    >Осадки с %1$s до %2$s · пик %3$d%% · %4$s мм</string>
     <string name="weather_timeline_title">Временная шкала погоды</string>
     <string name="sun_path_title">Солнечный путь</string>
     <string name="golden_hour_morning">Утренний золотой час</string>
@@ -1244,7 +1110,6 @@
     <string
         name="feels_like_difference_cooler"
     >Ощущается на %1$s холоднее измеренной температуры воздуха.</string>
-    <string name="share_humidity">Влажность %1$d%%</string>
     <string
         name="share_today_forecast"
     >Сегодня %1$s / %2$s · %3$d%% дождь</string>
@@ -1252,9 +1117,6 @@
         name="share_tomorrow_forecast"
     >Завтра %1$s / %2$s · %3$d%% дождь</string>
     <string name="pressure_steady">Стабильно</string>
-    <string
-        name="offline_cached_summary"
-    >Кэшированная погода · %1$d мин назад · %2$d дней прогноза в кэше</string>
     <string
         name="distribution_notice_show"
     >Показать уведомление о распространении</string>
@@ -1278,26 +1140,17 @@
     >История появится после записи обновлений погоды.</string>
     <string name="history_samples">%1$d записанных образцов</string>
     <string name="history_range">Диапазон %1$s – %2$s</string>
-    <string name="freshness_live">Свежая</string>
-    <string name="freshness_recent">Недавняя</string>
-    <string name="freshness_stale">Устаревшая</string>
-    <string name="freshness_cached">Кэшированная</string>
     <string name="location_overview_title">Обзор локаций</string>
     <string name="updated_age_short">%1$d мин назад</string>
     <string name="quick_actions_title">Быстрые действия</string>
-    <string name="command_current_location">Текущее местоположени</string>
     <string name="command_refresh_weather">Обновить сохраненную погоду</string>
     <string name="command_saved_locations">Сохраненные локации</string>
-    <string name="share_card_title">Снимок GeoWeather</string>
     <string name="compare_summary_title">Сравнение локаций</string>
     <string name="compare_temperature_spread">Разброс температур</string>
     <string name="compare_windiest">Самый ветреный</string>
     <string name="compare_most_humid">Самый влажный</string>
     <string name="details_sheet_title">Детали погоды</string>
     <string name="alert_history_title">Недавние индикаторы погоды</string>
-    <string
-        name="alert_history_empty"
-    >Недавние индикаторы погоды не записаны.</string>
     <string name="alert_active">Активный</string>
     <string name="alert_ended">Завершен</string>
     <string
@@ -1446,21 +1299,15 @@
         name="forecast_accuracy_note"
     >Локальная оценка на основе разницы между недавней прогнозируемой температурой и сохраненными наблюдениями.</string>
     <string name="weather_calendar_title">Погодный календарь</string>
-    <string name="outdoor_photography_title">На улице и фотография</string>
     <string name="activity_walking">Ходьба</string>
     <string name="activity_running">Бег</string>
     <string name="activity_cycling">Езда на велосипеде</string>
     <string name="activity_photography">Фотография</string>
-    <string name="activity_score">%1$s · %2$d/100</string>
     <string name="activity_rain_reason">Дождь %1$d%%</string>
-    <string name="activity_wind_reason">Ветер %1$d км/ч</string>
     <string name="activity_uv_reason">УФ %1$s</string>
     <string name="activity_feels_like_reason">Ощущается как %1$s°</string>
     <string name="activity_sunrise_reason">Восход %1$s</string>
     <string name="activity_sunset_reason">Закат %1$s</string>
-    <string name="no_recommended_window">Нет рекомендованного окна</string>
-    <string name="no_good_window">Нет хорошего окна</string>
-    <string name="outdoor_planner_title">Планировщик на улице</string>
     <string name="forecast_confidence_title">Уверенность прогноза</string>
     <string name="forecast_confidence_high">Высокая уверенность</string>
     <string name="forecast_confidence_medium">Средняя уверенность</string>
@@ -1474,32 +1321,16 @@
     >Вероятность дождя: %1$d%% → %2$d%%</string>
     <string name="tomorrow_wind_change">Макс. ветер: %1$s → %2$s</string>
     <string name="daylight_duration">Дневной свет: %1$d ч %2$d мин</string>
-    <string
-        name="forecast_confidence_spread"
-    >Разброс модели · температура %1$s°C · дождь %2$d%% · ветер %3$s км/ч</string>
     <string name="forecast_model_rain">Дождь %1$d%%</string>
-    <string name="forecast_model_wind">Ветер %1$s км/ч</string>
     <string name="forecast_model_wind_value">Ветер %1$s</string>
-    <string
-        name="forecast_confidence_spread_units"
-    >Разброс модели · температура %1$s°C · дождь %2$d%% · ветер %3$s</string>
     <string name="activity_wind_reason_value">Ветер %1$s</string>
     <string name="smart_wind_detail_value">%1$s</string>
     <string
         name="alert_next_6h"
     >Следующие 6ч · дождь %1$d%% / %2$s мм · порывы %3$s</string>
-    <string name="intelligence_today">Сегодня</string>
-    <string name="intelligence_tonight">Сегодня вечером</string>
-    <string name="intelligence_briefing">%1$s в %2$s: %3$d–%4$d°</string>
-    <string
-        name="intelligence_rain_possible"
-    >дождь возможен около %1$s (%2$d%%)</string>
-    <string name="intelligence_strong_wind">возможен сильный ветер</string>
-    <string name="intelligence_high_uv">высокий УФ</string>
     <string name="smart_rain_likely">Дождь вероятен около %1$s</string>
     <string name="smart_rain_detail">%1$d%% · %2$s мм</string>
     <string name="smart_strong_gusts">Сильные порывы около %1$s</string>
-    <string name="smart_wind_detail">%1$d км/ч</string>
     <string name="smart_high_uv_today">Высокий УФ сегодня</string>
     <string name="smart_uv_max">Макс. УФ %1$s</string>
     <string name="smart_next_hour">Следующий час %1$d°</string>
@@ -1530,8 +1361,6 @@
     >Экономия данных · нажмите Радар, чтобы загрузить изображения погоды</string>
     <string name="radar_layer_on">Радар ✓</string>
     <string name="radar_layer_off">Радар</string>
-    <string name="map_layer_osm">OpenStreetMap ✓</string>
-    <string name="map_layer_location">Локация ✓</string>
     <string name="pause_radar">Пауза радара</string>
     <string name="play_radar">Воспроизвести радар</string>
     <string name="latest_radar">Последний радар</string>
@@ -1542,7 +1371,6 @@
     <string name="warmest_label">Самый теплый</string>
     <string name="coolest_label">Самый холодный</string>
     <string name="calmest_label">Самый спокойный</string>
-    <string name="next_7_days_range">%1$d–%2$d°C · следующие 7 дней</string>
     <string name="forecast_unavailable">Прогноз недоступен</string>
     <string name="rain_risk_up_to">Риск дождя до %1$d%%</string>
     <string name="trip_compare_row">%1$s · %2$s · дождь %3$d%%</string>
@@ -1553,10 +1381,6 @@
     <string
         name="widget_offline_saved"
     >Оффлайн · последний сохраненный прогноз</string>
-    <string name="widget_rain_gusts">Дождь %1$d%% · Порывы %2$d км/ч</string>
-    <string
-        name="widget_rain_gusts_time"
-    >Дождь %1$d%% · Порывы %2$d км/ч · %3$s</string>
     <string name="offline_refresh_all">Обновить оффлайн-данные</string>
     <string name="offline_refreshing">Обновление оффлайн-прогнозов…</string>
     <string name="offline_refresh_complete">Оффлайн-прогнозы обновлены.</string>
@@ -1566,11 +1390,6 @@
     <string name="offline_updated_minutes">%1$d мин назад</string>
     <string name="offline_updated_hours">%1$d ч назад</string>
     <string name="offline_updated_days">%1$d д назад</string>
-    <string name="offline_cached">Доступно оффлайн</string>
-    <string name="offline_not_cached">Не кэшировано</string>
-    <string
-        name="offline_city_pack"
-    >Сохранить этот город доступным оффлайн</string>
     <string
         name="offline_city_pack_desc"
     >Обновлять этот город в фоне, когда оффлайн-пакеты включены.</string>
@@ -1651,16 +1470,9 @@
     <string name="trip_dates_range">%1$s – %2$s</string>
     <string name="trip_start">Начало</string>
     <string name="trip_end">Конец</string>
-    <string
-        name="trip_temperature_range"
-    >%1$d–%2$d°C · выбранная поездка</string>
     <string name="radar_loading">Загрузка радара…</string>
     <string name="radar_load_failed">Радар недоступен</string>
-    <string
-        name="forecast_change_values"
-    >Высокая %1$s°C · низкая %2$s°C · дождь %3$s%% · ветер %4$s км/ч</string>\n    <string
-        name="offline_status_fresh"
-    >Свежая</string>
+\n    <string name="offline_status_fresh">Свежая</string>
     <string name="offline_status_aging">Стареющая</string>
     <string name="offline_status_stale">Устаревшая</string>
     <string name="offline_status_missing">Не кэширована</string>

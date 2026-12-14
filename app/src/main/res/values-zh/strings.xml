@@ -25,9 +25,6 @@
     <string name="DonViaPOL">通过 POL 捐赠</string>
     <string name="DonViaOptimism">通过 Optimism 捐赠</string>
     <string name="DonViaARB">通过 ARB 捐赠</string>
-    <string name="theme_settings_title">主题设置</string>
-    <string name="follow_system_theme">跟随系统主题</string>
-    <string name="force_dark_mode">强制深色模式</string>
     <string name="open_change_log">打开更新日志</string>
     <string name="whats_new_title">有什么新功能？</string>
     <string name="FixFMSDK">修复了通过 FreetimeSDK 捐赠的问题</string>
@@ -57,7 +54,6 @@
     <string name="sunset_label">日落</string>
     <string name="hourly_label">逐小时</string>
     <string name="forecast_3day_label">16日天气预报</string>
-    <string name="back_nav_desc">返回</string>
     <string name="refresh_nav_desc">刷新</string>
     <string name="donate_nav_desc">捐赠</string>
     <string name="settings_nav_desc">设置</string>
@@ -82,16 +78,11 @@
     <string name="cl_forecast_enhanced">增强的 3 天预报，带有交互式详情</string>
     <string name="cl_widget_refresh">带有刷新按钮的新主屏幕小部件</string>
     <string name="cl_moon_phase">添加了月相数据支持</string>
-    <string name="dynamic_color_title">动态颜色（Material You）</string>
-    <string name="dynamic_color_subtitle">基于壁纸的颜色（Android 12+）</string>
     <string name="notification_settings_title">通知设置</string>
     <string name="temp_threshold_label">温度变化阈值：%1$d°</string>
     <string name="wind_threshold_label">风力增强阈值：%1$d</string>
     <string name="donate_title">捐赠</string>
     <string name="support_development">支持开发</string>
-    <string name="select_option_msg">请选择以下选项之一来支持该项目。</string>
-    <string name="crypto_label">加密货币</string>
-    <string name="cash_label">现金</string>
     <string name="search_placeholder">例如：纽约 或 40.71, -74.00</string>
     <string name="wc_clear">晴空</string>
     <string name="wc_mainly_clear">大部晴朗</string>
@@ -110,9 +101,6 @@
     <string name="wc_unknown">未知</string>
     <string name="widget_loading">加载中...</string>
     <string name="no_location_selected">无位置</string>
-    <string name="error_connection">错误：检查网络连接</string>
-    <string name="set_as_default">设为默认</string>
-    <string name="remove_default">移除默认</string>
     <string name="current_location">当前位置</string>
     <string name="temperature_change_msg">温度从 %1$s 变为 %2$s</string>
     <string name="humidity_suffix">%</string>
@@ -166,8 +154,6 @@
     <string name="alert_snow">大雪警报</string>
     <string name="alert_thunderstorm">雷暴警报</string>
     <string name="open_weather_radar">打开天气雷达</string>
-    <string name="oled_black_title">OLED 黑色模式</string>
-    <string name="oled_black_subtitle">在 AMOLED 显示屏上使用纯黑背景</string>
     <string name="visibility_label">能见度</string>
     <string name="cloud_base_label">云底高度</string>
     <string name="pressure_trend_label">气压趋势</string>
@@ -176,16 +162,8 @@
     <string name="pressure_falling">下降</string>
     <string name="altitude_label">海拔</string>
     <string name="timezone_label">时区</string>
-    <string name="donation_mission_title">为什么要资助GeoWeather？</string>
-    <string
-        name="donation_mission_text"
-    >GeoWeather 100%免费开源，无广告，无追踪。您的捐赠将用于支付 API 成本，支持本应用及其他保护隐私的应用持续开发。无论多少，每笔捐助对我们都至关重要。感谢你的支持！❤️</string>
     <string
         name="main_donation_hint"
     >喜欢 GeoWeather 吗？支持一下我们的开发吧</string>
-    <string name="about_developer_title">关于开发者</string>
-    <string
-        name="about_developer_text"
-    >你好！我是 GeoWeather 的开发者 Freetime Maker。我之所以启动这个项目，是因为我想要一款界面纯净、运行流畅，且将用户隐私放在首位的天气应用。这款 App 是我在业余时间凭借对开源软件的热爱独立开发的。您的支持能让我持续改进它，并为社区探索更多新功能！</string>
     <string name="don_nowpayments_via">通过 NOWPayments 捐赠</string>
 </resources>

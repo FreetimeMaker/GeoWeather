@@ -25,9 +25,6 @@
     <string name="DonViaPOL">Darujte skrze POL</string>
     <string name="DonViaOptimism">Darujte skrze Optimism</string>
     <string name="DonViaARB">Darujte skrze ARB</string>
-    <string name="theme_settings_title">Nastavení Vzhledu</string>
-    <string name="follow_system_theme">Vzhled podle systému</string>
-    <string name="force_dark_mode">Použít Tmavý režim</string>
     <string name="open_change_log">Otevřít panel změn</string>
     <string name="whats_new_title">Co je nového?</string>
     <string name="FixFMSDK">Opraveno darování skrze FreetimeSDK</string>
@@ -59,7 +56,6 @@
     <string name="sunset_label">Západ slunce</string>
     <string name="hourly_label">hodinově</string>
     <string name="forecast_3day_label">3-Denní předpověď</string>
-    <string name="back_nav_desc">Zpět</string>
     <string name="refresh_nav_desc">Obnovit</string>
     <string name="donate_nav_desc">Darovat</string>
     <string name="settings_nav_desc">Nastavení</string>
@@ -92,20 +88,11 @@
         name="cl_widget_refresh"
     >Nový Widget na plochu s tlačítkem Obnovit</string>
     <string name="cl_moon_phase">Přidání podpory dat měsíčních fází</string>
-    <string name="dynamic_color_title">Dynamické barvy (Material You)</string>
-    <string
-        name="dynamic_color_subtitle"
-    >Barva založena na tvé ploše (Android 12+)</string>
     <string name="notification_settings_title">Nastavení Notifikací</string>
     <string name="temp_threshold_label">Limit teplotního rozdílu: %1$d°</string>
     <string name="wind_threshold_label">Limit rychlosti Větru: %1$d</string>
     <string name="donate_title">Darovat</string>
     <string name="support_development">Podpoř vývoj</string>
-    <string
-        name="select_option_msg"
-    >Zvol si jednu z následujících možností jak podpořit tento projekt.</string>
-    <string name="crypto_label">Kryptoměny</string>
-    <string name="cash_label">Hotovost</string>
     <string
         name="search_placeholder"
     >Například: New York nebo 40.71, -74.00</string>
@@ -126,11 +113,6 @@
     <string name="wc_unknown">Neznámé</string>
     <string name="widget_loading">Načítání...</string>
     <string name="no_location_selected">Nezadaná poloha</string>
-    <string
-        name="error_connection"
-    >Chyba: zkontrolujte připojení k internetu</string>
-    <string name="set_as_default">Nastavit jako výchozí</string>
-    <string name="remove_default">Odebrat výchozí nastavení</string>
     <string name="current_location">Aktuální lokace</string>
     <string name="temperature_change_msg">Změna teploty z %1$s na %2$s</string>
     <string name="humidity_suffix">%</string>

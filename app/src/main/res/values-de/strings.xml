@@ -101,9 +101,6 @@
     <string name="DelTXT">Delete</string>
     <string name="CancelTXT">Abbrechen</string>
     <string name="SearchBTNTXT">Suchen</string>
-    <string name="theme_settings_title">Thema-Einstellungen</string>
-    <string name="follow_system_theme">Systemthema verwenden</string>
-    <string name="force_dark_mode">Dunkelmodus erzwingen</string>
     <string name="open_change_log">Änderungsprotokoll öffnen</string>
     <string name="WeatherNotificationTXT">Wetter in %1$s: %2$s°C, %3$s</string>
     <string name="whats_new_title">Was ist neu?</string>
@@ -150,10 +147,6 @@
     <string name="alert_snow">Starke Schneefallwarnung</string>
     <string name="alert_thunderstorm">Gewitterwarnung</string>
     <string name="open_weather_radar">Wetter-Radar öffnen</string>
-    <string name="oled_black_title">OLED-Schwarz Modus</string>
-    <string
-        name="oled_black_subtitle"
-    >Tiefschwarzer Hintergrund für AMOLED-Displays</string>
     <string name="visibility_label">Sichtweite</string>
     <string name="cloud_base_label">Wolkenuntergrenze</string>
     <string name="pressure_trend_label">Luftdruck-Trend</string>
@@ -163,18 +156,8 @@
     <string name="altitude_label">Höhe</string>
     <string name="timezone_label">Zeitzone</string>
     <string
-        name="donation_mission_title"
-    >Warum GeoWeather unterstützen?</string>
-    <string
-        name="donation_mission_text"
-    >GeoWeather ist 100 % kostenlos, quelloffen und enthält keine Werbung oder Tracker. Deine Spenden helfen dabei, die API-Kosten zu decken und die kontinuierliche Entwicklung dieser und anderer datenschutzorientierter Apps zu unterstützen. Jeder Beitrag, egal wie klein, hält dieses Projekt am Leben. Vielen Dank! ❤️</string>
-    <string
         name="main_donation_hint"
     >Gefällt dir GeoWeather? Unterstütze die Entwicklung</string>
-    <string name="about_developer_title">Über den Entwickler</string>
-    <string
-        name="about_developer_text"
-    >Hallo! Ich bin Freetime Maker, der Schöpfer von GeoWeather. Ich habe dieses Projekt gestartet, weil ich eine Wetter-App wollte, die schlank und schnell ist und die Privatsphäre der Nutzer über alles andere stellt. Diese App wird in meiner Freizeit mit Leidenschaft für Open-Source-Software entwickelt. Deine Unterstützung ermöglicht es mir, sie weiter zu verbessern und neue Funktionen für die Community zu erforschen!</string>
     <string name="don_nowpayments_via">Spenden über NOWPayments</string>
     <!-- Changelog v2.1.2 -->
     <string
@@ -427,12 +410,9 @@
     <string name="sunset_label">Sonnenuntergang</string>
     <string name="sunrise_label">Sonnenaufgang</string>
     <string name="search_title">Stadt suchen</string>
-    <string name="search_hint">Stadtname oder Koordinaten</string>
     <string name="search_placeholder">z. B. New York oder 40.71, -74.00</string>
-    <string name="back_nav_desc">Zurück</string>
     <string name="settings_title">Einstellungen</string>
     <string name="donate_title">Spenden &amp; Unterstützung</string>
-    <string name="about_title">Über</string>
     <string name="support_development">Entwicklung unterstützen</string>
     <string name="wind_label">Wind</string>
     <string name="humidity_label">Luftfeuchtigkeit</string>
@@ -484,10 +464,8 @@
         name="no_locations_msg"
     >Noch keine Standorte hinzugefügt.\nAuf das Plus-Symbol unten klicken.</string>
     <string name="humidity_suffix">%</string>
-    <string name="set_as_default">Als Standard festlegen</string>
     <string name="widget_loading">Wird geladen ...</string>
     <string name="no_location_selected">Kein Standort</string>
-    <string name="error_connection">Fehler: Verbindung prüfen</string>
     <string
         name="temperature_change_msg"
     >Temperatur hat sich von %1$s auf %2$s geändert</string>
@@ -589,7 +567,6 @@
 
     <string name="start_preferences_title">Start und Darstellung</string>
     <string name="start_screen_title">Startbildschirm</string>
-    <string name="start_screen_favorite">Favorisierter Ort</string>
     <string name="start_screen_last">Zuletzt angesehener Ort</string>
     <string name="start_screen_overview">Übersicht</string>
     <string name="start_screen_current">Aktueller Standort</string>

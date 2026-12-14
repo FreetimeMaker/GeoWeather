@@ -95,7 +95,6 @@
     >Enjoying GeoWeather? Support the development</string>
 
     <string name="search_title">Search City</string>
-    <string name="search_hint">City name or Coordinates</string>
     <string name="search_placeholder">e.g. New York or 40.71, -74.00</string>
     <string name="SearchBTNTXT">Search</string>
     <string name="add_location_action">Add location</string>
@@ -103,23 +102,10 @@
         name="search_no_results"
     >No results found. Check your connection and try another name or coordinates.</string>
 
-    <string name="back_nav_desc">Back</string>
     <string name="settings_title">Settings</string>
     <string name="donate_title">Donate &amp; Support</string>
-    <string name="about_title">About</string>
 
     <string name="support_development">Support development</string>
-    <string
-        name="select_option_msg"
-    >Choose one of the following options to support the project.</string>
-    <string name="about_developer_title">About the Developer</string>
-    <string
-        name="about_developer_text"
-    >Hi! I\'m Freetime Maker, the creator of GeoWeather. I started this project because I wanted a weather app that is clean, fast, and respects user privacy above all else.</string>
-    <string name="donation_mission_title">Why support GeoWeather?</string>
-    <string
-        name="donation_mission_text"
-    >GeoWeather is 100% free, open-source, and has no ads or trackers. Your donations help cover API costs and support the ongoing development of this and other privacy-focused apps.</string>
 
     <string name="wind_label">Wind</string>
     <string name="humidity_label">Humidity</string>
@@ -181,22 +167,9 @@
     <string name="DonViaOptimism">Donate via Optimism</string>
     <string name="DonViaARB">Donate via ARB</string>
     <string name="don_nowpayments_via">Donate via NOWPayments</string>
-    <string name="crypto_label">Cryptocurrencies</string>
-    <string name="cash_label">Cash</string>
 
     <!-- Settings -->
-    <string name="theme_settings_title">Theme Settings</string>
-    <string name="follow_system_theme">Follow System Theme</string>
-    <string name="force_dark_mode">Force Dark Mode</string>
     <string name="open_change_log">Open Change Log</string>
-    <string name="dynamic_color_title">Dynamic Colors (Material You)</string>
-    <string
-        name="dynamic_color_subtitle"
-    >Colors based on your wallpaper (Android 12+)</string>
-    <string name="oled_black_title">OLED Black Mode</string>
-    <string
-        name="oled_black_subtitle"
-    >Pure black background for AMOLED screens</string>
 
     <string name="unit_settings_title">Unit Settings</string>
     <string name="temperature_unit">Temperature Unit</string>
@@ -345,11 +318,8 @@
     <string name="timezone_label">Timezone</string>
 
     <!-- Location and notification state -->
-    <string name="set_as_default">Set as default</string>
-    <string name="remove_default">Remove default</string>
     <string name="widget_loading">Loading...</string>
     <string name="no_location_selected">No Location</string>
-    <string name="error_connection">Error: Check Connection</string>
     <string
         name="temperature_change_msg"
     >Temperature changed from %1$s to %2$s</string>
@@ -924,11 +894,6 @@
 
     <!-- New weather features -->
     <string name="share_weather">Share weather</string>
-    <string name="sun_moon_title">Sun &amp; Moon</string>
-    <string name="moon_label">Moon</string>
-    <string name="trip_forecast_title">Trip forecast</string>
-    <string name="next_days_at">Next days at %1$s</string>
-    <string name="rain_probability_short">%1$d%% rain</string>
     <string name="air_quality_pollen_title">Air quality &amp; pollen</string>
     <string name="aqi_label">AQI</string>
     <string name="pm25_label">PM2.5</string>
@@ -937,7 +902,6 @@
     <string name="birch_pollen_label">Birch</string>
     <string name="grass_pollen_label">Grass</string>
     <string name="next_rain_title">Next rain</string>
-    <string name="rain_possible_now">Rain possible now · %1$d%%</string>
     <string name="next_rain_around">Next rain around %1$s · %2$d%%</string>
     <string name="no_rain_24h">No rain expected in the next 24 hours</string>
     <string name="timeline_24h">24-hour timeline</string>
@@ -945,11 +909,6 @@
     <string name="wind_value">%1$d km/h wind</string>
     <string name="humidity_value">%1$d%% humidity</string>
     <string name="uv_label">UV</string>
-    <string name="uv_low">Low</string>
-    <string name="uv_moderate">Moderate</string>
-    <string name="uv_high">High</string>
-    <string name="uv_very_high">Very high</string>
-    <string name="uv_extreme">Extreme</string>
     <string name="moon_new">New Moon</string>
     <string name="moon_waxing_crescent">Waxing Crescent</string>
     <string name="moon_first_quarter">First Quarter</string>
@@ -961,9 +920,6 @@
     <string name="cl_401_fix_error">Fixed a Startup Error</string>
     <string name="cl_403_new_liquid">Added new Liquid Glass</string>
     <string
-        name="rain_alert_notification"
-    >Rain expected around %1$s in %2$s (%3$d%%)</string>
-    <string
         name="extreme_weather_notification"
     >Severe weather expected in %1$s: %2$s</string>
     <string name="notification_time_title">Daily notification time</string>
@@ -971,17 +927,10 @@
     <string
         name="location_alert_thresholds"
     >Alert thresholds for this location</string>
-    <string name="location_temp_threshold">Temperature change: %1$d°C</string>
     <string name="location_wind_threshold">Wind change: %1$d km/h</string>
     <string name="location_rain_threshold">Rain probability: %1$d%%</string>
     <string name="location_gust_threshold">Wind gusts: %1$d km/h</string>
     <string name="location_uv_threshold">UV index: %1$d</string>
-    <string name="location_frost_threshold">Frost temperature: %1$d°C</string>
-    <string name="favorite_location">Favorite location</string>
-    <string
-        name="offline_cached_weather"
-    >Offline · showing last saved weather</string>
-    <string name="last_updated_minutes">Updated %1$d min ago</string>
     <string name="confirm">OK</string>
     <string name="time_label">Time</string>
     <string name="temperature_label">Temperature</string>
@@ -996,75 +945,6 @@
     <string name="max_gusts_label">Max gusts</string>
     <string name="strong_wind_gusts">Strong wind gusts</string>
     <string name="heavy_precipitation">Heavy precipitation</string>
-    <string name="login_title">Sign in to GeoWeather</string>
-    <string
-        name="login_subtitle"
-    >An Appwrite account is required to use GeoWeather.</string>
-    <string name="email_label">Email</string>
-    <string name="password_label">Password</string>
-    <string name="name_label">Name</string>
-    <string name="sign_in">Sign in</string>
-    <string name="create_account">Create account</string>
-    <string name="have_account">Already have an account? Sign in</string>
-    <string name="need_account">No account yet? Create one</string>
-    <string
-        name="auth_failed"
-    >Authentication failed. Please check your details.</string>
-    <string name="logout">Sign out</string>
-    <string name="sign_in_github">GitHub</string>
-    <string name="sign_in_gitlab">GitLab</string>
-    <string name="account_title">Account</string>
-    <string name="subscription_title">Subscription</string>
-    <string name="subscription_current">Current subscription: %1$s</string>
-    <string name="subscription_none">No active subscription</string>
-    <string name="redeem_code_title">Redeem code</string>
-    <string name="redeem_code_hint">Subscription code</string>
-    <string name="redeem_code">Redeem</string>
-    <string
-        name="redeem_code_invalid"
-    >This code is invalid or has already been used.</string>
-    <string name="redeem_code_success">Subscription activated: %1$s</string>
-    <string name="sync_title">Sync</string>
-    <string
-        name="sync_description"
-    >Sync settings and saved locations with your Appwrite account.</string>
-    <string name="sync_now">Sync now</string>
-    <string name="sync_restore">Restore from cloud</string>
-    <string name="sync_success">Synchronization completed.</string>
-    <string name="sync_failed">Synchronization failed.</string>
-    <string name="plan_features">Plan features</string>
-    <string name="plan_locations">Up to %1$d saved locations</string>
-    <string name="plan_forecast_days">%1$d-day forecast</string>
-    <string name="plan_notifications_on">Weather notifications included</string>
-    <string
-        name="plan_notifications_off"
-    >Weather notifications not included</string>
-    <string
-        name="sync_automatic"
-    >Changes are synchronized automatically.</string>
-    <string name="plan_badge">%1$s plan</string>
-    <string
-        name="location_limit_reached"
-    >Your %1$s plan allows up to %2$d saved locations.</string>
-    <string
-        name="notifications_plan_required"
-    >Weather notifications are not included in your current plan.</string>
-    <string name="upgrade_subscription">Upgrade subscription</string>
-    <string
-        name="account_optional_description"
-    >An account is optional. Sign in to use cloud sync, subscriptions and code redemption.</string>
-    <string name="sign_in_or_create_account">Sign in or create account</string>
-    <string
-        name="sync_requires_account"
-    >Sign in to synchronize settings and saved locations.</string>
-    <string name="sign_in_social">Sign in with GitHub or GitLab</string>
-    <string name="last_synced">Last synced: %1$s</string>
-    <string name="compare_plans">Compare plans</string>
-    <string name="current_plan">Current plan</string>
-    <string name="sign_out">Sign out</string>
-    <string
-        name="signed_out"
-    >Signed out. GeoWeather is using the Free plan.</string>
     <string name="recent_searches">Recent searches</string>
     <string name="weather_animations_title">Weather animations</string>
     <string name="animation_intensity">Animation intensity</string>
@@ -1245,14 +1125,6 @@
     >Fixed UI and build issues introduced during the design migration.</string>
 
     <!-- WeatherDetail 2.0 -->
-    <string name="smart_weather_title">Smart weather</string>
-    <string name="nowcast_title">Next 2 hours</string>
-    <string
-        name="nowcast_dry"
-    >No significant precipitation expected in the next 2 hours.</string>
-    <string
-        name="nowcast_wet"
-    >Precipitation from %1$s to %2$s · peak %3$d%% · %4$s mm</string>
     <string name="weather_timeline_title">Weather timeline</string>
     <string name="sun_path_title">Sun path</string>
 
@@ -1281,16 +1153,12 @@
     <string
         name="feels_like_difference_cooler"
     >It feels %1$s cooler than the measured air temperature.</string>
-    <string name="share_humidity">Humidity %1$d%%</string>
     <string name="share_today_forecast">Today %1$s / %2$s · %3$d%% rain</string>
     <string
         name="share_tomorrow_forecast"
     >Tomorrow %1$s / %2$s · %3$d%% rain</string>
 
     <string name="pressure_steady">Steady</string>
-    <string
-        name="offline_cached_summary"
-    >Cached weather · %1$d min old · %2$d forecast days cached</string>
     <string name="distribution_notice_show">Show distribution notice</string>
     <string name="temperature_delta">Δ temp</string>
     <string name="high_label">High</string>
@@ -1313,18 +1181,12 @@
     >History will appear after weather updates have been recorded.</string>
     <string name="history_samples">%1$d recorded samples</string>
     <string name="history_range">Range %1$s – %2$s</string>
-    <string name="freshness_live">Fresh</string>
-    <string name="freshness_recent">Recent</string>
-    <string name="freshness_stale">Stale</string>
-    <string name="freshness_cached">Cached</string>
     <string name="location_overview_title">Location overview</string>
     <string name="updated_age_short">%1$d min ago</string>
     <!-- Search commands and sharing -->
     <string name="quick_actions_title">Quick actions</string>
-    <string name="command_current_location">Current location</string>
     <string name="command_refresh_weather">Refresh saved weather</string>
     <string name="command_saved_locations">Saved locations</string>
-    <string name="share_card_title">GeoWeather snapshot</string>
     <!-- Compare, detail sheets and alert history -->
     <string name="compare_summary_title">Location comparison</string>
     <string name="compare_temperature_spread">Temperature spread</string>
@@ -1332,9 +1194,6 @@
     <string name="compare_most_humid">Most humid</string>
     <string name="details_sheet_title">Weather details</string>
     <string name="alert_history_title">Recent weather indicators</string>
-    <string
-        name="alert_history_empty"
-    >No recent weather indicators recorded.</string>
     <string name="alert_active">Active</string>
     <string name="alert_ended">Ended</string>
     <!-- v4.6.1 -->
@@ -1491,21 +1350,15 @@
         name="forecast_accuracy_note"
     >Local estimate based on the difference between a recent forecast temperature and stored observations.</string>
     <string name="weather_calendar_title">Weather calendar</string>
-    <string name="outdoor_photography_title">Outdoor &amp; photography</string>
     <string name="activity_walking">Walking</string>
     <string name="activity_running">Running</string>
     <string name="activity_cycling">Cycling</string>
     <string name="activity_photography">Photography</string>
-    <string name="activity_score">%1$s · %2$d/100</string>
     <string name="activity_rain_reason">Rain %1$d%%</string>
-    <string name="activity_wind_reason">Wind %1$d km/h</string>
     <string name="activity_uv_reason">UV %1$s</string>
     <string name="activity_feels_like_reason">Feels like %1$s°</string>
     <string name="activity_sunrise_reason">Sunrise %1$s</string>
     <string name="activity_sunset_reason">Sunset %1$s</string>
-    <string name="no_recommended_window">No recommended window</string>
-    <string name="no_good_window">No good window</string>
-    <string name="outdoor_planner_title">Outdoor planner</string>
     <string name="forecast_confidence_title">Forecast confidence</string>
     <string name="forecast_confidence_high">High confidence</string>
     <string name="forecast_confidence_medium">Medium confidence</string>
@@ -1519,32 +1372,16 @@
     <string name="tomorrow_rain_change">Rain chance: %1$d%% → %2$d%%</string>
     <string name="tomorrow_wind_change">Max wind: %1$s → %2$s</string>
     <string name="daylight_duration">Daylight: %1$d h %2$d min</string>
-    <string
-        name="forecast_confidence_spread"
-    >Model spread · temperature %1$s°C · rain %2$d%% · wind %3$s km/h</string>
     <string name="forecast_model_rain">Rain %1$d%%</string>
-    <string name="forecast_model_wind">Wind %1$s km/h</string>
     <string name="forecast_model_wind_value">Wind %1$s</string>
-    <string
-        name="forecast_confidence_spread_units"
-    >Model spread · temperature %1$s°C · rain %2$d%% · wind %3$s</string>
     <string name="activity_wind_reason_value">Wind %1$s</string>
     <string name="smart_wind_detail_value">%1$s</string>
     <string
         name="alert_next_6h"
     >Next 6h · rain %1$d%% / %2$s mm · gusts %3$s</string>
-    <string name="intelligence_today">Today</string>
-    <string name="intelligence_tonight">Tonight</string>
-    <string name="intelligence_briefing">%1$s in %2$s: %3$d–%4$d°</string>
-    <string
-        name="intelligence_rain_possible"
-    >rain possible around %1$s (%2$d%%)</string>
-    <string name="intelligence_strong_wind">strong wind possible</string>
-    <string name="intelligence_high_uv">high UV</string>
     <string name="smart_rain_likely">Rain likely around %1$s</string>
     <string name="smart_rain_detail">%1$d%% · %2$s mm</string>
     <string name="smart_strong_gusts">Strong gusts around %1$s</string>
-    <string name="smart_wind_detail">%1$d km/h</string>
     <string name="smart_high_uv_today">High UV today</string>
     <string name="smart_uv_max">UV max %1$s</string>
     <string name="smart_next_hour">Next hour %1$d°</string>
@@ -1575,8 +1412,6 @@
     >Data Saver · tap Radar to load weather imagery</string>
     <string name="radar_layer_on">Radar ✓</string>
     <string name="radar_layer_off">Radar</string>
-    <string name="map_layer_osm">OpenStreetMap ✓</string>
-    <string name="map_layer_location">Location ✓</string>
     <string name="pause_radar">Pause radar</string>
     <string name="play_radar">Play radar</string>
     <string name="latest_radar">Latest radar</string>
@@ -1589,17 +1424,12 @@
     <string name="warmest_label">Warmest</string>
     <string name="coolest_label">Coolest</string>
     <string name="calmest_label">Calmest</string>
-    <string name="next_7_days_range">%1$d–%2$d°C · next 7 days</string>
     <string name="forecast_unavailable">Forecast unavailable</string>
     <string name="rain_risk_up_to">Rain risk up to %1$d%%</string>
     <string name="trip_compare_row">%1$s · %2$s · rain %3$d%%</string>
     <string name="widget_cached">Cached · %1$s</string>
     <string name="widget_data_saver_saved">Data Saver · saved forecast</string>
     <string name="widget_offline_saved">Offline · last saved forecast</string>
-    <string name="widget_rain_gusts">Rain %1$d%% · Gusts %2$d km/h</string>
-    <string
-        name="widget_rain_gusts_time"
-    >Rain %1$d%% · Gusts %2$d km/h · %3$s</string>
 
 
     <string name="offline_refresh_all">Refresh offline data</string>
@@ -1611,10 +1441,7 @@
     <string name="offline_updated_minutes">%1$d min ago</string>
     <string name="offline_updated_hours">%1$d h ago</string>
     <string name="offline_updated_days">%1$d d ago</string>
-    <string name="offline_cached">Available offline</string>
-    <string name="offline_not_cached">Not cached</string>
 
-    <string name="offline_city_pack">Keep this city available offline</string>
     <string
         name="offline_city_pack_desc"
     >Refresh this city in the background when offline packs are enabled.</string>
@@ -1714,7 +1541,6 @@
     <string name="trip_dates_range">%1$s – %2$s</string>
     <string name="trip_start">Start</string>
     <string name="trip_end">End</string>
-    <string name="trip_temperature_range">%1$d–%2$d°C · selected trip</string>
     <string
         name="trip_temperature_range_formatted"
     >%1$s–%2$s · selected trip</string>
@@ -1726,11 +1552,7 @@
     >Frost temperature: %1$s</string>
     <string name="radar_loading">Loading radar…</string>
     <string name="radar_load_failed">Radar unavailable</string>
-    <string
-        name="forecast_change_values"
-    >High %1$s°C · low %2$s°C · rain %3$s%% · wind %4$s km/h</string>\n    <string
-        name="offline_status_fresh"
-    >Fresh</string>
+    <string name="offline_status_fresh">Fresh</string>
     <string name="offline_status_aging">Aging</string>
     <string name="offline_status_stale">Stale</string>
     <string name="offline_status_missing">Not cached</string>
@@ -1818,9 +1640,6 @@
     >Simple comfort heuristic based on temperature, rain and wind, not safety advice. Thunderstorms, snow, freezing precipitation and strong wind are excluded; check local warnings.</string>
 
     <string name="persistent_weather_channel_name">Persistent Weather</string>
-    <string
-        name="opening_default_browser"
-    >Opening in default browser...</string>
 
     <string name="rain_hourly_alert_title">Rain possible</string>
     <string
@@ -1829,7 +1648,6 @@
 
     <string name="start_preferences_title">Startup and display</string>
     <string name="start_screen_title">Start screen</string>
-    <string name="start_screen_favorite">Favorite location</string>
     <string name="start_screen_last">Last viewed location</string>
     <string name="start_screen_overview">Overview</string>
     <string name="start_screen_current">Current location</string>
