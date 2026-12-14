@@ -1350,15 +1350,6 @@
         name="forecast_accuracy_note"
     >Local estimate based on the difference between a recent forecast temperature and stored observations.</string>
     <string name="weather_calendar_title">Weather calendar</string>
-    <string name="activity_walking">Walking</string>
-    <string name="activity_running">Running</string>
-    <string name="activity_cycling">Cycling</string>
-    <string name="activity_photography">Photography</string>
-    <string name="activity_rain_reason">Rain %1$d%%</string>
-    <string name="activity_uv_reason">UV %1$s</string>
-    <string name="activity_feels_like_reason">Feels like %1$s°</string>
-    <string name="activity_sunrise_reason">Sunrise %1$s</string>
-    <string name="activity_sunset_reason">Sunset %1$s</string>
     <string name="forecast_confidence_title">Forecast confidence</string>
     <string name="forecast_confidence_high">High confidence</string>
     <string name="forecast_confidence_medium">Medium confidence</string>
@@ -1374,19 +1365,9 @@
     <string name="daylight_duration">Daylight: %1$d h %2$d min</string>
     <string name="forecast_model_rain">Rain %1$d%%</string>
     <string name="forecast_model_wind_value">Wind %1$s</string>
-    <string name="activity_wind_reason_value">Wind %1$s</string>
-    <string name="smart_wind_detail_value">%1$s</string>
     <string
         name="alert_next_6h"
     >Next 6h · rain %1$d%% / %2$s mm · gusts %3$s</string>
-    <string name="smart_rain_likely">Rain likely around %1$s</string>
-    <string name="smart_rain_detail">%1$d%% · %2$s mm</string>
-    <string name="smart_strong_gusts">Strong gusts around %1$s</string>
-    <string name="smart_high_uv_today">High UV today</string>
-    <string name="smart_uv_max">UV max %1$s</string>
-    <string name="smart_next_hour">Next hour %1$d°</string>
-    <string name="smart_precipitation_detail">%1$d%% precipitation</string>
-    <string name="smart_weather_overview">Weather overview</string>
     <string name="precipitation_timeline_title">Precipitation timeline</string>
     <string
         name="no_precipitation_12h"

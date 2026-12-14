@@ -1,7 +1,6 @@
 package com.freetime.geoweather
 
 import android.Manifest
-import android.app.Activity
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -12,8 +11,6 @@ import android.location.LocationManager
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import androidx.annotation.RequiresPermission
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
 import com.freetime.browser.FreetimeBrowser
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
@@ -32,10 +29,6 @@ fun openUrl(url: String) {
         FreetimeBrowser.openExternal(context, url)
     }
 }
-
-@Composable
-fun rememberPaymentContext(): Any? =
-    LocalContext.current as? Activity ?: androidContext
 
 fun copyToClipboard(text: String) {
     val context = androidContext ?: return

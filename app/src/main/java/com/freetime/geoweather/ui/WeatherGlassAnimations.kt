@@ -308,68 +308,6 @@ fun Modifier.weatherFloatAnimation(): Modifier {
     }
 }
 
-@Composable
-fun FullScreenWeatherBackground(
-    code: Int,
-    windSpeed: Double = 0.0,
-    windDirection: Int = 0,
-    intensity: Float = 1f,
-    night: Boolean = false,
-    moonAge: Double = currentMoonAge(),
-    modifier: Modifier = Modifier,
-    reducedMotion: Boolean = false,
-) {
-    val transition = rememberInfiniteTransition(label = "weatherParallax")
-    val parallax by
-        transition.animateFloat(
-            initialValue = if (reducedMotion) 0f else -10f,
-            targetValue = if (reducedMotion) 0f else 10f,
-            animationSpec =
-                infiniteRepeatable(
-                    tween(7000, easing = FastOutSlowInEasing),
-                    RepeatMode.Reverse,
-                ),
-            label = "weatherParallaxOffset",
-        )
-    Box(
-        modifier.fillMaxSize().graphicsLayer {
-            translationX = parallax
-            translationY = parallax * .35f
-        },
-    ) {
-        AnimatedWeatherGlass(
-            code = code,
-            windSpeed = windSpeed,
-            windDirection = windDirection,
-            intensity = intensity,
-            night = night,
-            moonAge = moonAge,
-            modifier =
-                Modifier.fillMaxSize().graphicsLayer {
-                    alpha = .48f
-                    scaleX = 1.8f
-                    scaleY = 4.8f
-                },
-        )
-    }
-}
-
-@Composable
-fun SevereWeatherPulse(modifier: Modifier = Modifier): Modifier {
-    val t = rememberInfiniteTransition(label = "severe")
-    val scale by
-        t.animateFloat(
-            .985f,
-            1.015f,
-            infiniteRepeatable(tween(900), RepeatMode.Reverse),
-            label = "severeScale",
-        )
-    return modifier.graphicsLayer {
-        scaleX = scale
-        scaleY = scale
-    }
-}
-
 private fun currentMoonAge(
     date: java.time.LocalDate = java.time.LocalDate.now(),
 ): Double {

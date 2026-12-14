@@ -55,8 +55,6 @@
     <string name="timezone_label">Tamnaḍt tasragant</string>
     <string name="whats_new_title">Dacu-t umaynut?</string>
     <string name="pack_spf">SPF</string>
-    <string name="activity_walking">Tikli</string>
-    <string name="smart_wind_detail_value">%1$s</string>
     <string name="profile_travel">Inig</string>
     <string name="done">Yemmed</string>
     <string name="skip">Zgel</string>
@@ -64,7 +62,6 @@
     <string name="alert_ended">Ifukk</string>
     <string name="high_label">Ɛlay</string>
     <string name="alert_active">Rmed</string>
-    <string name="activity_running">Aselkem</string>
     <string name="profile_normal">Amagnu</string>
     <string name="temperature_label">Tafesna</string>
     <string name="confirm">IH</string>

@@ -1299,15 +1299,6 @@
         name="forecast_accuracy_note"
     >Локальная оценка на основе разницы между недавней прогнозируемой температурой и сохраненными наблюдениями.</string>
     <string name="weather_calendar_title">Погодный календарь</string>
-    <string name="activity_walking">Ходьба</string>
-    <string name="activity_running">Бег</string>
-    <string name="activity_cycling">Езда на велосипеде</string>
-    <string name="activity_photography">Фотография</string>
-    <string name="activity_rain_reason">Дождь %1$d%%</string>
-    <string name="activity_uv_reason">УФ %1$s</string>
-    <string name="activity_feels_like_reason">Ощущается как %1$s°</string>
-    <string name="activity_sunrise_reason">Восход %1$s</string>
-    <string name="activity_sunset_reason">Закат %1$s</string>
     <string name="forecast_confidence_title">Уверенность прогноза</string>
     <string name="forecast_confidence_high">Высокая уверенность</string>
     <string name="forecast_confidence_medium">Средняя уверенность</string>
@@ -1323,19 +1314,9 @@
     <string name="daylight_duration">Дневной свет: %1$d ч %2$d мин</string>
     <string name="forecast_model_rain">Дождь %1$d%%</string>
     <string name="forecast_model_wind_value">Ветер %1$s</string>
-    <string name="activity_wind_reason_value">Ветер %1$s</string>
-    <string name="smart_wind_detail_value">%1$s</string>
     <string
         name="alert_next_6h"
     >Следующие 6ч · дождь %1$d%% / %2$s мм · порывы %3$s</string>
-    <string name="smart_rain_likely">Дождь вероятен около %1$s</string>
-    <string name="smart_rain_detail">%1$d%% · %2$s мм</string>
-    <string name="smart_strong_gusts">Сильные порывы около %1$s</string>
-    <string name="smart_high_uv_today">Высокий УФ сегодня</string>
-    <string name="smart_uv_max">Макс. УФ %1$s</string>
-    <string name="smart_next_hour">Следующий час %1$d°</string>
-    <string name="smart_precipitation_detail">%1$d%% осадков</string>
-    <string name="smart_weather_overview">Обзор погоды</string>
     <string name="precipitation_timeline_title">Временная шкала осадков</string>
     <string
         name="no_precipitation_12h"
