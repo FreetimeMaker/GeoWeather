@@ -84,6 +84,28 @@ run_as_builder() {
         "$@"
 }
 
+# Check Maven Central from the same container/user before Gradle resolves plugins.
+run_as_builder /usr/bin/python3 - << 'PY'
+import tomllib
+from pathlib import Path
+from urllib.error import URLError
+from urllib.request import urlopen
+
+with Path('/checkout/gradle/libs.versions.toml').open('rb') as catalog:
+    version = tomllib.load(catalog)['versions']['kotlin']
+for group, artifact in (
+    ('org.jetbrains.kotlin.plugin.compose', 'org.jetbrains.kotlin.plugin.compose.gradle.plugin'),
+    ('org.jetbrains.kotlin', 'compose-compiler-gradle-plugin'),
+):
+    url = f'https://repo.maven.apache.org/maven2/{group.replace(".", "/")}/{artifact}/{version}/{artifact}-{version}.pom'
+    try:
+        with urlopen(url, timeout=15) as response:
+            print(f'Maven Central: HTTP {response.status} for {artifact}:{version}')
+    except (URLError, OSError) as error:
+        # Python and the Gradle JVM can have different proxy/TLS settings.
+        print(f'Maven Central probe failed for {artifact}:{version}: {error}')
+PY
+
 # Local clones validate the source git directory separately from its working tree.
 run_as_builder git config --global --add safe.directory /checkout
 run_as_builder git config --global --add safe.directory /checkout/.git
