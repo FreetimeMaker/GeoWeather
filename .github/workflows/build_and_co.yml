@@ -97,20 +97,28 @@ jobs:
                   echo "apksigner=$APKSIGNER" >> "$GITHUB_OUTPUT"
                   echo "zipalign=$ZIPALIGN" >> "$GITHUB_OUTPUT"
 
-            - name: Check Gradle APK alignment
+            - name: Align Android APK
               id: align_apk
               shell: bash
               run: |
                   set -euo pipefail
                   UNSIGNED_APK="app/build/outputs/apk/release/app-release-unsigned.apk"
-                  # Do not rewrite ZIP headers: F-Droid compares the APK produced by Gradle.
+                  ALIGNED_APK="app/build/outputs/apk/release/app-release-aligned.apk"
+
+                  "${{ steps.android_tools.outputs.zipalign }}" \
+                    -f \
+                    -P 16 \
+                    4 \
+                    "$UNSIGNED_APK" \
+                    "$ALIGNED_APK"
+
                   "${{ steps.android_tools.outputs.zipalign }}" \
                     -c \
                     -P 16 \
                     4 \
-                    "$UNSIGNED_APK"
+                    "$ALIGNED_APK"
 
-                  echo "aligned_apk=$UNSIGNED_APK" >> "$GITHUB_OUTPUT"
+                  echo "aligned_apk=$ALIGNED_APK" >> "$GITHUB_OUTPUT"
 
             - name: Sign Android
               id: sign_apk
@@ -123,7 +131,7 @@ jobs:
                   SIGNED_APK="GeoWeather-v${{ steps.versioncheck.outputs.version }}.apk"
                   KEYSTORE_PATH="./keystore/GeoWeather-KeyStore.jks"
 
-                  # Preserve Gradle ZIP padding; default apksigner realignment changes local headers.
+                  # Preserve the ZIP alignment established in the previous step.
                   echo "==> Signiere APK: $SIGNED_APK"
                   "${{ steps.android_tools.outputs.apksigner }}" sign \
                     --alignment-preserved true \
@@ -214,7 +222,7 @@ jobs:
                   path: ${{ runner.temp }}/fdroid-buildserver.tar.zst
                   key: ${{ steps.fdroid_image_cache.outputs.cache-primary-key }}
 
-            - name: Test in official F-Droid buildserver image
+            - name: Verify reproducibility in official F-Droid buildserver image
               id: fdroid_check
               shell: bash
               env:
@@ -245,7 +253,7 @@ jobs:
                   retention-days: 7
 
             - name: Create and push tag
-              if: steps.versioncheck.outputs.create_tag == 'true'
+              if: success() && steps.fdroid_check.outcome == 'success' && steps.versioncheck.outputs.create_tag == 'true'
               env:
                   VERSION: ${{ steps.versioncheck.outputs.version }}
               run: |
@@ -264,7 +272,7 @@ jobs:
                   } > release-notes.md
 
             - name: Upload APK to Release
-              if: steps.versioncheck.outputs.create_tag == 'true'
+              if: success() && steps.fdroid_check.outcome == 'success' && steps.versioncheck.outputs.create_tag == 'true'
               uses: softprops/action-gh-release@v3
               with:
                   tag_name: v${{ steps.versioncheck.outputs.version }}
